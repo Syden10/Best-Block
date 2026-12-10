@@ -7,7 +7,9 @@ iOS ships three appearances (iOS 18+), so the icon follows the system theme like
   - Any (light): the app's light chassis, pale aluminium deck
   - Dark:        the app's original graphite chassis
   - Tinted:      greyscale; the system applies the user's tint
-macOS ships one icon, the graphite version, in Apple's macOS grid (824 px body, transparent margin).
+macOS gets an Icon Composer document (App/macOS/AppIcon.icon) with the light and dark chassis, so the
+Dock icon follows the system theme on macOS 26+. The system draws the shape and shadow; glass is off so it
+keeps the drawn look. For macOS 15, which can't switch app icons by theme, Xcode flattens the light version.
 The Safari web extension gets the graphite tile for its icons and a one-colour glyph for its toolbar button.
 """
 import math
@@ -19,7 +21,7 @@ import tempfile
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[2]
 IOS = ROOT / "App/iOS/Assets.xcassets/AppIcon.appiconset"
-MAC = ROOT / "App/macOS/Assets.xcassets/AppIcon.appiconset"
+MAC_ICON = ROOT / "App/macOS/AppIcon.icon"
 EXT = ROOT / "Extensions/WebExtension/Resources/images"
 
 PALETTES = {
@@ -100,20 +102,6 @@ def toolbar_svg():
 </svg>"""
 
 
-def mac_svg(p):
-    # Apple's macOS grid: 824 px rounded body centred in 1024, with a soft drop shadow.
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <clipPath id="body"><path d="{squircle()}"/></clipPath>
-    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#000" flood-opacity=".32"/></filter>
-  </defs>
-  <g transform="translate(100 100) scale(8.24)">
-    <path d="{squircle()}" fill="#000" filter="url(#drop)"/>
-    <g clip-path="url(#body)">{art(p)}</g>
-  </g>
-</svg>"""
-
-
 def ql(svg_text, tmp, name):
     """Render SVG text to a 1024 PNG with Quick Look (WebKit). Quick Look paints on white."""
     src = pathlib.Path(tmp) / f"{name}.svg"
@@ -147,13 +135,40 @@ def resize(src, dst, size):
                     "-vf", f"scale={size}:{size}:flags=lanczos", "-pix_fmt", "rgba", str(dst)], check=True)
 
 
+# Two full-bleed layers, one shown per appearance. Icon Composer documents can't swap a layer's image
+# by appearance, but they can hide one; a specialization with no appearance is the default.
+MAC_ICON_JSON = """{
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "hidden-specializations" : [ { "value" : true }, { "appearance" : "dark", "value" : false } ],
+          "image-name" : "dark.png",
+          "name" : "Dark"
+        },
+        {
+          "glass" : false,
+          "hidden-specializations" : [ { "value" : false }, { "appearance" : "dark", "value" : true } ],
+          "image-name" : "light.png",
+          "name" : "Light"
+        }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}
+"""
+
+
 def main():
     svg_dir, png_dir = HERE / "svg", HERE / "png"
     svg_dir.mkdir(exist_ok=True)
     png_dir.mkdir(exist_ok=True)
 
     sources = {f"ios-{m}": ios_svg(PALETTES[m]) for m in PALETTES}
-    sources["macos"] = mac_svg(PALETTES["dark"])
     sources["extension"] = ext_svg(PALETTES["dark"])
     sources["toolbar"] = toolbar_svg()
     for name, svg in sources.items():
@@ -178,10 +193,12 @@ def main():
 }
 """)
 
-    # macOS: the existing size set, same filenames.
-    for size in (16, 32, 128, 256, 512):
-        resize(png_dir / "macos.png", MAC / f"icon-{size}@1x.png", size)
-        resize(png_dir / "macos.png", MAC / f"icon-{size}@2x.png", size * 2)
+    # macOS 26+: the Icon Composer document, from the full-bleed iOS art.
+    shutil.rmtree(MAC_ICON, ignore_errors=True)
+    (MAC_ICON / "Assets").mkdir(parents=True)
+    for m in ("light", "dark"):
+        shutil.copy(png_dir / f"ios-{m}.png", MAC_ICON / "Assets" / f"{m}.png")
+    (MAC_ICON / "icon.json").write_text(MAC_ICON_JSON)
 
     # Safari web extension: listing icons and toolbar glyphs, same filenames as manifest.json.
     for size in (48, 96, 128, 256, 512):

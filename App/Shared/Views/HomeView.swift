@@ -107,7 +107,12 @@ private struct KeysSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
 
+    #if os(iOS)
+    // A phone's tray is about 290 pt wide: 140-pt keys would sit one per row.
+    private let columns = [GridItem(.adaptive(minimum: 120), spacing: 12)]
+    #else
     private let columns = [GridItem(.adaptive(minimum: 140), spacing: 16)]
+    #endif
 
     private func detail(_ category: FilterCategory) -> String {
         if category == .youtube { return "On youtube.com" }

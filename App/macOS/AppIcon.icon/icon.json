@@ -1,0 +1,23 @@
+{
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "hidden-specializations" : [ { "value" : true }, { "appearance" : "dark", "value" : false } ],
+          "image-name" : "dark.png",
+          "name" : "Dark"
+        },
+        {
+          "glass" : false,
+          "hidden-specializations" : [ { "value" : false }, { "appearance" : "dark", "value" : true } ],
+          "image-name" : "light.png",
+          "name" : "Light"
+        }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}

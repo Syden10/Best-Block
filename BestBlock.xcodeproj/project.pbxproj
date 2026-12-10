@@ -43,6 +43,7 @@
 		7495F1E4C550602CA658101E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */; };
 		78AAAEBAEB80B6A2A4EC5BCC /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B32C2A7F1BA787C63CB8DF7 /* SetupView.swift */; };
 		793C6689269622BF4DBE5883 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B175A54470B5F900D3F4EB /* ContentBlockerRequestHandler.swift */; };
+		7A2AA60AD8DE2C10B04972F0 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B7690CE71E0B09C715FDBAFA /* AppIcon.icon */; };
 		7C84A8B120CCAE0063C504CE /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1F217215C9C7162E162861CE /* BestBlockCore */; };
 		7D26B32307646B88D15BFB8F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C418892635E4E36E13660E98 /* SettingsView.swift */; };
 		816FEC347155FEFE91D39F25 /* youtube-gate.js in Resources */ = {isa = PBXBuildFile; fileRef = 052B51CD32F34AD56EC23707 /* youtube-gate.js */; };
@@ -217,6 +218,7 @@
 		A136BCBBFB18A701660B1FCA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AF4E5F9389E4C41C570C54FF /* BlockerPrivacy.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BlockerPrivacy.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5DD03DB66F3586B09F580C2 /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = Extensions/WebExtension/Resources/popup; sourceTree = SOURCE_ROOT; };
+		B7690CE71E0B09C715FDBAFA /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		BDBC9275875AF6613B6E1651 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = Extensions/WebExtension/Resources/images; sourceTree = SOURCE_ROOT; };
 		C418892635E4E36E13660E98 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		CF5293D09047C10DA9FD970B /* SitesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SitesView.swift; sourceTree = "<group>"; };
@@ -509,6 +511,7 @@
 		F15DE65D3DBDDDA2B6AC4282 /* macOS */ = {
 			isa = PBXGroup;
 			children = (
+				B7690CE71E0B09C715FDBAFA /* AppIcon.icon */,
 				9C3D9B618204473A185F7D4D /* Assets.xcassets */,
 				920EDAC2022ED90AFD732A68 /* Info.plist */,
 			);
@@ -908,6 +911,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A2AA60AD8DE2C10B04972F0 /* AppIcon.icon in Resources */,
 				D99BD7333846D94D29C41331 /* Assets.xcassets in Resources */,
 				71A1EBE111E368DF14A0F37E /* FilterLists in Resources */,
 				D52775F98EEE0C23E2BAEEA6 /* PrivacyInfo.xcprivacy in Resources */,

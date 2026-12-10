@@ -272,7 +272,7 @@ struct DashedKey: View {
                     .font(.system(size: 18, weight: .medium))
                 Spacer(minLength: 10)
                 Text(title).font(.system(size: 14, weight: .bold))
-                Text(detail).font(.system(size: 11)).opacity(0.6).lineLimit(1)
+                Text(detail).font(.system(size: 11)).opacity(0.6).lineLimit(1).minimumScaleFactor(0.8)
             }
             .foregroundStyle(theme.legend)
             .padding(.horizontal, 16)
