@@ -49,7 +49,7 @@ struct RootView: View {
         @Bindable var model = model
         navigation
             .tint(Keycap.magenta)
-            .preferredColorScheme(appearance.colorScheme)
+            .appAppearance(appearance)
             .sheet(item: $model.sheet) { sheet in
                 Group {
                     switch sheet {
@@ -58,7 +58,7 @@ struct RootView: View {
                     }
                 }
                 .tint(Keycap.magenta)
-                .preferredColorScheme(appearance.colorScheme)
+                .appAppearance(appearance)
             }
             .task {
                 #if DEBUG && os(macOS)

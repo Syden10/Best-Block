@@ -83,6 +83,25 @@ enum AppAppearance: String, CaseIterable, Identifiable {
     static let storageKey = "appearance"
 }
 
+extension View {
+    /// Applies the app's appearance setting. On macOS it goes on the whole app instead of through
+    /// `preferredColorScheme`: SwiftUI there pins the window to light or dark and doesn't unpin it
+    /// when the preference goes back to nil, so Match System kept the previous look.
+    func appAppearance(_ appearance: AppAppearance) -> some View {
+        #if os(macOS)
+        onChange(of: appearance, initial: true) { _, new in
+            NSApp.appearance = switch new {
+            case .dark: NSAppearance(named: .darkAqua)
+            case .light: NSAppearance(named: .aqua)
+            case .system: nil
+            }
+        }
+        #else
+        preferredColorScheme(appearance.colorScheme)
+        #endif
+    }
+}
+
 extension UserDefaults {
     /// Where app preferences live. The snapshot tool uses its own store so it never
     /// changes the real settings.
