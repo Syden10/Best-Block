@@ -58,7 +58,7 @@ struct SetupView: View {
             .keycapBackground()
             .navigationTitle("Safari Setup")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Keycap.magenta) }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.confirmButtonTint() }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Refresh", systemImage: "arrow.clockwise") { Task { await model.refreshSafariStatus() } }
                         .help("Check again")

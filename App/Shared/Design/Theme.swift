@@ -8,8 +8,8 @@ enum Keycap {
     static let litTop = LinearGradient(colors: [glow, magenta], startPoint: .top, endPoint: .bottom)
     /// The app's tint: button titles, links, the selected tab. Brand magenta is too dark on the dark
     /// chassis and too light on the light one for 4.5:1 text contrast, so it shifts per appearance.
-    /// Keys, switches and fills behind white text (selected segment, confirm buttons) keep `magenta`.
-    static let accent = Color(light: 0xA8005A, dark: 0xFF8AC4)
+    /// Keys, switches and fills behind white text (selected segment, Mac confirm buttons) keep `magenta`.
+    static let accent = Color(light: 0xA8005A, dark: 0xFFADD6)
 }
 
 /// Colours of the keyboard in dark (the original design) and light.
@@ -88,6 +88,16 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 }
 
 extension View {
+    /// Done, Add: macOS fills them with the tint behind white text, so they keep brand magenta.
+    /// iOS draws them as tinted text on glass, so they keep the readable accent.
+    func confirmButtonTint() -> some View {
+        #if os(macOS)
+        tint(Keycap.magenta)
+        #else
+        self
+        #endif
+    }
+
     /// Applies the app's appearance setting. On macOS it goes on the whole app instead of through
     /// `preferredColorScheme`: SwiftUI there pins the window to light or dark and doesn't unpin it
     /// when the preference goes back to nil, so Match System kept the previous look.

@@ -46,11 +46,14 @@ struct SiteBadge: View {
 struct StatusPill: View {
     let text: String
     let tint: Color
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Text(text)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(tint)
+            // System red and green on their own tint read at about 3.5:1; push the text towards
+            // the label colour so small text reaches 4.5:1.
+            .foregroundStyle(tint.mix(with: scheme == .dark ? .white : .black, by: 0.4))
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(tint.opacity(0.14), in: .capsule)

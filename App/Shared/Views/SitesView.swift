@@ -164,7 +164,7 @@ struct AddSiteSheet: View {
             .navigationTitle("Add Site")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Add", action: add).disabled(domain == nil).tint(Keycap.magenta) }
+                ToolbarItem(placement: .confirmationAction) { Button("Add", action: add).disabled(domain == nil).confirmButtonTint() }
             }
         }
         .onAppear { isFocused = true }
