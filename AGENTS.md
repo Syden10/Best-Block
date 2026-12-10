@@ -1,0 +1,97 @@
+# BestBlock: guide for coding agents
+
+Native Safari ad blocker for iOS 18+ and macOS 15+, in Swift 6 / SwiftUI. Read `README.md` for
+what the product does; this file is about working on the code.
+
+## Layout
+
+| Path | What's there |
+|---|---|
+| `project.yml` | **Source of truth for the Xcode project** (XcodeGen). `BestBlock.xcodeproj` is generated. |
+| `App/Shared/App` | `BestBlockApp`, `RootView` (navigation, launch work, background refresh) |
+| `App/Shared/Model` | `AppModel` (the only UI state; `@Observable @MainActor`) and its backlight maths |
+| `App/Shared/Views` | One file per screen: Home (Protection), Sites, Settings, Setup |
+| `App/Shared/Design` | `Theme` (colours, appearance), `Keycaps` (key views), `Components` (shared rows) |
+| `App/Shared/Debug` | `Snapshot`: DEBUG-only screenshot tool |
+| `App/iOS`, `App/macOS` | Per-platform Info.plist and asset catalogs |
+| `Extensions/ContentBlocker` | One handler shared by the 3 content-blocker targets (Ads, Privacy, Security) |
+| `Extensions/WebExtension` | `Native/` Swift handler + `Resources/` manifest, JS, CSS, popup |
+| `Packages/BestBlockKit/Sources/BestBlockCore` | Light module linked by **every** target: settings, domains, rule assembly |
+| `Packages/BestBlockKit/Sources/BestBlockKit` | Heavy module, **app only**: downloads, optimizer, conversion (SafariConverterLib) |
+| `Resources/FilterLists` | `sources.tsv` + bundled lists (`*.txt.lzfse` third-party, `bestblock-extra-*.txt` our own) |
+| `Config/` | Entitlements and privacy manifests (`Privacy/App`, `Privacy/Extension`) |
+| `Scripts/` | List refresh, icon generation, test-site scoring, snapshot decoding |
+| `design/` | Icon design sources. Not shipped. |
+
+## Commands
+
+```bash
+xcodegen generate                               # after ANY change to project.yml or adding/moving files
+cd Packages/BestBlockKit && swift test          # ~40 s; converts the real lists and compiles them with WebKit
+cd Packages/BestBlockKit && swift test --skip realLists   # fast unit tests only
+xcodebuild -project BestBlock.xcodeproj -scheme BestBlock-macOS -destination 'generic/platform=macOS' \
+  -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project BestBlock.xcodeproj -scheme BestBlock-iOS -destination 'generic/platform=iOS' \
+  -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build
+Scripts/fetch-filter-lists.sh                   # refresh bundled lists (network)
+```
+
+Build into Xcode's default DerivedData. Don't create a `build/` folder or pass `-derivedDataPath`:
+a second copy of the Mac app shows up as duplicate extensions in Safari.
+
+## Rules that must hold
+
+- **Never edit generated files**: `BestBlock.xcodeproj/**`, `Extensions/*/Generated/*.plist`,
+  `App/*/Info.plist`. Change `project.yml` and run `xcodegen generate`.
+- **`BestBlockCore` stays light.** It is linked into every extension, which have tight memory
+  limits. Never import `ContentBlockerConverter` or anything heavy there. Conversion runs only in
+  the host app (`RuleCompiler`).
+- **Domains are validated before they reach rule JSON.** `RuleAssembler` splices domains into JSON
+  as text. Anything from the user, the popup or disk goes through `Domain.normalize`; output only
+  contains `a-z 0-9 . -`. `exceptionRule` re-checks with `Domain.isNormalized`. Keep both checks.
+- **Safari's limit is 150,000 rules per content blocker.** `realListsFitAndCompile` enforces it.
+  If a list update breaks it, move a section to another blocker (`RuleSection.blocker`) rather
+  than dropping rules.
+- **Section order matters.** A per-site exception is an `ignore-previous-rules` rule placed after
+  the last section of its category, so it only cancels earlier rules of the same blocker.
+- **Settings changes go through `StateStore.update`** (cross-process file lock). Never
+  load → modify → `save` by hand: the app and the toolbar popup run in different processes.
+- **All `SFContentBlockerManager` calls go through `ContentBlocker+Safari.swift`** (one serial
+  queue). Concurrent calls crash SafariServices.
+- **`SFSafariExtensionManager.stateOfSafariExtension` must use the async variant.** Its callback
+  is marked main-actor but arrives on an XPC thread and traps.
+- **Web extension permissions stay minimal**: host access to youtube.com / youtube-nocookie.com
+  only. Content blockers never get website access. Don't add permissions without a strong reason.
+- **No network traffic except filter-list downloads**: HTTPS only, ephemeral session, no
+  identifiers. No analytics, favicons or remote assets.
+- **Filter lists**: third-party lists are stored LZFSE-compressed (`ListFile` in
+  `FilterListStore.swift`), both bundled and downloaded. Our own `bestblock-extra-*.txt` stay plain.
+  Add or refresh third-party lists only with `Scripts/fetch-filter-lists.sh`.
+- **Downloaded lists are untrusted input.** `ListValidator` rejects a download that has a rule
+  applying to every site, or whose rule count halves, more than doubles, or whose exceptions
+  flood in; the copy in use stays. Don't bypass it. If a real list trips it, narrow the check
+  (with a test in `ListValidatorTests`) rather than loosening it wholesale.
+- **Privacy manifests**: if you start using another required-reason API (UserDefaults, file
+  timestamps, disk space, system boot time, active keyboards), declare it in `Config/Privacy/*`.
+
+## Style
+
+- Swift 6 language mode, strict concurrency. Prefer `async`/`await` and task groups over GCD,
+  except the Safari queue above.
+- Small files with one responsibility; types named after what they are, files after their type.
+- Comments explain *why* (a Safari quirk, a limit, a trade-off), not what the next line does.
+  Keep the existing plain, short prose style in comments and UI text.
+- User-facing strings: sentence case, no jargon ("Trackers", not "Privacy list").
+- Tests use Swift Testing (`@Suite`, `@Test`, `#expect`). Add a test with every behaviour change in
+  the package. UI has no unit tests; check it with the snapshot tool (see `App/Shared/Debug`).
+- JavaScript in the web extension: plain ES modules, no build step, no dependencies. `youtube.js`
+  runs in the page's MAIN world: leave no globals, keep it cheap on every call it wraps.
+
+## Before you finish
+
+1. `swift test` passes (all of it if you touched rules, lists or `RuleAssembler`).
+2. Both schemes build. Regenerate the project first if files moved.
+3. `node --check` passes for any edited `.js`.
+4. Update `README.md` if behaviour, rule counts or setup steps changed.
+
+Commit only when the user asks. Work on a branch, not `main`, for anything non-trivial.

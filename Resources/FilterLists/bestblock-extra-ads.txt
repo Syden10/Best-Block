@@ -1,0 +1,36 @@
+! Title: BestBlock extra ad rules
+! Hosts the big lists don't cover, found by auditing adblock test sites (see docs/test-scores.md).
+! Blocked only as third-party loads, so the sites themselves (top-level visits) still open.
+||ads-api.tiktok.com^$third-party
+||ads-sg.tiktok.com^$third-party
+||business-api.tiktok.com^$third-party
+||ads.huawei.com^$third-party
+||ads.microsoft.com^$third-party
+||bingads.microsoft.com^$third-party
+||ads.snapchat.com^$third-party
+||ads.vizio.com^$third-party
+||ads.vk.com^$third-party
+||ads.x.com^$third-party
+||adtech.yahooinc.com^$third-party
+||advertising.yahoo.com^$third-party
+||gemini.yahoo.com^$third-party
+||advertising-api-eu.amazon.com^$third-party
+||mads-eu.amazon.com^$third-party
+||advertising.apple.com^$third-party
+||advertising.yandex.ru^$third-party
+||adlog.vivo.com^$third-party
+||ads-api.vivo.com^$third-party
+||smartclip.com^$third-party
+||tvinteractive.tv^$third-party
+||pangleglobal.com^$third-party
+||ironsource.mobi^$third-party
+||us.ibs.lgappstv.com^$third-party
+||ngfts.lge.com^$third-party
+||amoeba.web.roku.com^$third-party
+||g.jwpsrv.com^$third-party
+! YouTube watch-time stats from embedded players (first-party on youtube.com is untouched).
+||s.youtube.com^$third-party
+! Cryptominer.
+||mineralt.io^
+! La Nación: sidebar boxes that only hold (hidden) ad slots still show a striped placeholder.
+lanacion.com.ar##.sidebar__aside:not(:has(> :not(.ln-banner-container)))

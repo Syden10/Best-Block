@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="1024" height="1024"><defs><linearGradient id="BlockLion-tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f5a"/><stop offset="1" stop-color="#e04a2f"/></linearGradient>
+<radialGradient id="BlockLion-tglow" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="BlockLion-tsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".08" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="BlockLion-bev" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="4.5" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="4.5" specularConstant="1" specularExponent="24" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting>
+<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+<feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+<feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1"/>
+</filter><filter id="BlockLion-bevs" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="2.5" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="2.5" specularConstant="0.6" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting>
+<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+<feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+<feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1"/>
+</filter><filter id="BlockLion-ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#5a1404" flood-opacity="0.3"/></filter><filter id="BlockLion-bev-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><rect width="200" height="200" rx="45" fill="url(#BlockLion-tg)"/>
+<rect width="200" height="200" rx="45" fill="url(#BlockLion-tglow)"/>
+<rect x=".75" y=".75" width="198.5" height="198.5" rx="44.3" fill="none" stroke="url(#BlockLion-tsheen)" stroke-width="1.5"/><g filter="url(#BlockLion-ds)"><g fill="#fff3e6" filter="url(#BlockLion-bev)"><rect x="83" y="25" width="34" height="34" rx="10.2" transform="rotate(-90 100 42)"/><rect x="119.4" y="36.8" width="34" height="34" rx="10.2" transform="rotate(-54 136.4 53.8)"/><rect x="142" y="67.8" width="34" height="34" rx="10.2" transform="rotate(-18 159 84.8)"/><rect x="142" y="106.2" width="34" height="34" rx="10.2" transform="rotate(18 159 123.2)"/><rect x="119.4" y="137.2" width="34" height="34" rx="10.2" transform="rotate(54 136.4 154.2)"/><rect x="83" y="149" width="34" height="34" rx="10.2" transform="rotate(90 100 166)"/><rect x="46.6" y="137.2" width="34" height="34" rx="10.2" transform="rotate(126 63.6 154.2)"/><rect x="24" y="106.2" width="34" height="34" rx="10.2" transform="rotate(162 41 123.2)"/><rect x="24" y="67.8" width="34" height="34" rx="10.2" transform="rotate(198 41 84.8)"/><rect x="46.6" y="36.8" width="34" height="34" rx="10.2" transform="rotate(234 63.6 53.8)"/></g></g><g transform="translate(100,104) scale(1.0) translate(-100,-104)">
+<g filter="url(#BlockLion-ds)"><g filter="url(#BlockLion-bev)"><circle cx="70" cy="70" r="11" fill="#ffffff"/><circle cx="130" cy="70" r="11" fill="#ffffff"/></g></g>
+<circle cx="70.5" cy="70.5" r="5.5" fill="#f3d2bd"/><circle cx="129.5" cy="70.5" r="5.5" fill="#f3d2bd"/>
+<g filter="url(#BlockLion-ds)"><path d="M100,62 C116,62 130,68 136,80 C142,92 140,108 134,120 C128,134 116,148 100,152 C84,148 72,134 66,120 C60,108 58,92 64,80 C70,68 84,62 100,62 Z" fill="#ffffff" filter="url(#BlockLion-bev)"/></g>
+<path d="M93,66 C96,84 92,100 89,111 H111 C108,100 104,84 107,66 C103,64 97,64 93,66 Z" fill="#fff6ec" opacity=".55" filter="url(#BlockLion-bev-soft)"/>
+<path d="M100,121 C92,116 79,118 77,129 C76,140 89,145 100,139 C111,145 124,140 123,129 C121,118 108,116 100,121 Z" fill="#fff0e0" filter="url(#BlockLion-bevs)"/>
+<path d="M68,88 C78,80 90,82 96,92 M132,88 C122,80 110,82 104,92" fill="none" stroke="#e07a50" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+<path d="M72,92 C80,90 88,92 93,98 C85,99 78,97 72,92 Z" fill="#5a1d0a"/><path d="M128,92 C120,90 112,92 107,98 C115,99 122,97 128,92 Z" fill="#5a1d0a"/>
+<circle cx="85" cy="94.6" r="1.3" fill="#ffcf7a"/><circle cx="115" cy="94.6" r="1.3" fill="#ffcf7a"/>
+<path d="M88,111 C88,106 112,106 112,111 C112,118 105,123 100,124 C95,123 88,118 88,111 Z" fill="#5a1d0a" filter="url(#BlockLion-bevs)"/>
+<path d="M100,124 V131 M89,135 C95,139 100,136 100,131 C100,136 105,139 111,135" fill="none" stroke="#5a1d0a" stroke-width="2.4" stroke-linecap="round"/>
+</g></svg>

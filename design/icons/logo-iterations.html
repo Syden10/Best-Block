@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BestBlock — round 2: master key & back-to-back</title>
+<meta name="claude:search" content="Second round of app icon concepts for BestBlock, a Safari ad blocker: variations on a lit round master key with a shield legend, on a mirrored double-B monogram, and merges of the two. Each icon shows large and at launcher sizes with default, dark and tinted iOS modes and a home-screen preview. A brand exploration board in graphite and magenta.">
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+:root {
+  --magenta: #E6007A; --glow: #FF3D9A; --lit-side: #7A0041;
+  --chassis: #24272D; --chassis-2: #1C1E23; --tray: #16181C;
+  --ink: #E8EAEE; --ink-2: #A9AEB8; --ink-3: #7B818C; --rule: #343840;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--chassis-2); }
+body { margin: 0; color: var(--ink); font: 400 15px/1.5 "Bricolage Grotesque", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--magenta); color: #fff; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+
+header { padding: 64px clamp(20px, 6vw, 96px) 36px; display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+h1 { font-size: clamp(36px, 5.4vw, 68px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; margin: 0 0 16px; text-wrap: balance; }
+header p { margin: 0; max-width: 64ch; color: var(--ink-2); font-size: 17px; }
+
+.modes { display: flex; gap: 4px; padding: 4px; background: var(--tray); border-radius: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
+.modes button { font: 600 14px/1 "Bricolage Grotesque", sans-serif; color: var(--ink-2); border: 0; border-radius: 10px; padding: 13px 16px 14px; background: transparent; cursor: pointer; transition: color .2s, transform .12s; }
+.modes button:hover { color: var(--ink); }
+.modes button[aria-pressed="true"] { color: #fff; background: linear-gradient(var(--magenta), #C4006A); box-shadow: 0 2px 0 var(--lit-side), 0 4px 8px rgba(0,0,0,.4); }
+.modes button:active { transform: translateY(1px); }
+
+section { padding: 52px clamp(20px, 6vw, 96px); border-bottom: 1px solid var(--rule); }
+h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+.lede { margin: 0 0 40px; color: var(--ink-2); max-width: 70ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 48px 40px; }
+.concept { display: grid; gap: 16px; align-content: start; }
+.concept.ref { opacity: .55; }
+.hero { display: flex; gap: 18px; align-items: end; }
+.hero > .icon { width: 168px; height: 168px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+.sizes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.sizes .row { display: flex; gap: 10px; align-items: end; }
+.icon { display: block; flex: none; }
+.concept h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.concept h3 span { color: var(--ink-3); font-weight: 600; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.concept p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 46ch; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--glow); background: rgba(230,0,122,.12); padding: 2px 9px 3px; border-radius: 99px; margin-top: 8px; }
+
+.homes { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; }
+.home { border-radius: 36px; padding: 30px 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 8px; justify-items: center; }
+.home.dark { background: radial-gradient(120% 90% at 20% 0%, #3a2a48 0%, #121318 60%); }
+.home.light { background: radial-gradient(120% 90% at 80% 0%, #ffd9c2 0%, #c9d6ee 70%); }
+.home .app { display: grid; gap: 6px; justify-items: center; }
+.home .app svg { width: 58px; height: 58px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+.home .app span { font: 500 11px/1 -apple-system, system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.home.light .app span { color: #1d1d1f; text-shadow: none; }
+
+footer { padding: 40px clamp(20px, 6vw, 96px) 64px; color: var(--ink-3); font-size: 14px; }
+footer p { max-width: 75ch; margin: 0 0 10px; }
+footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Round two: the master key and the double&nbsp;B</h1>
+    <p>Iterations on 01 and 12, plus three that merge them. The shield on 01 is the legend from the app's big master key. It's redrawn here rather than taken from SF Symbols, because Apple's licence doesn't allow SF Symbols in app icons or logos.</p>
+  </div>
+  <div class="modes" role="group" aria-label="Icon appearance">
+    <button type="button" data-mode="light" aria-pressed="true">Default</button>
+    <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-mode="tinted" aria-pressed="false">Tinted</button>
+  </div>
+</header>
+
+<section>
+  <h2>01 · Master key</h2>
+  <p class="lede">The key you press to turn every filter on or off. The shield legend makes it say "protection" even to someone who hasn't opened the app yet.</p>
+  <div class="grid" data-family="key"></div>
+</section>
+
+<section>
+  <h2>12 · Back to back</h2>
+  <p class="lede">Best and Block on one stem. Variations push it toward a shield silhouette, a solid mark, and colour that separates the two words.</p>
+  <div class="grid" data-family="bb"></div>
+</section>
+
+<section>
+  <h2>Merges</h2>
+  <p class="lede">The double B as the master key's legend. The icon stays the app's key; the letters make it BestBlock's and nobody else's.</p>
+  <div class="grid" data-family="merge"></div>
+</section>
+
+<section>
+  <h2>On a home screen</h2>
+  <p class="lede">Everything from this round at launcher size.</p>
+  <div class="homes">
+    <div class="home dark" id="homeDark"></div>
+    <div class="home light" id="homeLight"></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>My picks:</strong> K1 for the faithful version of the app's key, M2 if you want the double B in it (the shield is built from the two Bs), and B3 as the standalone logo.</p>
+  <p>The faded first item in each row is the round-one version, for comparison.</p>
+</footer>
+
+<script>
+{
+const SQ = (() => {
+  const n = 5, pts = [];
+  for (let i = 0; i < 360; i += 2) {
+    const t = i * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    pts.push([50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / n), 50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / n)].map(v => v.toFixed(2)).join(','));
+  }
+  return 'M' + pts.join('L') + 'Z';
+})();
+
+const PAL = {
+  light: {
+    graphite: { g: ['#3A3D45', '#1E2026'], mark: '#F2F3F5', mark2: '#8C919B', hot: '#E6007A', hotTop: '#FF3D9A', hotSide: '#7A0041', key: ['#4E525C', '#3C4048'], keySide: '#15171B', tray: '#16181C', glow: .6 },
+    magenta:  { g: ['#FF3D9A', '#D3006F'], mark: '#FFFFFF', mark2: '#FFB3D6', hot: '#23262C', hotTop: '#3A3D45', hotSide: '#0E0F12', key: ['#FFFFFF', '#F0F2F5'], keySide: '#9C0052', tray: '#B8005F', glow: 0 },
+  },
+  dark: {
+    graphite: { g: ['#1C1D21', '#0A0A0C'], mark: '#E6E7EA', mark2: '#6C717B', hot: '#FF2A8F', hotTop: '#FF4FA3', hotSide: '#6E003A', key: ['#34373E', '#2A2C32'], keySide: '#0C0D0F', tray: '#060607', glow: .7 },
+    magenta:  { g: ['#1C1D21', '#0A0A0C'], mark: '#FF3D9A', mark2: '#7A2A52', hot: '#E6E7EA', hotTop: '#FFFFFF', hotSide: '#7A7E86', key: ['#FF4FA3', '#E6007A'], keySide: '#6E003A', tray: '#060607', glow: 0 },
+  },
+};
+const T = { legend: '#111', g: ['#1A1A1A', '#0A0A0A'], mark: '#BDBDBD', mark2: '#5A5A5A', hot: '#FFFFFF', hotTop: '#FFFFFF', hotSide: '#7A7A7A', key: ['#3C3C3C', '#2E2E2E'], keySide: '#111', tray: '#050505', glow: .25 };
+PAL.tinted = { graphite: T, magenta: { ...T, mark: '#FFFFFF', mark2: '#7A7A7A', hot: '#8A8A8A' } };
+
+const L = p => p.legend || '#fff';
+const lin = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const blur = (id, d) => `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${d}"/></filter>`;
+const dish = id => `<radialGradient id="${id}" cx=".42" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+
+// Shield drawn to match the app's outline legend: domed top, straight flanks, soft point. Box 21..79 × 15..86.
+const SHIELD = 'M50,15 C60,19.5 70,21.5 79,21.5 V48 C79,66 67,77.5 50,86 C33,77.5 21,66 21,48 V21.5 C30,21.5 40,19.5 50,15 Z';
+const place = (cx, cy, w, inner, ow = 58, oc = [50, 50.5]) => `<g transform="translate(${cx} ${cy}) scale(${w / ow}) translate(${-oc[0]} ${-oc[1]})">${inner}</g>`;
+const shieldLine = (cx, cy, w, col, sw) => place(cx, cy, w, `<path d="${SHIELD}" fill="none" stroke="${col}" stroke-width="${sw * 58 / w}" stroke-linejoin="round"/>`);
+const shieldFill = (cx, cy, w, col, extra = '') => place(cx, cy, w, `<path d="${SHIELD}" fill="${col}" ${extra}/>`);
+
+// Double B paths (stroke centre-lines), right half; the left half is the mirror.
+const BB = {
+  round: { r: 'M50,22 H62.5 A13,13 0 0 1 62.5,48 H50 M50,48 H64.5 A14,14 0 0 1 64.5,76 H50', stem: 'M50,22 V76', box: [57, 49] },
+  shield: { r: 'M50,20 H62 A12,12 0 0 1 62,44 H50 M50,44 H64 A13,13 0 0 1 73.5,65.5 C67,75 59,80 50,85', stem: 'M50,20 V85', box: [58, 52.5] },
+};
+const mirror = s => `<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+function bb(kind, { right, left, stem, sw = 9.5, gap = 0, cx = 50, cy, w }) {
+  const k = BB[kind], half = st => `<path d="${k.r}" stroke="${st}"/>`;
+  const r = `<g transform="translate(${gap} 0)">${half(right)}${gap ? `<path d="${k.stem}" stroke="${stem || right}"/>` : ''}</g>`;
+  const l = mirror(`<g transform="translate(${gap} 0)">${half(left)}${gap ? `<path d="${k.stem}" stroke="${left}"/>` : ''}</g>`);
+  const st = gap ? '' : `<path d="${k.stem}" stroke="${stem || right}"/>`;
+  let s = `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">${l}${r}${st}</g>`;
+  if (w) s = place(cx, cy, w, s.replace(`stroke-width="${sw}"`, `stroke-width="${sw * k.box[0] / w}"`), k.box[0], [50, k.box[1]]);
+  return s;
+}
+
+function roundKey(p, u, { r = 27, legend = '', lit = true, leak = false }) {
+  const top = lit ? `url(#${u}t)` : `url(#${u}k)`;
+  return `<defs>${lin(u + 't', p.hotTop, p.hot)}${lin(u + 'k', p.key[0], p.key[1])}${blur(u + 'b', 5)}${dish(u + 'd')}</defs>
+    <circle cx="50" cy="52" r="${r + 7}" fill="${p.tray}"/>
+    ${lit || leak ? `<circle cx="50" cy="${leak ? 52 : 54}" r="${r + (leak ? 4.5 : 3)}" fill="${p.hot}" opacity="${leak ? Math.min(1, p.glow + .35) : p.glow}" filter="url(#${u}b)"/>` : ''}
+    <circle cx="50" cy="53.5" r="${r}" fill="${lit ? p.hotSide : p.keySide}"/>
+    <circle cx="50" cy="50" r="${r}" fill="${top}"/>
+    <circle cx="50" cy="50" r="${r - 5}" fill="url(#${u}d)"/>${legend}`;
+}
+
+const C = [
+  // ── 01 Master key
+  { fam: 'key', n: 'R1', ref: 1, name: 'Round one', s: 'graphite', d: 'The lit key with no legend.', draw: (p, u) => roundKey(p, u, {}) },
+  { fam: 'key', n: 'K1', name: 'Shield legend', s: 'graphite', tag: 'As in the app',
+    d: 'The app\'s master key, lit, with its outline shield. One line weight, centred, nothing else.',
+    draw: (p, u) => roundKey(p, u, { legend: shieldLine(50, 50, 24, L(p), 3.6) }) },
+  { fam: 'key', n: 'K2', name: 'Shield and On', s: 'graphite',
+    d: 'The legend exactly as the app draws it, with "On" underneath. Charming at 168 px; the word is gone by 40.',
+    draw: (p, u) => roundKey(p, u, { legend: shieldLine(50, 45.5, 19, L(p), 3) + `<text x="50" y="66" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" fill="${L(p)}">On</text>` }) },
+  { fam: 'key', n: 'K3', name: 'Solid shield', s: 'graphite',
+    d: 'The shield filled in. Heavier and more legible small; it loses a little of the key-legend feel.',
+    draw: (p, u) => roundKey(p, u, { legend: shieldFill(50, 50, 23, L(p)) }) },
+  { fam: 'key', n: 'K4', name: 'Full bleed', s: 'graphite', tag: 'Best at small sizes',
+    d: 'The key grows until its tray nearly meets the icon\'s edge. More magenta per pixel, so it holds up at 29 pt.',
+    draw: (p, u) => roundKey(p, u, { r: 33, legend: shieldLine(50, 50, 28, L(p), 4.2) }) },
+  { fam: 'key', n: 'K5', name: 'Three-quarter', s: 'graphite',
+    d: 'The key seen from slightly above, so its height shows. Reads as a physical button before it reads as a symbol.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${blur(u + 'b', 5)}${dish(u + 'd')}</defs>
+      <ellipse cx="50" cy="64" rx="36" ry="20" fill="${p.tray}"/>
+      <ellipse cx="50" cy="60" rx="33" ry="17" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+      <path d="M20,46 V56 A30,19 0 0 0 80,56 V46 Z" fill="${p.hotSide}"/>
+      <ellipse cx="50" cy="46" rx="30" ry="19" fill="url(#${u}t)"/>
+      <ellipse cx="50" cy="46" rx="25" ry="15" fill="url(#${u}d)"/>
+      <g transform="translate(50 46) scale(1 .66) translate(-50 -46)">${shieldLine(50, 46, 22, L(p), 3.4)}</g>` },
+  { fam: 'key', n: 'K6', name: 'Lit legend', s: 'graphite',
+    d: 'The key stays graphite and only the shield glows, like a backlit keyboard legend. Quieter, more premium.',
+    draw: (p, u) => roundKey(p, u, { lit: false, legend: `<g filter="url(#${u}b)" opacity="${p.glow + .2}">${shieldLine(50, 50, 25, p.hot, 4.5)}</g>${shieldLine(50, 50, 25, p.hotTop, 3.6)}` }) },
+  { fam: 'key', n: 'K7', name: 'Light leak', s: 'graphite',
+    d: 'An unlit key with light escaping around its rim: the half-on state from the app, when only some filters are on.',
+    draw: (p, u) => roundKey(p, u, { lit: false, leak: true, legend: shieldLine(50, 50, 24, p.mark, 3.6) }) },
+  { fam: 'key', n: 'K8', name: 'Tile is the key', s: 'graphite',
+    d: 'The whole icon becomes a magenta keycap, with its skirt along the bottom edge. Loudest on a home screen.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${dish(u + 'd')}</defs>
+      <rect width="100" height="100" fill="${p.hotSide}"/>
+      <path d="${SQ}" transform="translate(5 2.5) scale(.9)" fill="url(#${u}t)"/>
+      <path d="${SQ}" transform="translate(13 10) scale(.74)" fill="url(#${u}d)"/>
+      ${shieldLine(50, 47.5, 30, L(p), 4.4)}` },
+
+  // ── 12 Back to back
+  { fam: 'bb', n: 'R1', ref: 1, name: 'Round one', s: 'magenta', d: 'Two strokes, the left half dimmed.', draw: p => bb('round', { right: p.mark, left: p.mark2 }) },
+  { fam: 'bb', n: 'B1', name: 'Best, Block', s: 'graphite',
+    d: 'On graphite: "Best" in white, "Block" in magenta, sharing a white stem. The colour split names both words.',
+    draw: p => bb('round', { right: p.hot, left: p.mark, stem: p.mark }) },
+  { fam: 'bb', n: 'B2', name: 'Solid', s: 'magenta',
+    d: 'A heavy filled silhouette with a hairline down the middle. Stamps like a monogram on a badge or a sticker.',
+    draw: (p, u) => { const R = 'M50,17 H62 C74.5,17 81,24 81,33.5 C81,40 78,44.5 73.5,47 C80,49.5 84,55.5 84,63.5 C84,75 76,83 62.5,83 H50 Z';
+      const holes = `<rect x="57.5" y="28.5" width="10.5" height="12.5" rx="4.5" fill="#000"/><rect x="57.5" y="53" width="12.5" height="18.5" rx="5" fill="#000"/>`;
+      return `<defs><mask id="${u}m"><rect width="100" height="100" fill="#fff"/>${holes}${mirror(holes)}<rect x="49.3" y="10" width="1.4" height="80" fill="#000"/></mask></defs>
+      <g mask="url(#${u}m)" fill="${p.mark}"><path d="${R}"/>${mirror(`<path d="${R}"/>`)}</g>`; } },
+  { fam: 'bb', n: 'B3', name: 'B shield', s: 'magenta', tag: 'Standalone logo',
+    d: 'The lower bowls sweep in to a point, so the two Bs make a shield between them. Monogram and protection in one line.',
+    draw: p => bb('shield', { right: p.mark, left: p.mark }) },
+  { fam: 'bb', n: 'B4', name: 'B shield, split', s: 'graphite',
+    d: 'The same shield on graphite, with the Block half in magenta. Closest to the app\'s palette.',
+    draw: p => bb('shield', { right: p.hot, left: p.mark, stem: p.mark }) },
+  { fam: 'bb', n: 'B5', name: 'Gap', s: 'magenta',
+    d: 'Each B keeps its own stem with a channel between them. Lighter and more open; reads as a pair rather than one shape.',
+    draw: p => bb('round', { right: p.mark, left: p.mark, gap: 4.5, sw: 8 }) },
+  { fam: 'bb', n: 'B6', name: 'Lit stem', s: 'graphite',
+    d: 'White bowls, magenta spine. The shared stem, the thing that joins Best to Block, is the lit part.',
+    draw: p => bb('shield', { right: p.mark, left: p.mark, stem: p.hot }) },
+
+  // ── Merges
+  { fam: 'merge', n: 'M1', name: 'BB key', s: 'graphite',
+    d: 'The master key with the double B as its legend instead of the shield.',
+    draw: (p, u) => roundKey(p, u, { r: 30, legend: bb('round', { right: L(p), left: L(p), cy: 50, w: 30, sw: 4.6 }) }) },
+  { fam: 'merge', n: 'M2', name: 'BB shield key', s: 'graphite', tag: 'Recommended',
+    d: 'The master key with the B shield as its legend. It still reads as the app\'s shield key, and up close it\'s two Bs.',
+    draw: (p, u) => roundKey(p, u, { r: 30, legend: bb('shield', { right: L(p), left: L(p), cy: 50.5, w: 29, sw: 4.2 }) }) },
+  { fam: 'merge', n: 'M3', name: 'Keycap tile, BB shield', s: 'graphite',
+    d: 'K8\'s full-tile keycap carrying the B shield. The boldest of the merges.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${dish(u + 'd')}</defs>
+      <rect width="100" height="100" fill="${p.hotSide}"/>
+      <path d="${SQ}" transform="translate(5 2.5) scale(.9)" fill="url(#${u}t)"/>
+      <path d="${SQ}" transform="translate(13 10) scale(.74)" fill="url(#${u}d)"/>
+      ${bb('shield', { right: L(p), left: L(p), cy: 48, w: 38, sw: 5.4 })}` },
+];
+
+let uidN = 0;
+function icon(c, mode, size) {
+  const p = PAL[mode][c.s], u = 'u' + (uidN++);
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${c.name} icon">
+    <defs>${lin(u + 'g', p.g[0], p.g[1])}<clipPath id="${u}c"><path d="${SQ}"/></clipPath></defs>
+    <g clip-path="url(#${u}c)"><rect width="100" height="100" fill="url(#${u}g)"/>${c.draw(p, u)}</g></svg>`;
+}
+
+function render(mode) {
+  uidN = 0;
+  document.querySelectorAll('.grid').forEach(grid => {
+    grid.innerHTML = C.filter(c => c.fam === grid.dataset.family).map(c => `
+      <article class="concept${c.ref ? ' ref' : ''}">
+        <div class="hero">${icon(c, mode, 168)}
+          <div class="sizes">${icon(c, mode, 60)}<div class="row">${icon(c, mode, 40)}${icon(c, mode, 29)}${icon(c, mode, 20)}</div></div>
+        </div>
+        <div><h3><span>${c.n}</span>${c.name}</h3><p>${c.d}</p>${c.tag ? `<span class="tag">${c.tag}</span>` : ''}</div>
+      </article>`).join('');
+  });
+  const home = C.filter(c => !c.ref).map(c => `<div class="app">${icon(c, mode, 58)}<span>${c.n}</span></div>`).join('');
+  document.getElementById('homeDark').innerHTML = home;
+  document.getElementById('homeLight').innerHTML = home;
+}
+
+let current = 'light';
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  current = b.dataset.mode; render(current);
+}));
+render(current);
+document.fonts.load('800 20px "Bricolage Grotesque"').then(() => render(current), () => {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BestBlock icon concepts</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 40px; font: 14px/1.4 -apple-system, system-ui, sans-serif; background: #e8e8ed; color: #1d1d1f; }
+  @media (prefers-color-scheme: dark) { body { background: #161617; color: #f5f5f7; } }
+  .grid { display: grid; grid-template-columns: repeat(3, 240px); gap: 36px 40px; }
+  figure { margin: 0; }
+  .big svg { width: 220px; height: 220px; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28)); }
+  figcaption { margin-top: 14px; font-weight: 600; }
+  figcaption span { display: block; font-weight: 400; opacity: .6; }
+  body.detail .grid { grid-template-columns: repeat(2, 460px); }
+  body.detail .big svg { width: 440px; height: 440px; }
+  .sizes { display: flex; gap: 14px; align-items: end; margin-top: 10px; }
+  .sizes svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="tileNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243763"/><stop offset="1" stop-color="#070b18"/></linearGradient>
+    <linearGradient id="tileBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f95ff"/><stop offset="1" stop-color="#1338b8"/></linearGradient>
+    <linearGradient id="tileGraphite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+    <linearGradient id="tileCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a6b"/><stop offset="1" stop-color="#e2384d"/></linearGradient>
+    <linearGradient id="tileCrimson" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e1b2b"/><stop offset="1" stop-color="#3a0710"/></linearGradient>
+    <linearGradient id="tileSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#f3c14b"/><stop offset=".7" stop-color="#b9761b"/><stop offset="1" stop-color="#7a4310"/></linearGradient>
+    <linearGradient id="goldInner" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7cf62"/><stop offset=".6" stop-color="#c98a24"/><stop offset="1" stop-color="#8f5514"/></linearGradient>
+
+    <linearGradient id="glassBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="checkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e6ff"/></linearGradient>
+
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe3dc"/></linearGradient>
+    <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f0"/><stop offset="1" stop-color="#f3c6bc"/></linearGradient>
+    <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1b4a7"/><stop offset="1" stop-color="#c9707a"/></linearGradient>
+
+    <linearGradient id="highlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowBlue" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".45"/><stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+    <filter id="emboss" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#3b1d04" flood-opacity=".6"/></filter>
+  </defs>
+</svg>
+
+<div class="grid" id="grid"></div>
+
+<script>
+if (location.hash === "#detail") document.body.classList.add("detail");
+const SHIELD = "M100,20 L162,41 V96 C162,141 134,166 100,180 C66,166 38,141 38,96 V41 Z";
+const tile = (fill) =>
+  `<rect width="200" height="200" rx="45" fill="url(#${fill})"/>` +
+  `<rect x="1" y="1" width="198" height="198" rx="44" fill="url(#tileSheen)"/>`;
+const poly = (pts, fill, extra = "") =>
+  `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="${fill}" ${extra}/>`;
+const hsl = (h, s, l) => `hsl(${h} ${s}% ${Math.max(0, Math.min(100, l))}%)`;
+
+// A faceted lion head centered on (0,0), about 150 units across.
+// `pal` picks the colors so the same geometry makes gold, blue or silver lions.
+function lion(pal) {
+  let out = "";
+  // Mane: a jagged ring cut into gem-like facets. Each tuft is two triangles that meet at
+  // its peak; small triangles fill the valleys. Light comes from the top left.
+  const at = (r, ang) => [Math.cos(ang) * r, Math.sin(ang) * r];
+  const K = 11;
+  const shade = (ang, side) => {
+    const lit = 0.5 + 0.5 * Math.cos(ang + Math.PI * 0.75);
+    return hsl(pal.mane[0], pal.mane[1], pal.mane[2] - 6 + 30 * lit + (side ? 7 : -5));
+  };
+  for (let i = 0; i < K; i++) {
+    const a0 = (i / K) * Math.PI * 2 - Math.PI / 2 + Math.PI / K, step = (Math.PI * 2) / K;
+    const bottom = Math.sin(a0 + step / 2) > 0.5;
+    const peak = at(bottom ? 76 : 72 + 4 * Math.abs(Math.cos(a0 + step / 2)), a0 + step / 2);
+    const vL = at(56, a0), vR = at(56, a0 + step);
+    const iM = at(34, a0 + step / 2), iL = at(36, a0), iR = at(36, a0 + step);
+    out += poly([vL, peak, iM], shade(a0 + step * 0.3, true));
+    out += poly([peak, vR, iM], shade(a0 + step * 0.7, false));
+    out += poly([iL, vL, iM], shade(a0, false), 'opacity=".9"');
+    out += poly([iM, vR, iR], shade(a0 + step, true), 'opacity=".9"');
+  }
+  // Fill behind the face so no background shows between the jaw and the mane.
+  out += `<circle r="36" fill="${hsl(pal.mane[0], pal.mane[1], pal.mane[2] + 8)}"/>`;
+  // Ears.
+  for (const s of [-1, 1]) {
+    out += poly([[s * 22, -36], [s * 40, -52], [s * 36, -26]], hsl(pal.face[0], pal.face[1], pal.face[2] - 6));
+    out += poly([[s * 27, -36], [s * 37, -46], [s * 34, -31]], pal.inner);
+  }
+  // Face: low-poly facets, the right half a little darker.
+  const P = { top: [0, -44], tl: [-22, -40], el: [-33, -14], cl: [-31, 10], jl: [-17, 32], chin: [0, 43],
+              nb: [0, -6], nt: [0, 12], ml: [-12, 20], ce: [0, 27] };
+  const facets = [
+    [["top", "tl", "nb"], 16], [["tl", "el", "nb"], 10], [["el", "cl", "nb"], 4], [["cl", "nt", "nb"], 8],
+    [["cl", "ml", "nt"], 2], [["cl", "jl", "ml"], -4], [["ml", "jl", "ce"], -2], [["jl", "chin", "ce"], -8],
+  ];
+  for (const s of [-1, 1]) {
+    for (const [keys, dl] of facets) {
+      const pts = keys.map(k => [P[k][0] * s, P[k][1]]);
+      out += poly(pts, hsl(pal.face[0], pal.face[1], pal.face[2] + dl - (s > 0 ? 12 : 0)),
+                  `stroke="${hsl(pal.face[0], pal.face[1], pal.face[2] + dl - (s > 0 ? 12 : 0))}" stroke-width=".6" stroke-linejoin="round"`);
+    }
+  }
+  // Brow ridge highlight.
+  out += poly([[0, -44], [-6, -14], [0, -6], [6, -14]], hsl(pal.face[0], pal.face[1], pal.face[2] + 22), 'opacity=".7"');
+  // Muzzle, nose, eyes.
+  for (const sd of [-1, 1]) {
+    out += poly([[0, 17], [sd * 15, 16], [sd * 17, 27], [0, 26]], pal.muzzle, sd > 0 ? 'opacity=".88"' : "");
+    out += poly([[0, 26], [sd * 17, 27], [sd * 8, 35], [0, 33]], pal.muzzle, sd > 0 ? 'opacity=".75"' : 'opacity=".9"');
+  }
+  out += poly([[-12, 6], [12, 6], [0, 19]], pal.dark, 'stroke-linejoin="round" stroke="' + pal.dark + '" stroke-width="2"');
+  out += `<path d="M0,19 V26 M0,26 C-4,31 -9,31 -12,28 M0,26 C4,31 9,31 12,28" stroke="${pal.dark}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  for (const s of [-1, 1]) {
+    out += poly([[s * 7, -19], [s * 28, -25], [s * 24, -19], [s * 9, -15]], hsl(pal.face[0], pal.face[1], pal.face[2] - 22), 'opacity=".55"');
+    out += poly([[s * 9, -11], [s * 26, -17], [s * 18, -7]], pal.dark);
+    out += poly([[s * 13, -11], [s * 20, -13.5], [s * 17, -9]], pal.eye);
+  }
+  return out;
+}
+
+const PAL = {
+  gold:   { mane: [28, 82, 30], face: [38, 78, 58], inner: "#7a3f12", muzzle: "#f8e6c2", dark: "#2b1407", eye: "#ffd86b" },
+  azure:  { mane: [218, 80, 40], face: [210, 40, 88], inner: "#1d3f8f", muzzle: "#ffffff", dark: "#0e1d45", eye: "#7fc0ff" },
+  silver: { mane: [220, 8, 34], face: [220, 6, 76], inner: "#3a3a40", muzzle: "#f4f4f6", dark: "#111114", eye: "#ffffff" },
+  emboss: { mane: [36, 70, 42], face: [42, 80, 62], inner: "#7a4310", muzzle: "#fbe6b5", dark: "#4a2507", eye: "#fff1b8" },
+};
+
+const ICONS = [
+  { name: "Golden lion", note: "Low-poly guardian on night blue",
+    svg: () => tile("tileNavy") + `<rect width="200" height="200" rx="45" fill="url(#glow)"/>` +
+         `<g transform="translate(100,104) scale(1.12)" filter="url(#soft)">${lion(PAL.gold)}</g>` },
+  { name: "Lion crest", note: "Gold shield with an embossed lion",
+    svg: () => tile("tileCrimson") +
+         `<g filter="url(#soft)"><path d="${SHIELD}" fill="url(#gold)"/>` +
+         `<path d="${SHIELD}" transform="translate(100,100) scale(.86) translate(-100,-98)" fill="url(#goldInner)"/>` +
+         `<path d="M48,46 L100,28 L152,46 V70 C120,58 80,58 48,70 Z" fill="url(#highlight)" opacity=".55"/>` +
+         `<g transform="translate(100,104) scale(.58)" filter="url(#emboss)">${lion(PAL.emboss)}</g></g>` },
+  { name: "Azure lion", note: "The lion in the app's blue",
+    svg: () => tile("tileBlue") + `<rect width="200" height="200" rx="45" fill="url(#glowBlue)"/>` +
+         `<g transform="translate(100,104) scale(1.12)" filter="url(#soft)">${lion(PAL.azure)}</g>` },
+  { name: "Glass shield", note: "Frosted 3D shield, Liquid Glass feel",
+    svg: () => tile("tileBlue") +
+         `<g filter="url(#soft)"><path d="${SHIELD}" fill="url(#glassBody)" stroke="url(#glassEdge)" stroke-width="3"/>` +
+         `<path d="M44,45 L100,26 L156,45 V78 C122,64 78,64 44,78 Z" fill="url(#highlight)" opacity=".5"/>` +
+         `<path d="M70,102 L92,124 L134,80" fill="none" stroke="#0b2f8a" stroke-opacity=".25" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,4)"/>` +
+         `<path d="M70,102 L92,124 L134,80" fill="none" stroke="url(#checkGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>` },
+  { name: "Lion glass shield", note: "The two ideas combined",
+    svg: () => tile("tileNavy") + `<rect width="200" height="200" rx="45" fill="url(#glowBlue)" opacity=".6"/>` +
+         `<g filter="url(#soft)"><path d="${SHIELD}" fill="url(#glassBody)" stroke="url(#glassEdge)" stroke-width="3"/>` +
+         `<path d="M44,45 L100,26 L156,45 V78 C122,64 78,64 44,78 Z" fill="url(#highlight)" opacity=".35"/>` +
+         `<g transform="translate(100,102) scale(.62)">${lion(PAL.gold)}</g></g>` },
+  { name: "Silver lion", note: "Monochrome, premium, quiet",
+    svg: () => tile("tileGraphite") + `<rect width="200" height="200" rx="45" fill="url(#glowBlue)" opacity=".5"/>` +
+         `<g transform="translate(100,104) scale(1.12)" filter="url(#soft)">${lion(PAL.silver)}</g>` },
+];
+
+const svg = (inner, size) => `<svg viewBox="0 0 200 200" width="${size}" height="${size}">${inner}</svg>`;
+document.getElementById("grid").innerHTML = ICONS.map(icon => {
+  const inner = icon.svg();
+  return `<figure><div class="big">${svg(inner, 220)}</div>` +
+         `<div class="sizes">${[64, 32, 16].map(s => svg(inner, s)).join("")}</div>` +
+         `<figcaption>${icon.name}<span>${icon.note}</span></figcaption></figure>`;
+}).join("");
+</script>
+</body>
+</html>

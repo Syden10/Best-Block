@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BestBlock — round 3: K4 & K5</title>
+<meta name="claude:search" content="Third round of app icon concepts for BestBlock, a Safari ad blocker: sixteen variations of a lit magenta master key with a shield legend, seen from above and in three-quarter view. Each icon shows large and at launcher sizes with default, dark and tinted iOS modes and a home-screen preview. A brand exploration board in graphite and magenta.">
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+:root {
+  --magenta: #E6007A; --glow: #FF3D9A; --lit-side: #7A0041;
+  --chassis: #24272D; --chassis-2: #1C1E23; --tray: #16181C;
+  --ink: #E8EAEE; --ink-2: #A9AEB8; --ink-3: #7B818C; --rule: #343840;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--chassis-2); }
+body { margin: 0; color: var(--ink); font: 400 15px/1.5 "Bricolage Grotesque", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--magenta); color: #fff; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+
+header { padding: 64px clamp(20px, 6vw, 96px) 36px; display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+h1 { font-size: clamp(36px, 5.4vw, 68px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; margin: 0 0 16px; text-wrap: balance; }
+header p { margin: 0; max-width: 64ch; color: var(--ink-2); font-size: 17px; }
+
+.modes { display: flex; gap: 4px; padding: 4px; background: var(--tray); border-radius: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
+.modes button { font: 600 14px/1 "Bricolage Grotesque", sans-serif; color: var(--ink-2); border: 0; border-radius: 10px; padding: 13px 16px 14px; background: transparent; cursor: pointer; transition: color .2s, transform .12s; }
+.modes button:hover { color: var(--ink); }
+.modes button[aria-pressed="true"] { color: #fff; background: linear-gradient(var(--magenta), #C4006A); box-shadow: 0 2px 0 var(--lit-side), 0 4px 8px rgba(0,0,0,.4); }
+.modes button:active { transform: translateY(1px); }
+
+section { padding: 52px clamp(20px, 6vw, 96px); border-bottom: 1px solid var(--rule); }
+h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+.lede { margin: 0 0 40px; color: var(--ink-2); max-width: 70ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 48px 40px; }
+.concept { display: grid; gap: 16px; align-content: start; }
+.concept.ref { opacity: .55; }
+.hero { display: flex; gap: 18px; align-items: end; }
+.hero > .icon { width: 168px; height: 168px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+.sizes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.sizes .row { display: flex; gap: 10px; align-items: end; }
+.icon { display: block; flex: none; }
+.concept h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.concept h3 span { color: var(--ink-3); font-weight: 600; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.concept p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 46ch; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--glow); background: rgba(230,0,122,.12); padding: 2px 9px 3px; border-radius: 99px; margin-top: 8px; }
+
+.homes { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; }
+.home { border-radius: 36px; padding: 30px 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px 8px; justify-items: center; }
+.home.dark { background: radial-gradient(120% 90% at 20% 0%, #3a2a48 0%, #121318 60%); }
+.home.light { background: radial-gradient(120% 90% at 80% 0%, #ffd9c2 0%, #c9d6ee 70%); }
+.home .app { display: grid; gap: 6px; justify-items: center; }
+.home .app svg { width: 58px; height: 58px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+.home .app span { font: 500 11px/1 -apple-system, system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.home.light .app span { color: #1d1d1f; text-shadow: none; }
+
+footer { padding: 40px clamp(20px, 6vw, 96px) 64px; color: var(--ink-3); font-size: 14px; }
+footer p { max-width: 75ch; margin: 0 0 10px; }
+footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Round three: one key, two angles</h1>
+    <p>K4 looks straight down on the master key; K5 sees it from above at an angle, so its height shows. Each gets eight variations: legend weight, how far the key is pressed, what it sits in, and a light-chassis version to match the app's light theme.</p>
+  </div>
+  <div class="modes" role="group" aria-label="Icon appearance">
+    <button type="button" data-mode="light" aria-pressed="true">Default</button>
+    <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-mode="tinted" aria-pressed="false">Tinted</button>
+  </div>
+</header>
+
+<section>
+  <h2>K4 · From above</h2>
+  <p class="lede">Flat, frontal, the most legible at 29&nbsp;pt. The variations work on the material, so a flat view still feels like a real key.</p>
+  <div class="grid" data-family="top"></div>
+</section>
+
+<section>
+  <h2>K5 · Three-quarter</h2>
+  <p class="lede">The key as an object. The variations trade off how much height shows against how readable the shield stays when it's foreshortened.</p>
+  <div class="grid" data-family="iso"></div>
+</section>
+
+<section>
+  <h2>On a home screen</h2>
+  <p class="lede">Everything from this round at launcher size.</p>
+  <div class="homes">
+    <div class="home dark" id="homeDark"></div>
+    <div class="home light" id="homeLight"></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>My picks:</strong> T3 Pressed for the top-down version: it's the key exactly as the app shows it when protection is on. I3 Steeper for the three-quarter version: it keeps the height and the shield still reads.</p>
+  <p>The faded first item in each row is the round-two version, for comparison.</p>
+</footer>
+
+
+<script>
+{
+const SQ = (() => {
+  const n = 5, pts = [];
+  for (let i = 0; i < 360; i += 2) {
+    const t = i * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    pts.push([50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / n), 50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / n)].map(v => v.toFixed(2)).join(','));
+  }
+  return 'M' + pts.join('L') + 'Z';
+})();
+
+const PAL = {
+  light: {
+    graphite: { g: ['#3A3D45', '#1E2026'], mark: '#F2F3F5', mark2: '#8C919B', hot: '#E6007A', hotTop: '#FF3D9A', hotSide: '#7A0041', key: ['#4E525C', '#3C4048'], keySide: '#15171B', tray: '#16181C', glow: .6 },
+    magenta:  { g: ['#FF3D9A', '#D3006F'], mark: '#FFFFFF', mark2: '#FFB3D6', hot: '#23262C', hotTop: '#3A3D45', hotSide: '#0E0F12', key: ['#FFFFFF', '#F0F2F5'], keySide: '#9C0052', tray: '#B8005F', glow: 0 },
+  },
+  dark: {
+    graphite: { g: ['#1C1D21', '#0A0A0C'], mark: '#E6E7EA', mark2: '#6C717B', hot: '#FF2A8F', hotTop: '#FF4FA3', hotSide: '#6E003A', key: ['#34373E', '#2A2C32'], keySide: '#0C0D0F', tray: '#060607', glow: .7 },
+    magenta:  { g: ['#1C1D21', '#0A0A0C'], mark: '#FF3D9A', mark2: '#7A2A52', hot: '#E6E7EA', hotTop: '#FFFFFF', hotSide: '#7A7E86', key: ['#FF4FA3', '#E6007A'], keySide: '#6E003A', tray: '#060607', glow: 0 },
+  },
+};
+const T = { legend: '#111', g: ['#1A1A1A', '#0A0A0A'], mark: '#BDBDBD', mark2: '#5A5A5A', hot: '#FFFFFF', hotTop: '#FFFFFF', hotSide: '#7A7A7A', key: ['#3C3C3C', '#2E2E2E'], keySide: '#111', tray: '#050505', glow: .25 };
+PAL.light.paper = { g: ['#F4F5F7', '#D9DCE1'], mark: '#1E2026', mark2: '#8C919B', hot: '#E6007A', hotTop: '#FF4FA5', hotSide: '#9C0052', key: ['#FFFFFF', '#EEF0F3'], keySide: '#C2C7D0', tray: '#C9CDD4', glow: .45 };
+PAL.dark.paper = PAL.dark.graphite;
+PAL.tinted = { paper: T, graphite: T, magenta: { ...T, mark: '#FFFFFF', mark2: '#7A7A7A', hot: '#8A8A8A' } };
+
+const L = p => p.legend || '#fff';
+const lin = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const blur = (id, d) => `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${d}"/></filter>`;
+const dish = id => `<radialGradient id="${id}" cx=".42" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+
+// Shield drawn to match the app's outline legend: domed top, straight flanks, soft point. Box 21..79 × 15..86.
+const SHIELD = 'M50,15 C60,19.5 70,21.5 79,21.5 V48 C79,66 67,77.5 50,86 C33,77.5 21,66 21,48 V21.5 C30,21.5 40,19.5 50,15 Z';
+const place = (cx, cy, w, inner, ow = 58, oc = [50, 50.5]) => `<g transform="translate(${cx} ${cy}) scale(${w / ow}) translate(${-oc[0]} ${-oc[1]})">${inner}</g>`;
+const shieldLine = (cx, cy, w, col, sw) => place(cx, cy, w, `<path d="${SHIELD}" fill="none" stroke="${col}" stroke-width="${sw * 58 / w}" stroke-linejoin="round"/>`);
+const shieldFill = (cx, cy, w, col, extra = '') => place(cx, cy, w, `<path d="${SHIELD}" fill="${col}" ${extra}/>`);
+
+// Double B paths (stroke centre-lines), right half; the left half is the mirror.
+const BB = {
+  round: { r: 'M50,22 H62.5 A13,13 0 0 1 62.5,48 H50 M50,48 H64.5 A14,14 0 0 1 64.5,76 H50', stem: 'M50,22 V76', box: [57, 49] },
+  shield: { r: 'M50,20 H62 A12,12 0 0 1 62,44 H50 M50,44 H64 A13,13 0 0 1 73.5,65.5 C67,75 59,80 50,85', stem: 'M50,20 V85', box: [58, 52.5] },
+};
+const mirror = s => `<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+function bb(kind, { right, left, stem, sw = 9.5, gap = 0, cx = 50, cy, w }) {
+  const k = BB[kind], half = st => `<path d="${k.r}" stroke="${st}"/>`;
+  const r = `<g transform="translate(${gap} 0)">${half(right)}${gap ? `<path d="${k.stem}" stroke="${stem || right}"/>` : ''}</g>`;
+  const l = mirror(`<g transform="translate(${gap} 0)">${half(left)}${gap ? `<path d="${k.stem}" stroke="${left}"/>` : ''}</g>`);
+  const st = gap ? '' : `<path d="${k.stem}" stroke="${stem || right}"/>`;
+  let s = `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">${l}${r}${st}</g>`;
+  if (w) s = place(cx, cy, w, s.replace(`stroke-width="${sw}"`, `stroke-width="${sw * k.box[0] / w}"`), k.box[0], [50, k.box[1]]);
+  return s;
+}
+
+function roundKey(p, u, { r = 27, legend = '', lit = true, leak = false }) {
+  const top = lit ? `url(#${u}t)` : `url(#${u}k)`;
+  return `<defs>${lin(u + 't', p.hotTop, p.hot)}${lin(u + 'k', p.key[0], p.key[1])}${blur(u + 'b', 5)}${dish(u + 'd')}</defs>
+    <circle cx="50" cy="52" r="${r + 7}" fill="${p.tray}"/>
+    ${lit || leak ? `<circle cx="50" cy="${leak ? 52 : 54}" r="${r + (leak ? 4.5 : 3)}" fill="${p.hot}" opacity="${leak ? Math.min(1, p.glow + .35) : p.glow}" filter="url(#${u}b)"/>` : ''}
+    <circle cx="50" cy="53.5" r="${r}" fill="${lit ? p.hotSide : p.keySide}"/>
+    <circle cx="50" cy="50" r="${r}" fill="${top}"/>
+    <circle cx="50" cy="50" r="${r - 5}" fill="url(#${u}d)"/>${legend}`;
+}
+
+// Top-down key. tray: 'circle' | 'square' | 'none'. press: 0 (raised, full skirt) … 1 (pressed, skirt hidden).
+function topKey(p, u, { r = 33, tray = 'circle', press = .4, sw = 4.2, sh = 28, legend, rim = false, lit = true, glowBoost = 0 } = {}) {
+  const skirt = 6 * (1 - press) + 1, cy = 50 - skirt / 2 + .5;
+  const lg = legend ?? shieldLine(50, cy, sh, L(p), sw);
+  const tr = tray === 'circle' ? `<circle cx="50" cy="${cy + skirt / 2 + 1}" r="${r + 6}" fill="${p.tray}"/>`
+    : tray === 'square' ? `<path d="${SQ}" transform="translate(9 9) scale(.82)" fill="${p.tray}"/>` : '';
+  return `<defs>${lin(u + 't', p.hotTop, p.hot)}${lin(u + 'k', p.key[0], p.key[1])}${blur(u + 'b', 5 + glowBoost * 3)}${dish(u + 'd')}
+      ${lin(u + 'rim', '#fff', '#fff')}<linearGradient id="${u}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    ${tr}
+    ${lit ? `<circle cx="50" cy="${cy + skirt}" r="${r + 2 + glowBoost * 3}" fill="${p.hot}" opacity="${Math.min(1, p.glow + glowBoost * .3)}" filter="url(#${u}b)"/>` : ''}
+    <circle cx="50" cy="${cy + skirt}" r="${r}" fill="${lit ? p.hotSide : p.keySide}"/>
+    <circle cx="50" cy="${cy}" r="${r}" fill="url(#${u}${lit ? 't' : 'k'})"/>
+    <circle cx="50" cy="${cy}" r="${r - 6}" fill="url(#${u}d)"/>
+    ${rim ? `<circle cx="50" cy="${cy}" r="${r - .8}" fill="none" stroke="url(#${u}e)" stroke-width="1.4"/>` : ''}
+    ${lg}`;
+}
+
+// Three-quarter key: top ellipse rx × ry at cy, skirt of height h below it.
+function isoKey(p, u, { rx = 30, ry = 19, h = 10, cy = 46, tray = true, upright = false, sh = 22, sw = 3.4, lift = 0, plate = false } = {}) {
+  const base = cy + h;
+  const sq = ry / rx;
+  const legend = upright
+    ? shieldLine(50, cy - 1, sh * .82, L(p), sw)
+    : `<g transform="translate(50 ${cy}) scale(1 ${sq}) translate(-50 ${-cy})">${shieldLine(50, cy, sh, L(p), sw)}</g>`;
+  return `<defs>${lin(u + 't', p.hotTop, p.hot)}${blur(u + 'b', 5)}${blur(u + 's', 3)}${dish(u + 'd')}
+      <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+    ${plate ? `<path d="M-4,${base + 8} Q50,${base - 26} 104,${base + 8} V100 H-4 Z" fill="${p.key[1]}"/><path d="M-4,${base + 8} Q50,${base - 26} 104,${base + 8}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1"/>` : ''}
+    ${tray ? `<ellipse cx="50" cy="${base + 2}" rx="${rx + 6}" ry="${ry + 5}" fill="${p.tray}"/>` : ''}
+    ${lift ? `<ellipse cx="50" cy="${base + lift + 4}" rx="${rx * .9}" ry="${ry * .7}" fill="#000" opacity=".45" filter="url(#${u}s)"/>` : ''}
+    <ellipse cx="50" cy="${base + lift * .6}" rx="${rx + 3}" ry="${ry + 2}" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+    <path d="M${50 - rx},${cy} V${base} A${rx},${ry} 0 0 0 ${50 + rx},${base} V${cy} Z" fill="${p.hotSide}"/>
+    <path d="M${50 - rx},${cy} V${base} A${rx},${ry} 0 0 0 ${50 + rx},${base} V${cy} Z" fill="url(#${u}c)"/>
+    <ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${u}t)"/>
+    <ellipse cx="50" cy="${cy}" rx="${rx - 5}" ry="${ry - 4}" fill="url(#${u}d)"/>
+    <ellipse cx="50" cy="${cy}" rx="${rx - .6}" ry="${ry - .6}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+    ${legend}`;
+}
+
+const C = [
+  // ── K4 from above
+  { fam: 'top', n: 'K4', ref: 1, name: 'Round two', s: 'graphite', d: 'Full-bleed lit key, outline shield.', draw: (p, u) => roundKey(p, u, { r: 33, legend: shieldLine(50, 50, 28, L(p), 4.2) }) },
+  { fam: 'top', n: 'T1', name: 'Heavier legend', s: 'graphite',
+    d: 'Same key, shield drawn at a heavier weight. The outline survives at 29 pt instead of turning into a smudge.',
+    draw: (p, u) => topKey(p, u, { sw: 5.6, sh: 29 }) },
+  { fam: 'top', n: 'T2', name: 'Raised', s: 'graphite',
+    d: 'The key at full height, skirt showing: the off-to-on moment, just before you press.',
+    draw: (p, u) => topKey(p, u, { press: 0, r: 31 }) },
+  { fam: 'top', n: 'T3', name: 'Pressed', s: 'graphite', tag: 'Recommended',
+    d: 'Pressed down and fully lit, as the app shows it with every filter on. Less skirt, more glow, a crisp rim light on top.',
+    draw: (p, u) => topKey(p, u, { press: .9, rim: true, glowBoost: .6, sw: 4.8 }) },
+  { fam: 'top', n: 'T4', name: 'Floating', s: 'graphite',
+    d: 'No tray: the key sits in its own pool of light on the graphite. Simpler, and the glow does the framing.',
+    draw: (p, u) => topKey(p, u, { tray: 'none', glowBoost: 1, r: 32 }) },
+  { fam: 'top', n: 'T5', name: 'Square well', s: 'graphite',
+    d: 'The round key in a socket that follows the icon\'s own shape, like a key set into a keyboard deck.',
+    draw: (p, u) => topKey(p, u, { tray: 'square', r: 31, rim: true }) },
+  { fam: 'top', n: 'T6', name: 'Oversize', s: 'graphite',
+    d: 'The key grows past the edges of its tray, cropped by the icon. Maximum magenta; the tile becomes a close-up.',
+    draw: (p, u) => topKey(p, u, { r: 40, tray: 'none', press: .7, rim: true, sh: 31, sw: 5 }) },
+  { fam: 'top', n: 'T7', name: 'Light chassis', s: 'paper',
+    d: 'The app\'s light theme: pale aluminium deck, the same lit key. Stands out among dark icons.',
+    draw: (p, u) => topKey(p, u, { press: .8, rim: true, sw: 4.8 }) },
+  { fam: 'top', n: 'T8', name: 'Shield with B', s: 'graphite',
+    d: 'The heavier shield with a small B inside it, so the key is BestBlock\'s and not any security app\'s.',
+    draw: (p, u) => topKey(p, u, { press: .8, rim: true, legend: shieldLine(50, 47.4, 30, L(p), 4.4) + `<text x="50" y="55.4" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="17" text-anchor="middle" fill="${L(p)}">B</text>` }) },
+
+  // ── K5 three-quarter
+  { fam: 'iso', n: 'K5', ref: 1, name: 'Round two', s: 'graphite', d: 'Three-quarter view, shield foreshortened.', draw: (p, u) => isoKey(p, u, {}) },
+  { fam: 'iso', n: 'I1', name: 'Bigger', s: 'graphite',
+    d: 'The same view filling more of the icon, with a shaded skirt so it reads as a cylinder rather than a disc.',
+    draw: (p, u) => isoKey(p, u, { rx: 35, ry: 22, h: 12, cy: 43, sh: 26, sw: 4 }) },
+  { fam: 'iso', n: 'I2', name: 'Tall', s: 'graphite',
+    d: 'A deeper skirt: the key is clearly a thing you can push. The most physical of the set.',
+    draw: (p, u) => isoKey(p, u, { rx: 31, ry: 19, h: 18, cy: 39, sh: 23, sw: 3.8 }) },
+  { fam: 'iso', n: 'I3', name: 'Steeper', s: 'graphite', tag: 'Recommended',
+    d: 'Viewed from higher up, so the top is rounder and the shield barely foreshortens. Keeps the depth, recovers the legibility.',
+    draw: (p, u) => isoKey(p, u, { rx: 34, ry: 27, h: 9, cy: 45, sh: 28, sw: 4.4 }) },
+  { fam: 'iso', n: 'I4', name: 'Upright shield', s: 'graphite',
+    d: 'The key in perspective but the shield standing upright, like a label facing you. Less literal, much clearer small.',
+    draw: (p, u) => isoKey(p, u, { rx: 34, ry: 22, h: 12, cy: 44, upright: true, sh: 30, sw: 4.4 }) },
+  { fam: 'iso', n: 'I5', name: 'Pressed in', s: 'graphite',
+    d: 'Pushed nearly flush with its tray, light leaking around the rim. The "on" state seen at an angle.',
+    draw: (p, u) => isoKey(p, u, { rx: 32, ry: 21, h: 3.5, cy: 49, sh: 25, sw: 4 }) },
+  { fam: 'iso', n: 'I6', name: 'Hovering', s: 'graphite',
+    d: 'Lifted off its shadow, mid-press or mid-release. A bit of motion in a still icon.',
+    draw: (p, u) => isoKey(p, u, { rx: 31, ry: 20, h: 10, cy: 38, tray: false, lift: 10, sh: 24, sw: 3.8 }) },
+  { fam: 'iso', n: 'I7', name: 'On the deck', s: 'graphite',
+    d: 'The keyboard deck curves away behind the key, so the icon is a cropped view of the app\'s keyboard.',
+    draw: (p, u) => isoKey(p, u, { rx: 31, ry: 20, h: 12, cy: 44, plate: true, sh: 24, sw: 3.8 }) },
+  { fam: 'iso', n: 'I8', name: 'Light chassis', s: 'paper',
+    d: 'The steeper view on the app\'s light deck.',
+    draw: (p, u) => isoKey(p, u, { rx: 34, ry: 27, h: 9, cy: 45, sh: 28, sw: 4.4 }) },
+];
+
+let uidN = 0;
+function icon(c, mode, size) {
+  const p = PAL[mode][c.s], u = 'u' + (uidN++);
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${c.name} icon">
+    <defs>${lin(u + 'g', p.g[0], p.g[1])}<clipPath id="${u}c"><path d="${SQ}"/></clipPath></defs>
+    <g clip-path="url(#${u}c)"><rect width="100" height="100" fill="url(#${u}g)"/>${c.draw(p, u)}</g></svg>`;
+}
+
+function render(mode) {
+  uidN = 0;
+  document.querySelectorAll('.grid').forEach(grid => {
+    grid.innerHTML = C.filter(c => c.fam === grid.dataset.family).map(c => `
+      <article class="concept${c.ref ? ' ref' : ''}">
+        <div class="hero">${icon(c, mode, 168)}
+          <div class="sizes">${icon(c, mode, 60)}<div class="row">${icon(c, mode, 40)}${icon(c, mode, 29)}${icon(c, mode, 20)}</div></div>
+        </div>
+        <div><h3><span>${c.n}</span>${c.name}</h3><p>${c.d}</p>${c.tag ? `<span class="tag">${c.tag}</span>` : ''}</div>
+      </article>`).join('');
+  });
+  const home = C.filter(c => !c.ref).map(c => `<div class="app">${icon(c, mode, 58)}<span>${c.n}</span></div>`).join('');
+  document.getElementById('homeDark').innerHTML = home;
+  document.getElementById('homeLight').innerHTML = home;
+}
+
+let current = 'light';
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  current = b.dataset.mode; render(current);
+}));
+render(current);
+document.fonts.load('800 20px "Bricolage Grotesque"').then(() => render(current), () => {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* BestBlock — leftover YouTube ad UI. Disabled when the page is flagged off. */
+html:not([data-bestblock-yt="off"]) :is(
+    ytd-ad-slot-renderer,
+    ytd-in-feed-ad-layout-renderer,
+    ytd-display-ad-renderer,
+    ytd-promoted-sparkles-web-renderer,
+    ytd-promoted-video-renderer,
+    ytd-compact-promoted-video-renderer,
+    ytd-banner-promo-renderer,
+    ytd-statement-banner-renderer,
+    ytd-video-masthead-ad-v3-renderer,
+    ytd-primetime-promo-renderer,
+    ytd-player-legacy-desktop-watch-ads-renderer,
+    ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+    ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer),
+    ytd-merch-shelf-renderer,
+    #masthead-ad,
+    #player-ads,
+    .ytd-player-legacy-desktop-watch-ads-renderer,
+    .ytp-ad-overlay-container,
+    .ytp-ad-overlay-slot,
+    .ytp-featured-product,
+    ytm-promoted-sparkles-web-renderer,
+    ytm-companion-ad-renderer,
+    ytm-ad-slot-renderer,
+    ad-slot-renderer
+) {
+    display: none !important;
+}

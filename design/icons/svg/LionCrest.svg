@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="1024" height="1024"><defs><linearGradient id="LionCrest-tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a6b"/><stop offset="1" stop-color="#050d26"/></linearGradient>
+<radialGradient id="LionCrest-tglow" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="LionCrest-tsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".08" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="LionCrest-bev" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="4.5" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="4.5" specularConstant="0.9" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting>
+<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+<feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+<feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1"/>
+</filter><filter id="LionCrest-bevs" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="2" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="2" specularConstant="0.6" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting>
+<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+<feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+<feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1"/>
+</filter><filter id="LionCrest-ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#000" flood-opacity="0.45"/></filter><filter id="LionCrest-bevrim" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1.25" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+<feSpecularLighting in="b" surfaceScale="6" specularConstant="1.2" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="44"/></feSpecularLighting>
+<feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+<feBlend in="SourceGraphic" in2="d2" mode="multiply" result="m"/>
+<feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3="1"/>
+</filter><linearGradient id="LionCrest-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4fd1"/><stop offset="1" stop-color="#0a2272"/></linearGradient><filter id="LionCrest-bev-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><rect width="200" height="200" rx="45" fill="url(#LionCrest-tg)"/>
+<rect width="200" height="200" rx="45" fill="url(#LionCrest-tglow)"/>
+<rect x=".75" y=".75" width="198.5" height="198.5" rx="44.3" fill="none" stroke="url(#LionCrest-tsheen)" stroke-width="1.5"/><g filter="url(#LionCrest-ds)"><path d="M100,26 C120,36 140,40 160,40 C162,96 150,142 100,176 C50,142 38,96 40,40 C60,40 80,36 100,26 Z" fill="#e3a93a" filter="url(#LionCrest-bevrim)"/></g><path d="M100,26 C120,36 140,40 160,40 C162,96 150,142 100,176 C50,142 38,96 40,40 C60,40 80,36 100,26 Z" transform="translate(100,101) scale(0.86) translate(-100,-100)" fill="url(#LionCrest-enamel)"/><path d="M100,26 C120,36 140,40 160,40 C162,96 150,142 100,176 C50,142 38,96 40,40 C60,40 80,36 100,26 Z" transform="translate(100,101) scale(0.86) translate(-100,-100)" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.5"/><g transform="translate(100,98) scale(0.56) translate(-100,-104)">
+<g filter="url(#LionCrest-ds)"><path d="M92.3,75 Q81.2,36.8 116.1,24.6 Q118.4,56 107.7,75 Z M115.1,78.1 Q134.6,42.6 168.2,58.8 Q147.3,82.9 125.9,88.9 Z M129,96.3 Q169.5,84.6 182.3,120.7 Q149.2,122.9 129,111.7 Z M125.9,119.1 Q165.7,141 148.8,177.5 Q122.2,153.7 115.1,129.9 Z M107.7,133 Q120.6,178 82.1,192.2 Q80.2,155.5 92.3,133 Z M84.9,129.9 Q63,169.7 26.5,152.8 Q50.3,126.2 74.1,119.1 Z M71,111.7 Q30.5,123.4 17.7,87.3 Q50.8,85.1 71,96.3 Z M74.1,88.9 Q38.6,69.4 54.8,35.8 Q78.9,56.7 84.9,78.1 Z" fill="#b8681a" filter="url(#LionCrest-bev)"/></g>
+<g filter="url(#LionCrest-ds)"><path d="M104,74.3 Q108.4,34.5 145.4,36.6 Q135.5,66.6 118.2,80.2 Z M123.8,85.8 Q156.1,60.1 181.3,88.1 Q152.2,102.6 129.7,100 Z M129.7,108 Q173.4,112.9 171.6,152.2 Q138.9,140.9 123.8,122.2 Z M118.2,127.8 Q147.2,164.2 117.1,191.9 Q101.5,159 104,133.7 Z M96,133.7 Q90.8,179.9 50,178.3 Q62.1,143.9 81.8,127.8 Z M76.2,122.2 Q41.8,149.6 15.3,120.5 Q46.4,105.4 70.3,108 Z M70.3,100 Q29.3,95.4 31.3,57.7 Q62.1,68.1 76.2,85.8 Z M81.8,80.2 Q56.8,48.9 84.4,24.3 Q98.6,52.5 96,74.3 Z" fill="#a65a14" filter="url(#LionCrest-bev)"/></g>
+<g filter="url(#LionCrest-ds)"><path d="M98.1,78.1 Q95.4,50.8 126.3,48.9 Q124.3,71.3 112.9,81.4 Z M119.1,86.4 Q139.6,66.4 161.1,89.8 Q141.4,102.5 125.7,100 Z M125.7,108 Q156.5,111.8 151.6,144.8 Q127.8,136.4 119.1,121.6 Z M112.9,126.6 Q129.9,154.5 100.3,171.9 Q91.8,146.8 98.1,129.9 Z M90.4,128.2 Q79.4,158.3 47.7,146.1 Q61.7,124.1 78.6,118.7 Z M75.1,111.6 Q47,121 37.5,90 Q61.6,87.1 75.1,96.4 Z M78.6,89.3 Q55.2,74.2 73,48.6 Q89.5,64.4 90.4,79.8 Z" fill="#d98d26" filter="url(#LionCrest-bev)"/></g>
+<g filter="url(#LionCrest-ds)"><path d="M109.6,79.8 Q119.1,53.7 148,65.3 Q136.3,84.9 121.4,89.3 Z M124.9,96.4 Q153,87 162.5,118 Q138.4,120.9 124.9,111.6 Z M121.4,118.7 Q148.4,136.1 129.4,164.4 Q111.1,145.8 109.6,128.2 Z M101.9,129.9 Q105.1,162.5 70.8,165.3 Q74,139 87.1,126.6 Z M80.9,121.6 Q58.7,143.3 36,118.9 Q57.3,105.5 74.3,108 Z M74.3,100 Q45.9,96.5 50.8,65.1 Q73,72.6 80.9,86.4 Z M87.1,81.4 Q72.8,58.1 99.7,42.9 Q107.7,64 101.9,78.1 Z" fill="#c97d1f" filter="url(#LionCrest-bev)"/></g>
+<g filter="url(#LionCrest-ds)"><g filter="url(#LionCrest-bev)"><circle cx="70" cy="70" r="11" fill="#f0bb4e"/><circle cx="130" cy="70" r="11" fill="#f0bb4e"/></g></g>
+<circle cx="70.5" cy="70.5" r="5.5" fill="#9a5514"/><circle cx="129.5" cy="70.5" r="5.5" fill="#9a5514"/>
+<g filter="url(#LionCrest-ds)"><path d="M100,62 C116,62 130,68 136,80 C142,92 140,108 134,120 C128,134 116,148 100,152 C84,148 72,134 66,120 C60,108 58,92 64,80 C70,68 84,62 100,62 Z" fill="#f0bb4e" filter="url(#LionCrest-bev)"/></g>
+<path d="M93,66 C96,84 92,100 89,111 H111 C108,100 104,84 107,66 C103,64 97,64 93,66 Z" fill="#f7cf70" opacity=".55" filter="url(#LionCrest-bev-soft)"/>
+<path d="M100,121 C92,116 79,118 77,129 C76,140 89,145 100,139 C111,145 124,140 123,129 C121,118 108,116 100,121 Z" fill="#fbe3a8" filter="url(#LionCrest-bevs)"/>
+<path d="M68,88 C78,80 90,82 96,92 M132,88 C122,80 110,82 104,92" fill="none" stroke="#a8641a" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+<path d="M72,92 C80,90 88,92 93,98 C85,99 78,97 72,92 Z" fill="#3b1d06"/><path d="M128,92 C120,90 112,92 107,98 C115,99 122,97 128,92 Z" fill="#3b1d06"/>
+<circle cx="85" cy="94.6" r="1.3" fill="#ffd56a"/><circle cx="115" cy="94.6" r="1.3" fill="#ffd56a"/>
+<path d="M88,111 C88,106 112,106 112,111 C112,118 105,123 100,124 C95,123 88,118 88,111 Z" fill="#3b1d06" filter="url(#LionCrest-bevs)"/>
+<path d="M100,124 V131 M89,135 C95,139 100,136 100,131 C100,136 105,139 111,135" fill="none" stroke="#3b1d06" stroke-width="2.4" stroke-linecap="round"/>
+</g></svg>

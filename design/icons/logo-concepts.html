@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BestBlock — logo & icon concepts</title>
+<meta name="claude:search" content="A concept sheet of seventeen app icon and logo designs for BestBlock, a Safari ad blocker. Each icon is shown large and at launcher sizes, with a switch for default, dark and tinted iOS icon modes, a home-screen preview and four wordmark lockups. Looks like a brand exploration board in graphite and magenta.">
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+:root {
+  --magenta: #E6007A; --glow: #FF3D9A; --lit-side: #7A0041;
+  --chassis: #24272D; --chassis-2: #1C1E23; --tray: #16181C;
+  --ink: #E8EAEE; --ink-2: #A9AEB8; --ink-3: #7B818C; --rule: #343840;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--chassis-2); }
+body {
+  margin: 0; color: var(--ink);
+  font: 400 15px/1.5 "Bricolage Grotesque", sans-serif;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--magenta); color: #fff; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+
+header {
+  padding: 72px clamp(24px, 6vw, 96px) 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end;
+  border-bottom: 1px solid var(--rule);
+}
+h1 { font-size: clamp(40px, 6vw, 76px); line-height: .95; font-weight: 800; letter-spacing: -0.035em; margin: 0 0 18px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--glow); }
+header p { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+
+.modes { display: flex; gap: 4px; padding: 4px; background: var(--tray); border-radius: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
+.modes button {
+  font: 600 14px/1 "Bricolage Grotesque", sans-serif; color: var(--ink-2);
+  border: 0; border-radius: 10px; padding: 11px 16px 12px; background: transparent; cursor: pointer;
+  transition: background .2s cubic-bezier(.2,.8,.2,1), color .2s, transform .12s;
+}
+.modes button:hover { color: var(--ink); }
+.modes button[aria-pressed="true"] {
+  color: #fff; background: linear-gradient(var(--magenta), #C4006A);
+  box-shadow: 0 2px 0 var(--lit-side), 0 4px 8px rgba(0,0,0,.4);
+}
+.modes button:active { transform: translateY(1px); }
+
+section { padding: 56px clamp(24px, 6vw, 96px); border-bottom: 1px solid var(--rule); }
+h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+.lede { margin: 0 0 40px; color: var(--ink-2); max-width: 70ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 48px 40px; }
+.concept { display: grid; gap: 16px; align-content: start; }
+.hero { display: flex; gap: 18px; align-items: end; }
+.hero > .icon { width: 168px; height: 168px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+.sizes { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.sizes .row { display: flex; gap: 10px; align-items: end; }
+.icon { display: block; }
+.concept h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.concept h3 span { color: var(--ink-3); font-weight: 600; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.concept p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 46ch; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--glow); background: rgba(230,0,122,.12); padding: 2px 9px 3px; border-radius: 99px; margin-top: 8px; }
+
+/* Home screen strips */
+.homes { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; }
+.home { border-radius: 36px; padding: 30px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 12px; justify-items: center; }
+.home.dark { background: radial-gradient(120% 90% at 20% 0%, #3a2a48 0%, #121318 60%); }
+.home.light { background: radial-gradient(120% 90% at 80% 0%, #ffd9c2 0%, #c9d6ee 70%); }
+.home .app { display: grid; gap: 6px; justify-items: center; }
+.home .app svg { width: 62px; height: 62px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+.home .app span { font: 500 11px/1 -apple-system, system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.home.light .app span { color: #1d1d1f; text-shadow: none; }
+
+/* Wordmarks */
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+.mark { border-radius: 24px; padding: 48px 36px; min-height: 190px; display: grid; place-items: center; position: relative; }
+.mark.d { background: var(--chassis); }
+.mark.l { background: #F1F2F4; color: #15181E; }
+.mark.m { background: linear-gradient(var(--glow), var(--magenta)); color: #fff; }
+.mark figcaption { position: absolute; left: 22px; bottom: 16px; font-size: 13px; color: var(--ink-3); }
+.mark.l figcaption { color: #6b7280; }
+.mark.m figcaption { color: rgba(255,255,255,.8); }
+.lock { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 50px; letter-spacing: -0.035em; line-height: 1; }
+.lock svg { width: 64px; height: 64px; flex: none; }
+.lock .thin { font-weight: 400; }
+.keyword { display: inline-flex; align-items: baseline; gap: 6px; font-size: 48px; letter-spacing: -0.03em; line-height: 1; }
+.keyword .cap {
+  font-weight: 800; color: #fff; padding: 10px 16px 14px; border-radius: 14px;
+  background: linear-gradient(var(--magenta), #C4006A);
+  box-shadow: 0 5px 0 var(--lit-side), 0 10px 18px rgba(21,24,30,.18);
+}
+.stamp { font-weight: 800; font-size: 54px; letter-spacing: -0.04em; line-height: 1; display: inline-flex; align-items: baseline; }
+.stamp i { display: inline-block; width: .62em; height: .62em; background: #23262C; border-radius: .12em; margin: 0 .03em; transform: translateY(.02em); }
+
+footer { padding: 40px clamp(24px, 6vw, 96px) 64px; color: var(--ink-3); font-size: 14px; }
+footer p { max-width: 75ch; margin: 0 0 10px; }
+footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Seventeen marks for <em>BestBlock</em></h1>
+    <p>The app is drawn as a little keyboard: graphite keys, one magenta key that lights when protection is on. The shipped icon is a green shield that could belong to any VPN. These concepts pull the icon into the app's own world. Switch to Dark or Tinted to see how each one holds up in the iOS 18 icon modes.</p>
+  </div>
+  <div class="modes" role="group" aria-label="Icon appearance">
+    <button type="button" data-mode="light" aria-pressed="true">Default</button>
+    <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-mode="tinted" aria-pressed="false">Tinted</button>
+  </div>
+</header>
+
+<section>
+  <h2>Keycaps</h2>
+  <p class="lede">Straight from the app's interface. The icon becomes the thing you press on the first screen, so the home screen and the app read as one object.</p>
+  <div class="grid" data-family="keys"></div>
+</section>
+
+<section>
+  <h2>Blocks</h2>
+  <p class="lede">The name taken literally: square units, walls, a slot that's been cut out. Flat, geometric, and the strongest at 29&nbsp;pt.</p>
+  <div class="grid" data-family="blocks"></div>
+</section>
+
+<section>
+  <h2>Letterforms</h2>
+  <p class="lede">Monograms that do the blocking inside the letter itself. These double as the wordmark's anchor.</p>
+  <div class="grid" data-family="letters"></div>
+</section>
+
+<section>
+  <h2>Shields, reworked</h2>
+  <p class="lede">If the shield has to stay, it should at least be BestBlock's shield. Each keeps the reassurance and drops the generic look.</p>
+  <div class="grid" data-family="shields"></div>
+</section>
+
+<section>
+  <h2>On a home screen</h2>
+  <p class="lede">All seventeen at real launcher size, against a dark and a light wallpaper. The ones that still read here are the ones worth taking further.</p>
+  <div class="homes">
+    <div class="home dark" id="homeDark"></div>
+    <div class="home light" id="homeLight"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Wordmarks</h2>
+  <p class="lede">Set in Bricolage Grotesque: a grotesk with ink-trap quirks that keeps the name from looking like a utility. Each pairs with one of the marks above.</p>
+  <div class="marks">
+    <figure class="mark d"><div class="lock" id="lockA"><span>BestBlock</span></div><figcaption>With 13 · b-block</figcaption></figure>
+    <figure class="mark l"><div class="keyword"><span>best</span><span class="cap">block</span></div><figcaption>The keycap as a word</figcaption></figure>
+    <figure class="mark m"><div class="stamp">Best<i></i>lock</div><figcaption>The B becomes the block</figcaption></figure>
+    <figure class="mark l"><div class="lock" id="lockB"><span><span class="thin">best</span>block</span></div><figcaption>With 01 · master key</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <p><strong>My picks:</strong> 13 b-block for the most ownable mark (it is the logo and the icon at once), 02 B key for the closest tie to the app, 09 Switch for the clearest story ("one switch").</p>
+  <p>Every concept here is SVG. The text-based ones use Bricolage Grotesque; the chosen one gets its letter converted to outlines before export to 1024&nbsp;px and the macOS sizes.</p>
+</footer>
+
+<script>
+const SQ = (() => { // iOS-style continuous squircle, 100×100
+  const n = 5, pts = [];
+  for (let i = 0; i < 360; i += 2) {
+    const t = i * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    pts.push([50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / n), 50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / n)].map(v => v.toFixed(2)).join(','));
+  }
+  return 'M' + pts.join('L') + 'Z';
+})();
+
+const PAL = {
+  light: {
+    graphite: { g: ['#3A3D45', '#1E2026'], mark: '#F2F3F5', mark2: '#8C919B', hot: '#E6007A', hotTop: '#FF3D9A', hotSide: '#7A0041', key: ['#4E525C', '#3C4048'], keySide: '#15171B', tray: '#16181C', glow: .6 },
+    magenta:  { g: ['#FF3D9A', '#D3006F'], mark: '#FFFFFF', mark2: '#FFB3D6', hot: '#23262C', hotTop: '#3A3D45', hotSide: '#0E0F12', key: ['#FFFFFF', '#F0F2F5'], keySide: '#9C0052', tray: '#B8005F', glow: 0 },
+    white:    { g: ['#FFFFFF', '#E9EBEF'], mark: '#1E2026', mark2: '#B9BEC7', hot: '#E6007A', hotTop: '#FF3D9A', hotSide: '#9C0052', key: ['#FFFFFF', '#F0F2F5'], keySide: '#C2C7D0', tray: '#D5D9DF', glow: .3 },
+  },
+  dark: {
+    graphite: { g: ['#1C1D21', '#0A0A0C'], mark: '#E6E7EA', mark2: '#6C717B', hot: '#FF2A8F', hotTop: '#FF4FA3', hotSide: '#6E003A', key: ['#34373E', '#2A2C32'], keySide: '#0C0D0F', tray: '#060607', glow: .7 },
+    magenta:  { g: ['#1C1D21', '#0A0A0C'], mark: '#FF3D9A', mark2: '#7A2A52', hot: '#E6E7EA', hotTop: '#FFFFFF', hotSide: '#7A7E86', key: ['#FF4FA3', '#E6007A'], keySide: '#6E003A', tray: '#060607', glow: 0 },
+    white:    { g: ['#1C1D21', '#0A0A0C'], mark: '#E6E7EA', mark2: '#4A4E56', hot: '#FF2A8F', hotTop: '#FF4FA3', hotSide: '#6E003A', key: ['#34373E', '#2A2C32'], keySide: '#0C0D0F', tray: '#060607', glow: .5 },
+  },
+};
+const T = { legend: '#111', g: ['#1A1A1A', '#0A0A0A'], mark: '#BDBDBD', mark2: '#5A5A5A', hot: '#FFFFFF', hotTop: '#FFFFFF', hotSide: '#7A7A7A', key: ['#3C3C3C', '#2E2E2E'], keySide: '#111', tray: '#050505', glow: .25 };
+PAL.tinted = { graphite: T, magenta: { ...T, mark: '#FFFFFF', hot: '#8A8A8A', hotTop: '#A0A0A0', hotSide: '#3A3A3A', key: ['#FFFFFF', '#DADADA'], keySide: '#6A6A6A' }, white: T };
+
+let uidN = 0;
+const F = 'font-family="Bricolage Grotesque, -apple-system, Helvetica, sans-serif" font-weight="800" text-anchor="middle"';
+const lin = (id, a, b, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const blur = (id, d) => `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${d}"/></filter>`;
+const shadow = id => `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#000" flood-opacity=".35"/></filter>`;
+const SHIELD = 'M50,15 C60,19.5 70,21.5 79,21.5 V48 C79,66 67,77.5 50,86 C33,77.5 21,66 21,48 V21.5 C30,21.5 40,19.5 50,15 Z';
+
+const C = [
+  // ── Keycaps
+  { fam: 'keys', n: '01', name: 'Master key', s: 'graphite', tag: 'Closest to the app',
+    d: 'The big round key from the first screen, lit. No legend: the glow is the message.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${blur(u + 'b', 5)}
+      <radialGradient id="${u}d" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="50" cy="52" r="34" fill="${p.tray}"/>
+      <circle cx="50" cy="54" r="30" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+      <circle cx="50" cy="53.5" r="27" fill="${p.hotSide}"/>
+      <circle cx="50" cy="50" r="27" fill="url(#${u}t)"/>
+      <circle cx="50" cy="50" r="22" fill="url(#${u}d)"/>` },
+  { fam: 'keys', n: '02', name: 'B key', s: 'graphite', tag: 'Recommended',
+    d: 'One square keycap with a B legend, sitting in its tray with the backlight bleeding out underneath.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${blur(u + 'b', 5)}
+      <linearGradient id="${u}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>
+      <rect x="18" y="19" width="64" height="66" rx="16" fill="${p.tray}"/>
+      <rect x="22" y="26" width="56" height="56" rx="13" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+      <rect x="22" y="25" width="56" height="56" rx="13" fill="${p.hotSide}"/>
+      <rect x="22" y="21" width="56" height="56" rx="13" fill="url(#${u}t)"/>
+      <rect x="27" y="25" width="46" height="46" rx="10" fill="url(#${u}d)"/>
+      <text x="50" y="61" ${F} font-size="37" fill="${p.legend || '#fff'}">B</text>` },
+  { fam: 'keys', n: '03', name: 'Three keys', s: 'graphite',
+    d: 'A row of keys with only the middle one down and lit. Reads as "pick the setting that matters" and survives at 20 pt.',
+    draw: (p, u) => { const k = (x, on) => on
+        ? `<rect x="${x}" y="40.5" width="22" height="24" rx="6" fill="${p.hotSide}"/><rect x="${x}" y="38.5" width="22" height="24" rx="6" fill="url(#${u}t)"/>`
+        : `<rect x="${x}" y="40" width="22" height="25" rx="6" fill="${p.keySide}"/><rect x="${x}" y="35" width="22" height="25" rx="6" fill="url(#${u}k)"/>`;
+      return `<defs>${lin(u + 't', p.hotTop, p.hot)}${lin(u + 'k', p.key[0], p.key[1])}${blur(u + 'b', 4)}</defs>
+      <rect x="9" y="30" width="82" height="41" rx="11" fill="${p.tray}"/>
+      <rect x="39" y="40" width="22" height="24" rx="6" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+      ${k(13, 0)}${k(39, 1)}${k(65, 0)}`; } },
+  { fam: 'keys', n: '04', name: 'Iso key', s: 'graphite',
+    d: 'A single key in isometric, magenta top. More object than symbol; the most "physical" of the set.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot, 1, 1)}${blur(u + 'b', 5)}</defs>
+      <ellipse cx="50" cy="70" rx="30" ry="11" fill="${p.hot}" opacity="${p.glow * .8}" filter="url(#${u}b)"/>
+      <path d="M20,42 L50,59 V76 L20,59 Z" fill="${p.hotSide}"/>
+      <path d="M80,42 L50,59 V76 L80,59 Z" fill="${p.hotSide}" opacity=".75"/>
+      <path d="M50,24 L80,41.5 L50,59 L20,41.5 Z" fill="url(#${u}t)" stroke="${p.hotTop}" stroke-width=".6" stroke-linejoin="round"/>
+      <path d="M50,30 L70,41.5 L50,53 L30,41.5 Z" fill="#fff" opacity=".1"/>` },
+
+  // ── Blocks
+  { fam: 'blocks', n: '05', name: 'Pixel B', s: 'graphite',
+    d: 'A B built from twelve blocks, one of them lit. The name, spelled in its own material.',
+    draw: (p, u) => { const on = [[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,2],[1,4],[2,1],[2,3]]; const s = 12.5, g = 2.6, x0 = 50 - (3 * s + 2 * g) / 2, y0 = 50 - (5 * s + 4 * g) / 2;
+      return on.map(([c, r]) => `<rect x="${x0 + c * (s + g)}" y="${y0 + r * (s + g)}" width="${s}" height="${s}" rx="2.6" fill="${c === 1 && r === 2 ? p.hot : p.mark}"/>`).join(''); } },
+  { fam: 'blocks', n: '06', name: 'Struck block', s: 'magenta',
+    d: 'A white block with a slash cut clean through it. The universal "no" built into a square instead of a circle.',
+    draw: (p, u) => `<defs><mask id="${u}m"><rect width="100" height="100" fill="#fff"/><rect x="-6" y="45.5" width="112" height="9" fill="#000" transform="rotate(45 50 50)"/></mask></defs>
+      <rect x="23" y="23" width="54" height="54" rx="12" fill="${p.mark}" mask="url(#${u}m)"/>` },
+  { fam: 'blocks', n: '07', name: 'Clean page', s: 'magenta',
+    d: 'A page with the ad slot cut out. You see straight through to the background where the ad was.',
+    draw: (p, u) => `<defs><mask id="${u}m"><rect width="100" height="100" fill="#fff"/><rect x="31" y="43" width="38" height="20" rx="3.5" fill="#000"/></mask></defs>
+      <g mask="url(#${u}m)"><rect x="24" y="15" width="52" height="70" rx="8" fill="${p.mark}"/></g>
+      <rect x="31" y="23" width="24" height="5" rx="2.5" fill="${p.g[1]}" opacity=".9"/>
+      <rect x="31" y="32" width="38" height="3.4" rx="1.7" fill="${p.mark2}"/>
+      <rect x="31" y="70" width="38" height="3.4" rx="1.7" fill="${p.mark2}"/>
+      <rect x="31" y="76" width="26" height="3.4" rx="1.7" fill="${p.mark2}"/>` },
+  { fam: 'blocks', n: '08', name: 'Wall', s: 'magenta',
+    d: 'Three courses of bricks, one in graphite. Firewall shorthand without the cliché of flames.',
+    draw: (p, u) => { const h = 13, gy = 3.2, y0 = 50 - (3 * h + 2 * gy) / 2, X0 = 18, X1 = 82, gx = 3.2;
+      const row = (y, cuts, hotI) => { let out = '', x = X0; cuts.forEach((w, i) => { out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.6" fill="${i === hotI ? p.hot : p.mark}"/>`; x += w + gx; }); return out; };
+      const full = (X1 - X0 - 2 * gx) / 3, half = (X1 - X0 - 3 * gx - 2 * full) / 2;
+      return row(y0, [full, full, full], -1) + row(y0 + h + gy, [half, full, full, half], 2) + row(y0 + 2 * (h + gy), [full, full, full], -1); } },
+  { fam: 'blocks', n: '09', name: 'Switch', s: 'graphite', tag: 'Clearest story',
+    d: 'A toggle whose knob is a block, switched on. "One switch turns everything on" is the product in a glyph.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${shadow(u + 's')}${lin(u + 'k', '#FFFFFF', '#E9EBEF')}</defs>
+      <rect x="13" y="31" width="74" height="38" rx="19" fill="url(#${u}t)"/>
+      <rect x="51" y="35" width="32" height="30" rx="9" fill="${p === PAL.tinted.graphite ? p.mark : '#fff'}" filter="url(#${u}s)"/>` },
+  { fam: 'blocks', n: '10', name: 'Missing piece', s: 'white',
+    d: 'A 3×3 field of blocks with the centre one knocked out and lifted. Quiet, ownable, works in one colour.',
+    draw: (p, u) => { const s = 18, g = 4.5, x0 = 50 - (3 * s + 2 * g) / 2; let out = '';
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (!(r === 1 && c === 1)) out += `<rect x="${x0 + c * (s + g)}" y="${x0 + r * (s + g)}" width="${s}" height="${s}" rx="4" fill="${p.mark}"/>`;
+      return out + `<rect x="${x0 + s + g + 5}" y="${x0 + s + g - 5}" width="${s}" height="${s}" rx="4" fill="${p.hot}"/>`; } },
+
+  // ── Letterforms
+  { fam: 'letters', n: '11', name: 'Filled counter', s: 'white',
+    d: 'A heavy B whose top counter is filled solid: the letter has blocked its own window.',
+    draw: (p, u) => `<defs><mask id="${u}m"><rect width="100" height="100" fill="#fff"/>
+        <rect x="43" y="56" width="18" height="14.5" rx="4" fill="#000"/></mask></defs>
+      <path mask="url(#${u}m)" fill="${p.mark}" d="M26,16 H57 C72,16 79,24.5 79,35 C79,42 75.5,46.5 70.5,48.5 C78,50.5 83,57 83,65.5 C83,77 74.5,84 59,84 H26 Z"/>
+      <rect x="43" y="29.5" width="16" height="13" rx="3.5" fill="${p.hot}"/>` },
+  { fam: 'letters', n: '12', name: 'Back to back', s: 'magenta',
+    d: 'Two Bs mirrored on one stem: Best and Block. The symmetry gives it the stance of a shield without drawing one.',
+    draw: (p, u) => { const sw = 9.5; return `<g fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="${p.mark2}" d="M50,22 H37.5 A13,13 0 0 0 37.5,48 H50 M50,48 H35.5 A14,14 0 0 0 35.5,76 H50"/>
+      <path stroke="${p.mark}" d="M50,22 H62.5 A13,13 0 0 1 62.5,48 H50 M50,48 H64.5 A14,14 0 0 1 64.5,76 H50 M50,22 V76"/></g>`; } },
+  { fam: 'letters', n: '13', name: 'b-block', s: 'graphite', tag: 'Most ownable',
+    d: 'A lowercase b whose bowl is a solid magenta block. Logo and icon are the same drawing, from 16 px to a billboard.',
+    draw: (p, u) => `<path fill="${p.mark}" d="M24,23 A7,7 0 0 1 38,23 V84 H31 A7,7 0 0 1 24,77 Z"/>
+      <path fill="${p.hot}" d="M38,46 H66 A11,11 0 0 1 77,57 V73 A11,11 0 0 1 66,84 H38 Z"/>` },
+  { fam: 'letters', n: '14', name: 'Stop B', s: 'graphite',
+    d: 'The B inside an octagon. Borrows the most recognised "stop" shape there is; plain, but instantly understood.',
+    draw: (p, u) => { const pts = Array.from({ length: 8 }, (_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return `${(50 + 35 * Math.cos(a)).toFixed(2)},${(50 + 35 * Math.sin(a)).toFixed(2)}`; }).join(' ');
+      return `<defs>${lin(u + 't', p.hotTop, p.hot)}</defs><polygon points="${pts}" fill="url(#${u}t)" stroke="url(#${u}t)" stroke-width="5" stroke-linejoin="round"/>
+      <text x="50" y="65" ${F} font-size="44" fill="${p === PAL.tinted.graphite ? '#111' : '#fff'}">B</text>`; } },
+
+  // ── Shields
+  { fam: 'shields', n: '15', name: 'Shield key', s: 'graphite',
+    d: 'The shield made into a magenta keycap with depth and backlight. Keeps the reassurance; gains the app\'s material.',
+    draw: (p, u) => `<defs>${lin(u + 't', p.hotTop, p.hot)}${blur(u + 'b', 5)}</defs>
+      <path d="${SHIELD}" transform="translate(0 4)" fill="${p.hot}" opacity="${p.glow}" filter="url(#${u}b)"/>
+      <path d="${SHIELD}" transform="translate(0 4)" fill="${p.hotSide}"/>
+      <path d="${SHIELD}" fill="url(#${u}t)"/>
+      <path d="${SHIELD}" fill="#fff" opacity=".1" transform="translate(50 50) scale(.8) translate(-50 -50)"/>
+      <text x="50" y="62" ${F} font-size="32" fill="${p.legend || '#fff'}">B</text>` },
+  { fam: 'shields', n: '16', name: 'Pixel shield', s: 'graphite',
+    d: 'A shield assembled from blocks, the heart block lit. A bridge from the current icon to the block language.',
+    draw: (p, u) => { const rows = ['11111', '11111', '11111', '11111', '01110', '00100']; const s = 10, g = 2.4, x0 = 50 - (5 * s + 4 * g) / 2, y0 = 50 - (6 * s + 5 * g) / 2;
+      let out = ''; rows.forEach((row, r) => [...row].forEach((v, c) => { if (v === '1') out += `<rect x="${x0 + c * (s + g)}" y="${y0 + r * (s + g)}" width="${s}" height="${s}" rx="2.4" fill="${r === 1 && c === 2 ? p.hot : p.mark}"/>`; }));
+      return out; } },
+  { fam: 'shields', n: '17', name: 'Shield with B', s: 'magenta',
+    d: 'The current icon, kept honest: same white shield, but the check becomes a cut-out B and green becomes the app\'s magenta.',
+    draw: (p, u) => `<defs><mask id="${u}m"><rect width="100" height="100" fill="#fff"/><text x="50" y="63" ${F} font-size="36" fill="#000">B</text></mask></defs>
+      <path d="${SHIELD}" fill="${p.mark}" mask="url(#${u}m)"/>` },
+];
+
+function icon(c, mode, size) {
+  const p = PAL[mode][c.s], u = 'u' + (uidN++);
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="${c.name} icon">
+    <defs>${lin(u + 'g', p.g[0], p.g[1])}<clipPath id="${u}c"><path d="${SQ}"/></clipPath></defs>
+    <g clip-path="url(#${u}c)"><rect width="100" height="100" fill="url(#${u}g)"/>${c.draw(p, u)}</g></svg>`;
+}
+
+function render(mode) {
+  uidN = 0;
+  document.querySelectorAll('.grid').forEach(grid => {
+    grid.innerHTML = C.filter(c => c.fam === grid.dataset.family).map(c => `
+      <article class="concept">
+        <div class="hero">${icon(c, mode, 168)}
+          <div class="sizes">${icon(c, mode, 60)}<div class="row">${icon(c, mode, 40)}${icon(c, mode, 29)}${icon(c, mode, 20)}</div></div>
+        </div>
+        <div><h3><span>${c.n}</span>${c.name}</h3><p>${c.d}</p>${c.tag ? `<span class="tag">${c.tag}</span>` : ''}</div>
+      </article>`).join('');
+  });
+  const home = m => C.map(c => `<div class="app">${icon(c, m, 62)}<span>${c.n}</span></div>`).join('');
+  document.getElementById('homeDark').innerHTML = home(mode === 'light' ? 'light' : mode);
+  document.getElementById('homeLight').innerHTML = home(mode === 'light' ? 'light' : mode);
+  const b13 = C.find(c => c.n === '13'), m01 = C.find(c => c.n === '01');
+  document.getElementById('lockA').innerHTML = icon(b13, 'light', 64) + '<span>BestBlock</span>';
+  document.getElementById('lockB').innerHTML = icon(m01, 'light', 64) + '<span><span class="thin">best</span>block</span>';
+}
+
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render(b.dataset.mode);
+}));
+document.fonts.load('800 20px "Bricolage Grotesque"').finally(() => render('light'));
+render('light');
+</script>
+</body>
+</html>

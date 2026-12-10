@@ -1,0 +1,11 @@
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.build/
+.swiftpm/
+Extensions/AdvancedExtension/build/node_modules/
+Extensions/*/Generated/
+.claude/settings.local.json
+.impeccable/

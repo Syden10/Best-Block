@@ -1,0 +1,38 @@
+! Title: BestBlock extra tracker rules
+! Hosts the big lists don't cover, found by auditing adblock test sites (see docs/test-scores.md).
+||analytics.twitter.com^$third-party
+||analytics.x.com^$third-party
+||app.posthog.com^$third-party
+||eu.posthog.com^$third-party
+||appmetrica.yandex.ru^$third-party
+||metrika.yandex.ru^$third-party
+||c.bing.com^$third-party
+||cdn.dynamicyield.com^$third-party
+||clientstream.launchdarkly.com^$third-party
+||fingerprintjs.com^$third-party
+||metrics.adobe.com^$third-party
+||pixel.quora.com^$third-party
+||qevents.quora.com^$third-party
+||pixel.redditmedia.com^$third-party
+||rudderstack.com^$third-party
+||snowplowanalytics.com^$third-party
+||snap.licdn.com^$third-party
+||tagmanager.google.com^$third-party
+||udc.yahoo.com^$third-party
+||udcm.yahoo.com^$third-party
+||log.fc.yahoo.com^$third-party
+||telemetry.microsoft.com^$third-party
+||vortex-win.data.microsoft.com^$third-party
+||settings-win.data.microsoft.com^$third-party
+||a.lenovo.com^$third-party
+||click.mailchimp.com^$third-party
+||xp.apple.com^$third-party,domain=~apple.com|~icloud.com
+! Meta: tracking SDK/pixel on other sites. Facebook's own sites are excluded so they keep working.
+||connect.facebook.net^$third-party,domain=~facebook.com|~instagram.com|~messenger.com|~whatsapp.com|~meta.com|~oculus.com|~threads.net
+||tr.facebook.com^$third-party
+||graph.facebook.com^$third-party,domain=~facebook.com|~instagram.com|~messenger.com|~whatsapp.com|~meta.com|~oculus.com|~threads.net
+||graph.instagram.com^$third-party,domain=~facebook.com|~instagram.com|~messenger.com|~whatsapp.com|~meta.com|~threads.net
+||i.instagram.com^$third-party,domain=~facebook.com|~instagram.com|~messenger.com|~whatsapp.com|~meta.com|~threads.net
+! Lives here, not in the ads list: the ads lists allow this favicon, and exceptions only apply
+! inside their own content blocker, so this block still takes effect.
+||advertising.yahoo.com/favicon.ico$third-party

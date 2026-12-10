@@ -1,0 +1,187 @@
+import BestBlockCore
+import SwiftUI
+
+/// Protection: the main key, one key per category, and the sites that are allowed.
+struct HomeView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        GeometryReader { window in
+            ScrollView {
+                VStack(spacing: 28) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .center, spacing: 56) {
+                            MasterSection().frame(width: 280)
+                            KeysSection().frame(minWidth: 480)
+                        }
+                        VStack(spacing: 32) {
+                            MasterSection()
+                            KeysSection()
+                        }
+                    }
+                    Text("Safari applies the rules itself, so BestBlock never sees the pages you visit.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.horizontal, 32)
+                .padding(.vertical, 36)
+                .frame(maxWidth: 980)
+                .frame(maxWidth: .infinity, minHeight: window.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .keycapBackground()
+        .navigationTitle("Protection")
+        #if os(iOS)
+        .toolbarVisibility(.hidden, for: .navigationBar)
+        #endif
+    }
+}
+
+/// The main key and what it means right now.
+private struct MasterSection: View {
+    @Environment(AppModel.self) private var model
+
+    private var allOn: Bool { FilterCategory.allCases.allSatisfy(model.isOn) }
+
+    private var title: String {
+        if !model.isEnabled { return "Protection is off" }
+        return allOn ? "Fully protected" : "Protected"
+    }
+
+    private var detail: String {
+        if model.isCompiling { return "Preparing filters…" }
+        if !model.isEnabled { return "Press to block ads and trackers again" }
+        let total = model.stats.totalRules
+        guard total > 0 else { return "Filters are getting ready" }
+        let youtube = model.isOn(.youtube) ? ", plus YouTube" : ""
+        return "\(model.activeRules.formatted()) of \(total.formatted()) rules active\(youtube)"
+    }
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(spacing: 0) {
+            MasterKey(isOn: $model.isEnabled, level: model.backlight)
+            // Fixed line counts: the column never changes height, so nothing shifts when it toggles.
+            Text(title)
+                .font(.title2.weight(.bold))
+                .lineLimit(1)
+                .padding(.top, 30)
+                .contentTransition(.opacity)
+            Text(detail)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2, reservesSpace: true)
+                .contentTransition(.opacity)
+                .padding(.top, 4)
+            BacklightMeter(level: model.backlight)
+                .padding(.top, 10)
+        }
+        .frame(maxWidth: .infinity)
+        .animation(.easeOut(duration: 0.25), value: model.isEnabled)
+    }
+}
+
+/// A thin bar showing how bright the main key is.
+private struct BacklightMeter: View {
+    let level: Double
+
+    var body: some View {
+        Capsule()
+            .fill(.white.opacity(0.1))
+            .frame(width: 200, height: 4)
+            .overlay(alignment: .leading) {
+                Capsule().fill(Keycap.glow).frame(width: 200 * level)
+            }
+            .animation(.easeOut(duration: 0.35), value: level)
+            .accessibilityElement()
+            .accessibilityLabel("Protection level")
+            .accessibilityValue("\(Int((level * 100).rounded())) percent")
+    }
+}
+
+/// The category keys in a recessed tray, setup reminder and allowed sites.
+private struct KeysSection: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+
+    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 16)]
+
+    private func detail(_ category: FilterCategory) -> String {
+        if category == .youtube { return "On youtube.com" }
+        let rules = model.rules(for: category)
+        return rules > 0 ? "\(rules.formatted()) rules" : category.subtitle
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            if model.blockersMissing > 0 { SetupBanner() }
+
+            LazyVGrid(columns: columns, spacing: 14) {
+                ForEach(FilterCategory.allCases) { category in
+                    CategoryKey(title: category.keyTitle, detail: detail(category), symbol: category.symbol,
+                                isOn: Binding(get: { model.isOn(category) }, set: { model.set(category, on: $0) }))
+                }
+                DashedKey(title: "Allow a site", detail: "example.com or localhost") { model.sheet = .addSite }
+            }
+            .opacity(model.isEnabled ? 1 : 0.45)
+            .disabled(!model.isEnabled)
+            .padding(18)
+            .background(KeyTheme.of(scheme).tray.shadow(.inner(color: .black.opacity(KeyTheme.of(scheme).trayShadow), radius: 4, y: 2)),
+                        in: .rect(cornerRadius: 26, style: .continuous))
+
+            if !model.state.siteRules.isEmpty { AllowedSites() }
+        }
+    }
+}
+
+/// Sites with exceptions, as small keys that open the site.
+private struct AllowedSites: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("Allowed sites")
+                .font(.callout.weight(.semibold))
+                .padding(.trailing, 4)
+            ForEach(model.state.siteRules.prefix(4)) { rule in
+                Button {
+                    model.screen = .sites
+                    model.sitePath = [rule.domain]
+                } label: {
+                    Text(rule.domain)
+                        .font(.callout)
+                        .lineLimit(1)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(KeyTheme.of(scheme).chip, in: .capsule)
+                        .background(KeyTheme.of(scheme).chipSide, in: Capsule().offset(y: 2))
+                }
+                .buttonStyle(.plain)
+            }
+            if model.state.siteRules.count > 4 {
+                Text("and \(model.state.siteRules.count - 4) more").font(.callout).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private struct SetupBanner: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        HStack(spacing: Metrics.rowSpacing) {
+            RowLabel(title: "Finish setup in Safari",
+                     subtitle: "\(model.blockersMissing) of \(ContentBlocker.allCases.count) blockers \(model.blockersMissing == 1 ? "is" : "are") switched off") {
+                IconBadge(symbol: "exclamationmark.triangle.fill", tint: .orange)
+            }
+            Spacer()
+            Button("Set Up…") { model.sheet = .setup }
+        }
+        .padding(14)
+        .background(.primary.opacity(0.06), in: .rect(cornerRadius: 16, style: .continuous))
+    }
+}

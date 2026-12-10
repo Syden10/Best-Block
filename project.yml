@@ -1,0 +1,177 @@
+name: BestBlock
+options:
+  bundleIdPrefix: com.nicovazquez
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: AUNL75J8NG
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    # macOS: required for notarization, blocks code injection and debugger attachment in Release.
+    ENABLE_HARDENED_RUNTIME[sdk=macosx*]: YES
+
+packages:
+  BestBlockKit:
+    path: Packages/BestBlockKit
+
+# ---------------------------------------------------------------------------
+# Templates
+# ---------------------------------------------------------------------------
+targetTemplates:
+  ContentBlocker:
+    type: app-extension
+    platform: [iOS, macOS]
+    sources:
+      - Extensions/ContentBlocker/ContentBlockerRequestHandler.swift
+      - path: Config/Privacy/Extension/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    dependencies:
+      - package: BestBlockKit
+        product: BestBlockCore
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: Config/${platform}-ext.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+      configs: {}
+    info:
+      path: Extensions/ContentBlocker/Generated/${target_name}-Info.plist
+      properties:
+        CFBundleDisplayName: ${display_name}
+        BestBlockBlocker: ${blocker}
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.content-blocker
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentBlockerRequestHandler
+
+  WebExtensionBase:
+    type: app-extension
+    platform: [iOS, macOS]
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Config/${platform}-ext.entitlements
+
+# ---------------------------------------------------------------------------
+# Targets
+# ---------------------------------------------------------------------------
+targets:
+  BestBlock:
+    type: application
+    platform: [iOS, macOS]
+    sources:
+      - App/Shared
+      - path: App/${platform}
+      - path: Config/Privacy/App/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # Third-party lists are LZFSE-compressed (<file>.lzfse); see Scripts/fetch-filter-lists.sh.
+      - path: Resources/FilterLists
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: BestBlockKit
+        product: BestBlockCore
+      - package: BestBlockKit
+        product: BestBlockKit
+      - target: BlockerAds_${platform}
+      - target: BlockerPrivacy_${platform}
+      - target: BlockerSecurity_${platform}
+      - target: WebExtension_${platform}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock
+        PRODUCT_NAME: BestBlock
+        CODE_SIGN_ENTITLEMENTS: Config/${platform}-app.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: BestBlock
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "GPL-3.0"
+      configs: {}
+    info:
+      path: App/${platform}/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.nicovazquez.BestBlock
+            CFBundleURLSchemes: [bestblock]
+        BGTaskSchedulerPermittedIdentifiers: [com.nicovazquez.BestBlock.refresh]
+        UIBackgroundModes: [fetch]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+
+  # Content blockers. Safari applies their rules itself, so they never get website access.
+  # Each holds up to 150k rules; see RuleSection for what goes where.
+  BlockerAds:
+    templates: [ContentBlocker]
+    templateAttributes: { blocker: ads, display_name: BestBlock Ads }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Ads } }
+  BlockerPrivacy:
+    templates: [ContentBlocker]
+    templateAttributes: { blocker: privacy, display_name: BestBlock Privacy }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Privacy } }
+  BlockerSecurity:
+    templates: [ContentBlocker]
+    templateAttributes: { blocker: security, display_name: BestBlock Security }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Security } }
+
+  # YouTube ad blocking + toolbar popup (website access: YouTube only).
+  WebExtension:
+    templates: [WebExtensionBase]
+    sources:
+      - Extensions/WebExtension/Native
+      - path: Config/Privacy/Extension/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # The web extension's files, copied by Xcode itself so any change to them re-signs the
+      # extension (a copy script hid changes from Xcode, leaving a stale signature Safari rejects).
+      # Folders are folder references, so they keep their structure in the bundle.
+      - path: Extensions/WebExtension/Resources
+        buildPhase: resources
+        excludes: [_locales, images, popup]
+      - path: Extensions/WebExtension/Resources/_locales
+        type: folder
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/images
+        type: folder
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/popup
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: BestBlockKit
+        product: BestBlockCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.WebExtension
+        INFOPLIST_KEY_CFBundleDisplayName: BestBlock
+    info:
+      path: Extensions/WebExtension/Generated/${target_name}-Info.plist
+      properties:
+        CFBundleDisplayName: BestBlock
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+
+schemes:
+  BestBlock-iOS:
+    build:
+      targets:
+        BestBlock_iOS: all
+    run:
+      config: Debug
+  BestBlock-macOS:
+    build:
+      targets:
+        BestBlock_macOS: all
+    run:
+      config: Debug

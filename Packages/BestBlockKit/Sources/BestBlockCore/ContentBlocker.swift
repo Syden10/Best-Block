@@ -1,0 +1,30 @@
+import Foundation
+
+/// One Safari content-blocker extension.
+public enum ContentBlocker: String, Codable, CaseIterable, Sendable, Identifiable {
+    case ads, privacy, security
+
+    public var id: String { rawValue }
+
+    /// Bundle identifier of the extension.
+    public var identifier: String {
+        "\(BestBlock.bundlePrefix).Blocker.\(rawValue.prefix(1).uppercased())\(rawValue.dropFirst())"
+    }
+
+    /// Name shown in Safari's extension list.
+    public var displayName: String {
+        switch self {
+        case .ads: "BestBlock Ads"
+        case .privacy: "BestBlock Privacy"
+        case .security: "BestBlock Security"
+        }
+    }
+
+    /// Sections served by this blocker, in order.
+    public var sections: [RuleSection] { RuleSection.allCases.filter { $0.blocker == self } }
+
+    /// What Safari loads: enabled sections plus per-site exceptions, or a no-op rule.
+    public var activeRulesURL: URL {
+        BestBlock.directory("rules").appendingPathComponent("active-\(rawValue).json")
+    }
+}

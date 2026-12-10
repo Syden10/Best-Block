@@ -1,0 +1,194 @@
+"""Build the BestBlock app icon (concept T3, "Pressed") for iOS and macOS.
+
+`python3 build.py` writes the SVG sources to svg/, renders them with Quick Look (WebKit),
+and installs the PNGs into both asset catalogs.
+
+iOS ships three appearances (iOS 18+), so the icon follows the system theme like the app does:
+  - Any (light): the app's light chassis, pale aluminium deck
+  - Dark:        the app's original graphite chassis
+  - Tinted:      greyscale; the system applies the user's tint
+macOS ships one icon, the graphite version, in Apple's macOS grid (824 px body, transparent margin).
+The Safari web extension gets the graphite tile for its icons and a one-colour glyph for its toolbar button.
+"""
+import math
+import pathlib
+import shutil
+import subprocess
+import tempfile
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parents[2]
+IOS = ROOT / "App/iOS/Assets.xcassets/AppIcon.appiconset"
+MAC = ROOT / "App/macOS/Assets.xcassets/AppIcon.appiconset"
+EXT = ROOT / "Extensions/WebExtension/Resources/images"
+
+PALETTES = {
+    "dark": dict(g=("#3A3D45", "#1E2026"), hot="#E6007A", hot_top="#FF3D9A", hot_side="#7A0041",
+                 tray="#16181C", glow=.6, legend="#FFFFFF"),
+    "light": dict(g=("#F4F5F7", "#D9DCE1"), hot="#E6007A", hot_top="#FF4FA5", hot_side="#9C0052",
+                  tray="#C9CDD4", glow=.22, legend="#FFFFFF"),
+    "tinted": dict(g=("#1A1A1A", "#0A0A0A"), hot="#FFFFFF", hot_top="#FFFFFF", hot_side="#7A7A7A",
+                   tray="#050505", glow=.25, legend="#111111"),
+}
+
+# Shield matching the app's master-key legend: domed top, straight flanks, soft point.
+SHIELD = ("M50,15 C60,19.5 70,21.5 79,21.5 V48 C79,66 67,77.5 50,86 "
+          "C33,77.5 21,66 21,48 V21.5 C30,21.5 40,19.5 50,15 Z")
+
+
+def squircle(n=5, step=1):
+    pts = []
+    for i in range(0, 360, step):
+        t = math.radians(i)
+        c, s = math.cos(t), math.sin(t)
+        x = 50 + 50 * math.copysign(abs(c) ** (2 / n), c)
+        y = 50 + 50 * math.copysign(abs(s) ** (2 / n), s)
+        pts.append(f"{x:.3f},{y:.3f}")
+    return "M" + "L".join(pts) + "Z"
+
+
+def art(p):
+    """T3 on a 100×100 grid: a pressed, fully lit round key with an outline shield legend."""
+    r, press, glow_boost, sw, sh = 33, .9, .6, 4.8, 28
+    skirt = 6 * (1 - press) + 1
+    cy = 50 - skirt / 2 + .5
+    k = sh / 58
+    glow = min(1, p["glow"] + glow_boost * .3)
+    return f"""
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p['g'][0]}"/><stop offset="1" stop-color="{p['g'][1]}"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p['hot_top']}"/><stop offset="1" stop-color="{p['hot']}"/></linearGradient>
+    <radialGradient id="dish" cx=".42" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{5 + glow_boost * 3:.2f}"/></filter>
+  </defs>
+  <rect width="100" height="100" fill="url(#bg)"/>
+  <circle cx="50" cy="{cy + skirt / 2 + 1:.2f}" r="{r + 6}" fill="{p['tray']}"/>
+  <circle cx="50" cy="{cy + skirt:.2f}" r="{r + 2 + glow_boost * 3:.2f}" fill="{p['hot']}" opacity="{glow:.2f}" filter="url(#glow)"/>
+  <circle cx="50" cy="{cy + skirt:.2f}" r="{r}" fill="{p['hot_side']}"/>
+  <circle cx="50" cy="{cy:.2f}" r="{r}" fill="url(#top)"/>
+  <circle cx="50" cy="{cy:.2f}" r="{r - 6}" fill="url(#dish)"/>
+  <circle cx="50" cy="{cy:.2f}" r="{r - .8}" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+  <g transform="translate(50 {cy:.2f}) scale({k:.5f}) translate(-50 -50.5)">
+    <path d="{SHIELD}" fill="none" stroke="{p['legend']}" stroke-width="{sw / k:.4f}" stroke-linejoin="round"/>
+  </g>"""
+
+
+def ios_svg(p):
+    # Full-bleed square: iOS applies its own mask.
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
+            f'<g transform="scale(10.24)">{art(p)}</g></svg>')
+
+
+def ext_svg(p):
+    # Safari extension icon (Settings → Extensions, the toolbar popup's logo): the graphite tile,
+    # squircle-clipped edge to edge with transparent corners.
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
+            f'<defs><clipPath id="tile"><path d="{squircle()}"/></clipPath></defs>'
+            f'<g transform="scale(10.24)"><g clip-path="url(#tile)">{art(p)}</g></g></svg>')
+
+
+def toolbar_svg():
+    # Safari toolbar button: a single black glyph that Safari tints. The master key as a solid disc
+    # with the shield knocked out of it, drawn heavier than the icon so it holds at 16 px.
+    k = 50 / 58
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><mask id="m"><rect width="100" height="100" fill="#fff"/>
+    <g transform="translate(50 50) scale({k:.5f}) translate(-50 -50.5)">
+      <path d="{SHIELD}" fill="none" stroke="#000" stroke-width="{9 / k:.4f}" stroke-linejoin="round"/></g></mask></defs>
+  <g transform="scale(10.24)"><circle cx="50" cy="50" r="47" fill="#000" mask="url(#m)"/></g>
+</svg>"""
+
+
+def mac_svg(p):
+    # Apple's macOS grid: 824 px rounded body centred in 1024, with a soft drop shadow.
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="body"><path d="{squircle()}"/></clipPath>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#000" flood-opacity=".32"/></filter>
+  </defs>
+  <g transform="translate(100 100) scale(8.24)">
+    <path d="{squircle()}" fill="#000" filter="url(#drop)"/>
+    <g clip-path="url(#body)">{art(p)}</g>
+  </g>
+</svg>"""
+
+
+def ql(svg_text, tmp, name):
+    """Render SVG text to a 1024 PNG with Quick Look (WebKit). Quick Look paints on white."""
+    src = pathlib.Path(tmp) / f"{name}.svg"
+    src.write_text(svg_text)
+    subprocess.run(["qlmanage", "-t", "-s", "1024", "-o", tmp, str(src)], check=True, capture_output=True)
+    return pathlib.Path(tmp) / f"{name}.svg.png"
+
+
+def render(svg_path, png_path, opaque):
+    """Opaque slots: render and flatten to RGB. Transparent slots: render once on black and once
+    on white; alpha is 1 − (white − black), colour is the black render un-premultiplied by it."""
+    svg = svg_path.read_text()
+    with tempfile.TemporaryDirectory() as tmp:
+        if opaque:
+            out = ql(svg, tmp, "o")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out),
+                            "-vf", "scale=1024:1024:flags=lanczos", "-pix_fmt", "rgb24", str(png_path)], check=True)
+            return
+        head, body = svg.split(">", 1)
+        on = lambda c: f'{head}><rect width="1024" height="1024" fill="{c}"/>{body}'
+        black, white = ql(on("#000"), tmp, "b"), ql(on("#fff"), tmp, "w")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(white), "-i", str(black), "-filter_complex",
+                        "[0]scale=1024:1024,format=gbrp[w];[1]scale=1024:1024,format=gbrp,split[b1][b2];"
+                        "[w][b1]blend=all_expr='255-(A-B)',extractplanes=g[a];"
+                        "[b2]format=rgb24[c];[c][a]alphamerge,format=rgba,unpremultiply=inplace=1",
+                        "-frames:v", "1", "-pix_fmt", "rgba", str(png_path)], check=True)
+
+
+def resize(src, dst, size):
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src),
+                    "-vf", f"scale={size}:{size}:flags=lanczos", "-pix_fmt", "rgba", str(dst)], check=True)
+
+
+def main():
+    svg_dir, png_dir = HERE / "svg", HERE / "png"
+    svg_dir.mkdir(exist_ok=True)
+    png_dir.mkdir(exist_ok=True)
+
+    sources = {f"ios-{m}": ios_svg(PALETTES[m]) for m in PALETTES}
+    sources["macos"] = mac_svg(PALETTES["dark"])
+    sources["extension"] = ext_svg(PALETTES["dark"])
+    sources["toolbar"] = toolbar_svg()
+    for name, svg in sources.items():
+        path = svg_dir / f"{name}.svg"
+        path.write_text(svg)
+        render(path, png_dir / f"{name}.png", opaque=name.startswith("ios"))
+
+    # iOS: one 1024 image per appearance.
+    for old in IOS.glob("*.png"):
+        old.unlink()
+    for m in PALETTES:
+        shutil.copy(png_dir / f"ios-{m}.png", IOS / f"icon-1024-{m}.png")
+    (IOS / "Contents.json").write_text("""{
+  "images" : [
+    { "filename" : "icon-1024-light.png", "idiom" : "universal", "platform" : "ios", "size" : "1024x1024" },
+    { "appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ],
+      "filename" : "icon-1024-dark.png", "idiom" : "universal", "platform" : "ios", "size" : "1024x1024" },
+    { "appearances" : [ { "appearance" : "luminosity", "value" : "tinted" } ],
+      "filename" : "icon-1024-tinted.png", "idiom" : "universal", "platform" : "ios", "size" : "1024x1024" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}
+""")
+
+    # macOS: the existing size set, same filenames.
+    for size in (16, 32, 128, 256, 512):
+        resize(png_dir / "macos.png", MAC / f"icon-{size}@1x.png", size)
+        resize(png_dir / "macos.png", MAC / f"icon-{size}@2x.png", size * 2)
+
+    # Safari web extension: listing icons and toolbar glyphs, same filenames as manifest.json.
+    for size in (48, 96, 128, 256, 512):
+        resize(png_dir / "extension.png", EXT / f"icon-{size}.png", size)
+    for size in (16, 19, 32, 38, 48):
+        resize(png_dir / "toolbar.png", EXT / f"toolbar-{size}.png", size)
+
+
+if __name__ == "__main__":
+    main()

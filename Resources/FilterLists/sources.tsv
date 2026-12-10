@@ -1,0 +1,27 @@
+# section	file	url	[languages]
+# Each section is converted on its own; see RuleSection in BestBlockCore for which content
+# blocker serves it. Exceptions in a list only affect rules in the same blocker.
+# URLs must be HTTPS. "bundled" = ships with the app only (BestBlock's own rules).
+# Optional 4th column: comma-separated language codes. The list is only used when one of
+# them is among the user's preferred languages (regional lists).
+ads	adguard-base.txt	https://filters.adtidy.org/extension/safari/filters/2_optimized.txt
+ads	adguard-mobile-ads.txt	https://filters.adtidy.org/extension/safari/filters/11_optimized.txt
+ads	easylist.txt	https://easylist-downloads.adblockplus.org/easylist.txt
+ads	peter-lowe.txt	https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&mimetype=plaintext
+ads	adguard-spanish-portuguese.txt	https://filters.adtidy.org/extension/safari/filters/9_optimized.txt	es,pt
+ads	bestblock-extra-ads.txt	bundled
+annoyances	adguard-cookies.txt	https://filters.adtidy.org/extension/safari/filters/18_optimized.txt
+annoyances	adguard-popups.txt	https://filters.adtidy.org/extension/safari/filters/19_optimized.txt
+annoyances	adguard-app-banners.txt	https://filters.adtidy.org/extension/safari/filters/20_optimized.txt
+annoyances	adguard-other-annoyances.txt	https://filters.adtidy.org/extension/safari/filters/21_optimized.txt
+annoyances	adguard-widgets.txt	https://filters.adtidy.org/extension/safari/filters/22_optimized.txt
+annoyances	adguard-social.txt	https://filters.adtidy.org/extension/safari/filters/4_optimized.txt
+annoyances	antiadblock-warnings.txt	https://easylist-downloads.adblockplus.org/antiadblockfilters.txt
+annoyances	bestblock-extra-annoyances.txt	bundled
+trackers	adguard-tracking.txt	https://filters.adtidy.org/extension/safari/filters/3_optimized.txt
+trackers	bestblock-extra-privacy.txt	bundled
+trackersExtra	easyprivacy.txt	https://easylist.to/easylist/easyprivacy.txt
+malware	urlhaus.txt	https://urlhaus-filter.pages.dev/urlhaus-filter-ag-online.txt
+malware	phishing.txt	https://malware-filter.gitlab.io/malware-filter/phishing-filter-ag.txt
+malware	ubo-badware.txt	https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt
+malware	dandelion-antimalware.txt	https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuard.txt

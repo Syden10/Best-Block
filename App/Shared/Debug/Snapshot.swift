@@ -1,0 +1,91 @@
+#if DEBUG && os(macOS)
+import AppKit
+import BestBlockCore
+import BestBlockKit
+import SwiftUI
+
+/// Debug-only: renders every screen as PNG and quits, so the UI can be reviewed without
+/// screen-recording permission. Uses a temporary container with demo data; real settings are
+/// never touched. The app is sandboxed, so images go to stdout as `SNAPSHOT <name> <base64>`:
+///
+///     BESTBLOCK_SNAPSHOT=1 BestBlock.app/Contents/MacOS/BestBlock | python3 Scripts/decode-snapshots.py out/
+@MainActor
+enum Snapshot {
+    static let isActive = ProcessInfo.processInfo.environment["BESTBLOCK_SNAPSHOT"] == "1"
+
+    /// Call before anything reads the shared container.
+    static func prepare() {
+        guard isActive else { return }
+        BestBlock.containerOverride = FileManager.default.temporaryDirectory
+            .appendingPathComponent("bestblock-snapshot-\(UUID().uuidString)", isDirectory: true)
+        var state = ProtectionState()
+        state.setCategory(.annoyances, enabled: true)
+        state.setSiteRule(domain: "lanacion.com.ar", disabledCategories: [.ads])
+        state.setSiteRule(domain: "localhost", disabledCategories: Set(FilterCategory.siteCategories))
+        state.setSiteRule(domain: "github.com", disabledCategories: [.privacy, .youtube])
+        state.lastFilterUpdate = Date().addingTimeInterval(-3 * 3600)
+        StateStore.save(state)
+        var stats = CompileStats()
+        stats.sectionRules = ["ads": 87_410, "annoyances": 22_242, "trackers": 119_595, "trackersExtra": 34_674, "malware": 82_012]
+        stats.save()
+    }
+
+    static func run(model: AppModel) async {
+        guard isActive else { return }
+        let allOn = Dictionary(uniqueKeysWithValues: ContentBlocker.allCases.map { ($0, true) })
+
+        for appearance in [NSAppearance.Name.darkAqua, .aqua] {
+            NSApp.appearance = NSAppearance(named: appearance)
+            let suffix = appearance == .darkAqua ? "dark" : "light"
+            UserDefaults.appSettings.set(appearance == .darkAqua ? AppAppearance.dark.rawValue : AppAppearance.light.rawValue,
+                                         forKey: AppAppearance.storageKey)
+            model.reloadFromDisk()
+            model.setDemoSafariStatus(blockers: allOn, webExtension: true)
+
+            for screen in Screen.allCases {
+                model.screen = screen
+                await capture("\(screen.rawValue)-\(suffix)")
+            }
+
+            model.screen = .sites
+            model.sitePath = ["github.com"]
+            await capture("site-detail-\(suffix)")
+            model.sitePath = []
+
+            model.screen = .protection
+            model.setDemoSafariStatus(blockers: [.ads: true, .privacy: false, .security: true], webExtension: false)
+            await capture("protection-setup-\(suffix)")
+            model.isEnabled = false
+            await capture("protection-paused-\(suffix)")
+            model.isEnabled = true
+
+            model.sheet = .setup
+            await capture("setup-\(suffix)")
+            model.sheet = nil
+            try? await Task.sleep(for: .milliseconds(600))
+            model.sheet = .addSite
+            await capture("add-site-\(suffix)")
+            model.sheet = nil
+            try? await Task.sleep(for: .milliseconds(600))
+        }
+        NSApp.terminate(nil)
+    }
+
+    /// Renders the main window and, if a sheet is open, the sheet.
+    private static func capture(_ name: String) async {
+        try? await Task.sleep(for: .milliseconds(1200))
+        guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
+        emit(window, name: name)
+        if let sheet = window.attachedSheet { emit(sheet, name: "\(name)-sheet") }
+    }
+
+    private static func emit(_ window: NSWindow, name: String) {
+        guard let view = window.contentView?.superview ?? window.contentView,
+              let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        guard let png = rep.representation(using: .png, properties: [:]) else { return }
+        print("SNAPSHOT \(name) \(png.base64EncodedString())")
+        fflush(stdout)
+    }
+}
+#endif
