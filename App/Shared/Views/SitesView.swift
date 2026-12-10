@@ -91,6 +91,7 @@ struct SiteDetailView: View {
                     set: { model.setSiteRule(domain: domain, disabled: $0 ? Set(FilterCategory.siteCategories) : []) }
                 ))
                 .toggleStyle(.switch)
+                .tint(Keycap.magenta)
             }
 
             Section("Block on this site") {
@@ -153,7 +154,7 @@ struct AddSiteSheet: View {
                 }
 
                 Section {
-                    Toggle("Allow everything", isOn: $allowAll).toggleStyle(.switch)
+                    Toggle("Allow everything", isOn: $allowAll).toggleStyle(.switch).tint(Keycap.magenta)
                 } footer: {
                     Text(allowAll ? "Nothing will be blocked on this site." : "Ads will be allowed. Fine-tune the rest after adding.")
                 }
@@ -163,7 +164,7 @@ struct AddSiteSheet: View {
             .navigationTitle("Add Site")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Add", action: add).disabled(domain == nil) }
+                ToolbarItem(placement: .confirmationAction) { Button("Add", action: add).disabled(domain == nil).tint(Keycap.magenta) }
             }
         }
         .onAppear { isFocused = true }

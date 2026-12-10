@@ -92,7 +92,7 @@ struct CategoryToggle: View {
                 IconBadge(symbol: category.symbol, tint: category.tint)
             }
             Spacer(minLength: 12)
-            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch)
+            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(Keycap.magenta)
         }
         .accessibilityRepresentation { Toggle(title, isOn: $isOn) }
     }

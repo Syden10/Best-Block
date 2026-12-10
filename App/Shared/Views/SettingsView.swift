@@ -13,6 +13,7 @@ struct SettingsView: View {
                     ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
+                .tint(Keycap.magenta)
             }
 
             Section {
@@ -28,7 +29,7 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Update filters automatically", isOn: $model.autoUpdate).toggleStyle(.switch)
+                Toggle("Update filters automatically", isOn: $model.autoUpdate).toggleStyle(.switch).tint(Keycap.magenta)
                 LabeledContent("Last updated") {
                     if let date = model.state.lastFilterUpdate {
                         Text(date, format: .relative(presentation: .named))

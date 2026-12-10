@@ -48,7 +48,7 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         navigation
-            .tint(Keycap.magenta)
+            .tint(Keycap.accent)
             .appAppearance(appearance)
             .sheet(item: $model.sheet) { sheet in
                 Group {
@@ -57,7 +57,7 @@ struct RootView: View {
                     case .addSite: AddSiteSheet()
                     }
                 }
-                .tint(Keycap.magenta)
+                .tint(Keycap.accent)
                 .appAppearance(appearance)
             }
             .task {

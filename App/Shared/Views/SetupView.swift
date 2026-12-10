@@ -29,7 +29,7 @@ struct SetupView: View {
                                 .font(.callout.weight(.semibold).monospacedDigit())
                                 .foregroundStyle(.white)
                                 .frame(width: Metrics.badge, height: Metrics.badge)
-                                .background(Color.accentColor.gradient, in: .circle)
+                                .background(Keycap.magenta.gradient, in: .circle)
                                 .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 5 }
                             Text(step)
                         }
@@ -58,7 +58,7 @@ struct SetupView: View {
             .keycapBackground()
             .navigationTitle("Safari Setup")
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Keycap.magenta) }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Refresh", systemImage: "arrow.clockwise") { Task { await model.refreshSafariStatus() } }
                         .help("Check again")

@@ -6,6 +6,10 @@ enum Keycap {
     static let magenta = Color(hex: 0xE6007A)
     static let glow = Color(hex: 0xFF3D9A)
     static let litTop = LinearGradient(colors: [glow, magenta], startPoint: .top, endPoint: .bottom)
+    /// The app's tint: button titles, links, the selected tab. Brand magenta is too dark on the dark
+    /// chassis and too light on the light one for 4.5:1 text contrast, so it shifts per appearance.
+    /// Keys, switches and fills behind white text (selected segment, confirm buttons) keep `magenta`.
+    static let accent = Color(light: 0xA8005A, dark: 0xFF8AC4)
 }
 
 /// Colours of the keyboard in dark (the original design) and light.
@@ -133,5 +137,18 @@ extension View {
 extension Color {
     init(hex: UInt32) {
         self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
+    }
+
+    /// A colour that follows the appearance it's drawn in, including the app's own theme setting.
+    init(light: UInt32, dark: UInt32) {
+        #if os(macOS)
+        self.init(nsColor: NSColor(name: nil) { appearance in
+            NSColor(Color(hex: appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light))
+        })
+        #else
+        self.init(uiColor: UIColor { traits in
+            UIColor(Color(hex: traits.userInterfaceStyle == .dark ? dark : light))
+        })
+        #endif
     }
 }
