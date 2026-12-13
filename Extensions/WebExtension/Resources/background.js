@@ -1,5 +1,7 @@
 // BestBlock web extension — background.
 // Relays YouTube on/off checks to the native app (cached briefly per site).
+import { followAppearance } from './toolbar-icon.js';
+
 const api = globalThis.browser ?? globalThis.chrome;
 const cache = new Map(); // host -> { active, at }
 const TTL = 15_000;
@@ -18,6 +20,8 @@ async function youtubeActive(host) {
         return true; // fail open: keep blocking
     }
 }
+
+followAppearance();
 
 api.runtime.onMessage.addListener((message, sender) => {
     // Only BestBlock's own scripts may talk to the background page.

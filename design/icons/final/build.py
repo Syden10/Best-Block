@@ -10,7 +10,8 @@ iOS ships three appearances (iOS 18+), so the icon follows the system theme like
 macOS gets an Icon Composer document (App/macOS/AppIcon.icon) with the light and dark chassis, so the
 Dock icon follows the system theme on macOS 26+. The system draws the shape and shadow; glass is off so it
 keeps the drawn look. For macOS 15, which can't switch app icons by theme, Xcode flattens the light version.
-The Safari web extension gets the graphite tile for its icons and a one-colour glyph for its toolbar button.
+The Safari web extension gets the graphite tile for its icons and the lit key in its ring for its toolbar button,
+in light and dark.
 """
 import math
 import pathlib
@@ -90,15 +91,36 @@ def ext_svg(p):
             f'<g transform="scale(10.24)"><g clip-path="url(#tile)">{art(p)}</g></g></svg>')
 
 
-def toolbar_svg():
-    # Safari toolbar button: a single black glyph that Safari tints. The master key as a solid disc
-    # with the shield knocked out of it, drawn heavier than the icon so it holds at 16 px.
-    k = 50 / 58
+def toolbar_svg(p):
+    # Safari toolbar button: the app icon's key in its recessed ring, without the tile, in the
+    # light or dark palette. Safari has no manifest key for theme icons, so the extension swaps
+    # them itself (toolbar-icon.js).
+    # Same proportions as art(): the ring is 6 units wider than the key, the shield is 28/66 of
+    # the key's width and the stroke 4.8/66, so it reads as the same object at 16 px. Full colour,
+    # so Safari shows it as is.
+    r = 40                        # key radius; ring is r + 6, leaving room for the skirt
+    cy = 48.5
+    k = (28 / 66 * 2 * r) / 58    # shield height relative to the key, as in the app icon
+    sw = 4.8 / 66 * 2 * r
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs><mask id="m"><rect width="100" height="100" fill="#fff"/>
-    <g transform="translate(50 50) scale({k:.5f}) translate(-50 -50.5)">
-      <path d="{SHIELD}" fill="none" stroke="#000" stroke-width="{9 / k:.4f}" stroke-linejoin="round"/></g></mask></defs>
-  <g transform="scale(10.24)"><circle cx="50" cy="50" r="47" fill="#000" mask="url(#m)"/></g>
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p['hot_top']}"/><stop offset="1" stop-color="{p['hot']}"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dish" cx=".42" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="tray"><circle cx="50" cy="50" r="{r + 6}"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  </defs>
+  <g transform="scale(10.24)">
+    <circle cx="50" cy="50" r="{r + 6}" fill="{p['tray']}"/>
+    <circle cx="50" cy="50" r="{r + 5.6}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".8"/>
+    <circle cx="50" cy="{cy + 2:.2f}" r="{r + 2}" fill="{p['hot']}" opacity="{min(.7, p['glow'] + .3):.2f}" filter="url(#glow)" clip-path="url(#tray)"/>
+    <circle cx="50" cy="{cy + 2:.2f}" r="{r}" fill="{p['hot_side']}"/>
+    <circle cx="50" cy="{cy:.2f}" r="{r}" fill="url(#top)"/>
+    <circle cx="50" cy="{cy:.2f}" r="{r - 6}" fill="url(#dish)"/>
+    <circle cx="50" cy="{cy:.2f}" r="{r - .8}" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+    <g transform="translate(50 {cy:.2f}) scale({k:.5f}) translate(-50 -50.5)">
+      <path d="{SHIELD}" fill="none" stroke="#fff" stroke-width="{sw / k:.4f}" stroke-linejoin="round"/></g>
+  </g>
 </svg>"""
 
 
@@ -170,7 +192,8 @@ def main():
 
     sources = {f"ios-{m}": ios_svg(PALETTES[m]) for m in PALETTES}
     sources["extension"] = ext_svg(PALETTES["dark"])
-    sources["toolbar"] = toolbar_svg()
+    sources["toolbar"] = toolbar_svg(PALETTES["light"])
+    sources["toolbar-dark"] = toolbar_svg(PALETTES["dark"])
     for name, svg in sources.items():
         path = svg_dir / f"{name}.svg"
         path.write_text(svg)
@@ -205,6 +228,7 @@ def main():
         resize(png_dir / "extension.png", EXT / f"icon-{size}.png", size)
     for size in (16, 19, 32, 38, 48):
         resize(png_dir / "toolbar.png", EXT / f"toolbar-{size}.png", size)
+        resize(png_dir / "toolbar-dark.png", EXT / f"toolbar-dark-{size}.png", size)
 
 
 if __name__ == "__main__":

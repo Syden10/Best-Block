@@ -1,6 +1,11 @@
 // BestBlock toolbar popup: per-site control for the current tab.
 // The category list comes from the app, so this file never needs to change when it does.
+import { followAppearance } from '../toolbar-icon.js';
+
 const api = globalThis.browser ?? globalThis.chrome;
+
+// The background page may have been unloaded through a theme change; opening the popup fixes it.
+followAppearance();
 
 const $ = (id) => document.getElementById(id);
 const native = (message) => api.runtime.sendNativeMessage('application.id', message);

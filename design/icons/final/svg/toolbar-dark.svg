@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3D9A"/><stop offset="1" stop-color="#E6007A"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="dish" cx=".42" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="tray"><circle cx="50" cy="50" r="46"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+  </defs>
+  <g transform="scale(10.24)">
+    <circle cx="50" cy="50" r="46" fill="#16181C"/>
+    <circle cx="50" cy="50" r="45.6" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".8"/>
+    <circle cx="50" cy="50.50" r="42" fill="#E6007A" opacity="0.70" filter="url(#glow)" clip-path="url(#tray)"/>
+    <circle cx="50" cy="50.50" r="40" fill="#7A0041"/>
+    <circle cx="50" cy="48.50" r="40" fill="url(#top)"/>
+    <circle cx="50" cy="48.50" r="34" fill="url(#dish)"/>
+    <circle cx="50" cy="48.50" r="39.2" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+    <g transform="translate(50 48.50) scale(0.58516) translate(-50 -50.5)">
+      <path d="M50,15 C60,19.5 70,21.5 79,21.5 V48 C79,66 67,77.5 50,86 C33,77.5 21,66 21,48 V21.5 C30,21.5 40,19.5 50,15 Z" fill="none" stroke="#fff" stroke-width="9.9429" stroke-linejoin="round"/></g>
+  </g>
+</svg>

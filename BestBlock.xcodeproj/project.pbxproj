@@ -27,6 +27,7 @@
 		3168C58E93A16C3279EA6A71 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44BC2AD5A2462313CA8A6D49 /* SafariWebExtensionHandler.swift */; };
 		3744704AE041ADC933ECB963 /* BlockerAds.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0F4273F75743394ABCC8B75F /* BlockerAds.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3905A0CADA2602DC60492F89 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 566586DB9F5AFFEF873CDAC2 /* manifest.json */; };
+		3F2304C3116CA1CE71DC4DAB /* toolbar-icon.js in Resources */ = {isa = PBXBuildFile; fileRef = 65EDCAEDB241827A0D08D936 /* toolbar-icon.js */; };
 		43CCF64E27B06E729A471E01 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B32C2A7F1BA787C63CB8DF7 /* SetupView.swift */; };
 		47C48173EA5A7E9FA6642376 /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4AC7A5FE595A5B0F3A658E88 /* BestBlockCore */; };
 		48D124C36426124AA2180EC0 /* Keycaps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190A2A49FAD824669410218F /* Keycaps.swift */; };
@@ -73,6 +74,7 @@
 		D99BD7333846D94D29C41331 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C3D9B618204473A185F7D4D /* Assets.xcassets */; };
 		DE12FC6AFDF0B2F132F67EEB /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = BC24FE13345D2C7911C30C87 /* BestBlockCore */; };
 		E01E92EBF0716A362024F498 /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1B5B8FADB44614F4971528D /* BestBlockCore */; };
+		E068A90EEB1C53C25ADB2345 /* toolbar-icon.js in Resources */ = {isa = PBXBuildFile; fileRef = 65EDCAEDB241827A0D08D936 /* toolbar-icon.js */; };
 		E4F76E58021920440CFB1E43 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889EC359574FAD94BC77C6BC /* HomeView.swift */; };
 		EBCBB8D29F83F2C3C66DF08E /* BlockerSecurity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 65F2882661B5035FB5332461 /* BlockerSecurity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EC4B2530914B53075E39FD35 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A29E1A9A04E3742759E426 /* RootView.swift */; };
@@ -200,6 +202,7 @@
 		566586DB9F5AFFEF873CDAC2 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		57A29E1A9A04E3742759E426 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		5EE89AD470483BE20B685AE9 /* WebExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WebExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		65EDCAEDB241827A0D08D936 /* toolbar-icon.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "toolbar-icon.js"; sourceTree = "<group>"; };
 		65F2882661B5035FB5332461 /* BlockerSecurity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BlockerSecurity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A90FCE6CC94AFC330EFA591 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
 		6E688302FFEB11DA984B9468 /* BlockerSecurity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BlockerSecurity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -406,6 +409,7 @@
 				BDBC9275875AF6613B6E1651 /* images */,
 				566586DB9F5AFFEF873CDAC2 /* manifest.json */,
 				B5DD03DB66F3586B09F580C2 /* popup */,
+				65EDCAEDB241827A0D08D936 /* toolbar-icon.js */,
 				052B51CD32F34AD56EC23707 /* youtube-gate.js */,
 				47E0034C190D1C91236CE1F6 /* youtube.css */,
 				D28FC89DAC3AC6BC552A86A2 /* youtube.js */,
@@ -869,6 +873,7 @@
 				F17D08466F4FEB187E82F173 /* images in Resources */,
 				3905A0CADA2602DC60492F89 /* manifest.json in Resources */,
 				B2D9F4257CA2ABBF6C441BF9 /* popup in Resources */,
+				E068A90EEB1C53C25ADB2345 /* toolbar-icon.js in Resources */,
 				F2D221EBE84A629EE9A3D383 /* youtube-gate.js in Resources */,
 				9686C83780BA729885DB450F /* youtube.css in Resources */,
 				B945469CB002F16947C94544 /* youtube.js in Resources */,
@@ -885,6 +890,7 @@
 				02E9A003437BFCEDF6A2F631 /* images in Resources */,
 				CA9A9E7B4DEBD80913B41375 /* manifest.json in Resources */,
 				2F1DF28600AE4D3FD66A18F6 /* popup in Resources */,
+				3F2304C3116CA1CE71DC4DAB /* toolbar-icon.js in Resources */,
 				816FEC347155FEFE91D39F25 /* youtube-gate.js in Resources */,
 				6C84052CBFB5EB266C91464F /* youtube.css in Resources */,
 				FA792B76743103C0F876911F /* youtube.js in Resources */,
