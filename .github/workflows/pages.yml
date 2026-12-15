@@ -18,8 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Upload and deploy are separate jobs, as in GitHub's own Pages template: deploying in the same
-  # job as the upload sometimes found no artifact yet ("No artifacts named github-pages").
+  # Upload and deploy are separate jobs, as in GitHub's Jekyll Pages template.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -29,12 +28,27 @@ jobs:
         with:
           path: site
 
+  # GitHub's Pages and artifact services fail now and then for a minute (twice in Dec 2026 with
+  # "No artifacts named github-pages" although the upload had worked, and no incident posted).
+  # So deploying is tried three times, 30 s then 90 s apart, before the run fails.
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.try1.outputs.page_url || steps.try2.outputs.page_url || steps.try3.outputs.page_url }}
     steps:
-      - id: deployment
+      - id: try1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.try1.outcome == 'failure'
+        run: sleep 30
+      - id: try2
+        if: steps.try1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
+        run: sleep 90
+      - id: try3
+        if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
         uses: actions/deploy-pages@v4
