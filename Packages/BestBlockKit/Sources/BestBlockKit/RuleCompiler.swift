@@ -9,16 +9,20 @@ public struct RuleCompiler: Sendable {
     /// Safari's limit per content blocker, minus room for the per-site exception rules.
     static let rulesPerBlocker = 150_000 - RuleSection.allCases.count
 
-    /// Conversions running at once. Each needs ~150 MB at peak, so this bounds memory
-    /// (iOS background refresh is tight) while still using two cores.
-    static let maxConcurrentConversions = 2
+    /// Conversions running at once. Each needs ~150 MB at peak, so this bounds memory while
+    /// still using two cores. iOS background refresh has much less room: use `background`.
+    public static let foreground = 2
+    public static let background = 1
 
     public let store: FilterListStore
     public let safariVersion: SafariVersion
+    public let maxConcurrentConversions: Int
 
-    public init(store: FilterListStore, safariVersion: SafariVersion = .autodetect()) {
+    public init(store: FilterListStore, safariVersion: SafariVersion = .autodetect(),
+                maxConcurrentConversions: Int = RuleCompiler.foreground) {
         self.store = store
         self.safariVersion = safariVersion
+        self.maxConcurrentConversions = max(1, maxConcurrentConversions)
     }
 
     /// Converts `sections` (all by default), then applies the result to Safari.
@@ -30,15 +34,20 @@ public struct RuleCompiler: Sendable {
             sections.contains { $0 == section || ($0.category == section.category && $0.isBefore(section)) }
         }
         var stats = CompileStats.load()
+        // Taken before converting: a list that changes meanwhile leaves the section stale.
+        let inputs = Dictionary(uniqueKeysWithValues: targets.map { ($0, store.fingerprint(of: $0)) })
 
         await withTaskGroup(of: (RuleSection, Int).self) { group in
             var pending = targets[...]
-            for _ in 0..<Self.maxConcurrentConversions {
+            for _ in 0..<maxConcurrentConversions {
                 guard let section = pending.popFirst() else { break }
                 group.addTask { (section, compileSection(section)) }
             }
             for await (section, count) in group {
                 stats.sectionRules[section.rawValue] = count
+                stats.inputs[section.rawValue] = inputs[section]
+                // Saved per section, so work already done survives if the app is stopped mid-compile.
+                stats.save()
                 if let next = pending.popFirst() {
                     group.addTask { (next, compileSection(next)) }
                 }
@@ -55,12 +64,22 @@ public struct RuleCompiler: Sendable {
         return stats
     }
 
-    /// Compiles whatever is missing (first launch), otherwise just applies current settings.
+    /// Compiles the sections that are missing (first launch) or stale (new lists since their last
+    /// compile), otherwise just applies current settings.
     public func compileIfNeeded() async {
         RuleAssembler.removeObsoleteFiles()
         store.removeObsoleteLists()
-        let missing = RuleSection.allCases.filter { !FileManager.default.fileExists(atPath: $0.rulesURL.path) }
-        if missing.isEmpty { await RuleAssembler.apply() } else { await compile(Set(missing)) }
+        let stale = staleSections()
+        if stale.isEmpty { await RuleAssembler.apply() } else { await compile(stale) }
+    }
+
+    /// Sections with no compiled rules, or compiled from other list files than there are now.
+    public func staleSections() -> Set<RuleSection> {
+        let inputs = CompileStats.load().inputs
+        return Set(RuleSection.allCases.filter { section in
+            !FileManager.default.fileExists(atPath: section.rulesURL.path)
+                || inputs[section.rawValue] != store.fingerprint(of: section)
+        })
     }
 
     /// Converts one section and writes its JSON. Returns the number of Safari rules.

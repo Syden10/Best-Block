@@ -203,12 +203,66 @@ func parse(_ json: Data) throws -> [[String: Any]] {
         let session = URLSession(configuration: config)
 
         StubListServer.body = Data((good + "\n@@*$document").utf8)
-        #expect(await store.update(session: session).isEmpty)
+        #expect(await store.update(session: session).changed.isEmpty)
         #expect(store.text(of: store.sources[0]) == good)
 
         StubListServer.body = Data((good + "\n||ad-new.example^").utf8)
-        #expect(await store.update(session: session) == [.ads])
+        #expect(await store.update(session: session).changed == [.ads])
         #expect(store.text(of: store.sources[0]).hasSuffix("ad-new.example^"))
+    }
+
+    /// Offline, nothing counts as checked, so the daily update retries instead of waiting a day.
+    @Test func offlineUpdateReachesNoServer() async throws {
+        let store = try stubStore()
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [OfflineServer.self]
+        let result = await store.update(session: URLSession(configuration: config))
+        #expect(result == .init(changed: [], reachedServer: false))
+
+        config.protocolClasses = [StubListServer.self]
+        StubListServer.body = try #require(ListFile.read(store.bundledDirectory.appendingPathComponent("list.txt")))
+        #expect(await store.update(session: URLSession(configuration: config)).reachedServer)
+    }
+
+    /// A compile stopped after a download (iOS ended the background task) is redone next time,
+    /// even though the server now says "not modified".
+    @Test func newListsMakeTheirSectionStale() throws {
+        let store = try stubStore()
+        let compiler = RuleCompiler(store: store)
+        #expect(compiler.staleSections().contains(.ads)) // never compiled
+
+        try write(.ads, "ad.example")
+        var stats = CompileStats()
+        for section in RuleSection.allCases {
+            try write(section, "\(section).example")
+            stats.inputs[section.rawValue] = store.fingerprint(of: section)
+        }
+        stats.save()
+        #expect(compiler.staleSections().isEmpty)
+
+        try ListFile.write(Data("||ad-new.example^".utf8), to: store.downloadDirectory.appendingPathComponent("list.txt"))
+        #expect(compiler.staleSections() == [.ads])
+    }
+
+    /// What `apply` streams to disk is exactly what `activeJSON` builds in memory.
+    @Test func streamedOutputMatches() throws {
+        try write(.ads, "ad.example")
+        try write(.annoyances, "popup.example")
+        var state = ProtectionState()
+        state.setSiteRule(domain: "a.com", disabledCategories: [.ads])
+        for state in [state, { var off = state; off.setCategory(.ads, enabled: false); off.setCategory(.annoyances, enabled: false); return off }()] {
+            try RuleAssembler.writeActiveJSON(for: .ads, state: state)
+            #expect(try Data(contentsOf: ContentBlocker.ads.activeRulesURL) == RuleAssembler.activeJSON(for: .ads, state: state))
+        }
+    }
+
+    func stubStore() throws -> FilterListStore {
+        let bundled = FileManager.default.temporaryDirectory.appendingPathComponent("bestblock-bundle-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: bundled, withIntermediateDirectories: true)
+        try "ads\tlist.txt\thttps://lists.invalid/list.txt\n".write(to: bundled.appendingPathComponent("sources.tsv"), atomically: true, encoding: .utf8)
+        let good = (0..<2_000).map { "||ad\($0).example^" }.joined(separator: "\n")
+        try ListFile.write(Data(good.utf8), to: bundled.appendingPathComponent("list.txt"))
+        return FilterListStore(bundledDirectory: bundled, languages: nil)
     }
 
     /// Converts the real bundled lists (~10 s): every blocker must fit Safari's limit with
@@ -303,6 +357,47 @@ func parse(_ json: Data) throws -> [[String: Any]] {
     }
 }
 
+/// Fails every request, like a device with no connection.
+final class OfflineServer: URLProtocol, @unchecked Sendable {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() { client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet)) }
+    override func stopLoading() {}
+}
+
+@Suite struct ConcurrencyTests {
+    /// Work submitted to a gate runs one at a time, in order, even when it suspends.
+    @Test func gateRunsInOrderWithoutOverlap() async {
+        let gate = SerialGate()
+        let log = Log()
+        await withTaskGroup(of: Void.self) { group in
+            for index in 0..<5 {
+                group.addTask {
+                    await gate.run {
+                        await log.append("start \(index)")
+                        try? await Task.sleep(for: .milliseconds(5))
+                        await log.append("end \(index)")
+                    }
+                }
+                try? await Task.sleep(for: .milliseconds(1)) // submit in order
+            }
+        }
+        let entries = await log.entries
+        #expect(entries == (0..<5).flatMap { ["start \($0)", "end \($0)"] })
+    }
+
+    actor Log {
+        var entries: [String] = []
+        func append(_ entry: String) { entries.append(entry) }
+    }
+
+    @Test func statsFromOlderVersionsKeepTheirCounts() throws {
+        let stats = try JSONDecoder().decode(CompileStats.self, from: Data(#"{"sectionRules":{"ads":5}}"#.utf8))
+        #expect(stats.sectionRules == ["ads": 5])
+        #expect(stats.inputs.isEmpty)
+    }
+}
+
 /// Serves `body` for every request, so list downloads can be tested offline.
 final class StubListServer: URLProtocol, @unchecked Sendable {
     nonisolated(unsafe) static var body = Data()
@@ -331,6 +426,9 @@ final class StubListServer: URLProtocol, @unchecked Sendable {
         "@@*", "@@|https://$document", "@@*$all", "@@||*^$elemhide",
         "/.*/", "/^https?:\\/\\//", "/./$image",
         "##body", "##html", "##*", "#?#:root", "#$#body { display: none !important; }", "##body *",
+        // Whole top-level domains, and hiding every element of a kind.
+        "||com^", "@@||com^$document", "||*.net/", "||de^$third-party", "@@||loan^", "||org/*",
+        "##div", "##a", "##.ad, p", "#$#img { opacity: 0 }",
     ])
     func broadRulesAreCaught(rule: String) {
         #expect(ListValidator.isBroad(rule[...]))
@@ -341,6 +439,9 @@ final class StubListServer: URLProtocol, @unchecked Sendable {
         "@@||site.com^$document", "/ads/*$image", "/banner\\d+\\.gif/", "example.com##body", "##body > div#fixedban",
         "#@#body", "##.ad-banner", "$doc,ipaddress=185.100.85.248", "||example.com/#ads",
         "/.*/$permissions=join-ad-interest-group=(),document",
+        "||ads.com^", "||*.ads.net^", "||com^$domain=example.org", "example.com##div", "##amp-ad", "##div.ad",
+        "##a[href*=\"/ads/\"]", "/ads/*", "||loan^$document", "||com/landers/spin$document", "||transfermarkt.*/image", "||twitter-badges.$third-party",
+        "##.consent:not(body,html,:empty)", "##adblocker",
     ])
     func narrowRulesPass(rule: String) {
         #expect(!ListValidator.isBroad(rule[...]))

@@ -16,6 +16,10 @@ enum Keycap {
 struct KeyTheme {
     let isDark: Bool
     let chassis: LinearGradient
+    /// The top and bottom colours of `chassis`: behind bars that content scrolls under, such as a
+    /// sheet's title and its buttons.
+    let bar: Color
+    let barBottom: Color
     let tray: Color
     let trayShadow: Double
     let raisedTop: LinearGradient
@@ -33,10 +37,17 @@ struct KeyTheme {
     let masterDimSide: Color
     let masterDimLegend: Color
     let glowStrength: Double
+    /// The Mac's screen tabs: a faint track, the selected tab raised on it.
+    let tabText: Color
+    let tabIdleOpacity: Double
+    let tabSelected: Color
+    let tabSelectedShadow: Color
+    let tabTrack: Color
 
     static let dark = KeyTheme(
         isDark: true,
         chassis: LinearGradient(colors: [Color(hex: 0x2E3138), Color(hex: 0x23262C)], startPoint: .top, endPoint: .bottom),
+        bar: Color(hex: 0x2E3138), barBottom: Color(hex: 0x23262C),
         tray: Color(hex: 0x1A1C21), trayShadow: 0.6,
         raisedTop: LinearGradient(colors: [Color(hex: 0x4A4E58), Color(hex: 0x3C4048)], startPoint: .top, endPoint: .bottom),
         raisedSide: Color(hex: 0x15171B), litSide: Color(hex: 0x7A0041),
@@ -45,11 +56,14 @@ struct KeyTheme {
         masterOff: [Color(hex: 0x555A64), Color(hex: 0x3C4048)],
         masterDim: [Color(hex: 0x5A4553), Color(hex: 0x43333D)],
         masterDimSide: Color(hex: 0x241A20), masterDimLegend: Color(hex: 0xC9AFC0),
-        glowStrength: 1)
+        glowStrength: 1,
+        tabText: .white, tabIdleOpacity: 0.62, tabSelected: .white.opacity(0.18), tabSelectedShadow: .clear,
+        tabTrack: .white.opacity(0.06))
 
     static let light = KeyTheme(
         isDark: false,
         chassis: LinearGradient(colors: [Color(hex: 0xEDEFF2), Color(hex: 0xE3E6EA)], startPoint: .top, endPoint: .bottom),
+        bar: Color(hex: 0xEDEFF2), barBottom: Color(hex: 0xE3E6EA),
         tray: Color(hex: 0xD5D9DF), trayShadow: 0.18,
         raisedTop: LinearGradient(colors: [.white, Color(hex: 0xF0F2F5)], startPoint: .top, endPoint: .bottom),
         raisedSide: Color(hex: 0xC2C7D0), litSide: Color(hex: 0x9C0052),
@@ -58,7 +72,9 @@ struct KeyTheme {
         masterOff: [.white, Color(hex: 0xEEF0F3)],
         masterDim: [Color(hex: 0xF4DCE8), Color(hex: 0xEAC4D6)],
         masterDimSide: Color(hex: 0xCDA4B8), masterDimLegend: Color(hex: 0x8A4A6A),
-        glowStrength: 0.7)
+        glowStrength: 0.7,
+        tabText: Color(hex: 0x15181E), tabIdleOpacity: 0.6, tabSelected: .white, tabSelectedShadow: .black.opacity(0.1),
+        tabTrack: Color(hex: 0xD6DAE0).opacity(0.55))
 
     static func of(_ scheme: ColorScheme) -> KeyTheme { scheme == .dark ? dark : light }
 }
@@ -76,28 +92,10 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         }
     }
 
-    var colorScheme: ColorScheme? {
-        switch self {
-        case .dark: .dark
-        case .light: .light
-        case .system: nil
-        }
-    }
-
     static let storageKey = "appearance"
 }
 
 extension View {
-    /// Done, Add: macOS fills them with the tint behind white text, so they keep brand magenta.
-    /// iOS draws them as tinted text on glass, so they keep the readable accent.
-    func confirmButtonTint() -> some View {
-        #if os(macOS)
-        tint(Keycap.magenta)
-        #else
-        self
-        #endif
-    }
-
     /// Applies the app's appearance setting. On macOS it goes on the whole app instead of through
     /// `preferredColorScheme`: SwiftUI there pins the window to light or dark and doesn't unpin it
     /// when the preference goes back to nil, so Match System kept the previous look.
@@ -111,7 +109,28 @@ extension View {
             }
         }
         #else
-        preferredColorScheme(appearance.colorScheme)
+        onChange(of: appearance, initial: true) { old, new in
+            // Set on the window rather than through `preferredColorScheme`: SwiftUI then fades its
+            // own colours while UIKit's bars and tab bar switch at once, so titles and tab labels
+            // flash. One cross-fade of the whole window changes everything together.
+            let style: UIUserInterfaceStyle = switch new {
+            case .dark: .dark
+            case .light: .light
+            case .system: .unspecified
+            }
+            let windows = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .flatMap(\.windows)
+            for window in windows where window.overrideUserInterfaceStyle != style {
+                if old == new {
+                    window.overrideUserInterfaceStyle = style
+                } else {
+                    UIView.transition(with: window, duration: 0.3, options: [.transitionCrossDissolve, .allowAnimatedContent]) {
+                        window.overrideUserInterfaceStyle = style
+                    }
+                }
+            }
+        }
         #endif
     }
 }

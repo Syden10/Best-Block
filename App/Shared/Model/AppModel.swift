@@ -2,7 +2,6 @@ import BestBlockCore
 import BestBlockKit
 import Foundation
 import Observation
-import SafariServices
 
 /// Single source of truth for the UI. Every change is saved to the App Group and
 /// pushed to Safari right away.
@@ -11,7 +10,7 @@ final class AppModel {
     private(set) var state = StateStore.load()
     private(set) var stats = CompileStats.load()
     private(set) var blockersEnabledInSafari: [ContentBlocker: Bool] = [:]
-    /// nil = can't be detected on this platform (iOS).
+    /// nil = can't be detected (iOS before 26.2).
     private(set) var webExtensionEnabled: Bool? = nil
     private(set) var isCompiling = false
     private(set) var isUpdating = false
@@ -19,10 +18,16 @@ final class AppModel {
     // Navigation, kept here so any screen can drive it.
     var screen: Screen = .protection
     var sheet: AppSheet?
+    /// The sites the Remove sheet asks about.
+    var sitesToRemove: [String] = []
     var sitePath: [String] = []
 
     @ObservationIgnored private var observer: DarwinNotification.Observer?
     @ObservationIgnored private var applyTask: Task<Void, Never>?
+    /// When the files behind `state` and `stats` were last read. Every settings change is
+    /// announced to all processes, this one included, so most notifications need no reading.
+    @ObservationIgnored private var stateRead = StateStore.modificationDate
+    @ObservationIgnored private var statsRead = CompileStats.modificationDate
 
     init() {
         observer = DarwinNotification.Observer(BestBlock.stateChangedNotification) { [weak self] in
@@ -34,19 +39,29 @@ final class AppModel {
 
     /// First launch compiles the bundled lists; later launches just re-apply.
     func start() async {
+        // First launch: nothing is blocked until the bundled lists are converted.
         isCompiling = !RuleSection.allCases.allSatisfy { FileManager.default.fileExists(atPath: $0.rulesURL.path) }
-        await RuleCompiler(store: .main).compileIfNeeded()
-        stats = CompileStats.load()
+        await FilterUpdater.prepare()
         isCompiling = false
+        reloadFromDisk()
         await refreshSafariStatus()
         await FilterUpdater.updateIfStale()
         reloadFromDisk()
     }
 
     func reloadFromDisk() {
-        let fresh = StateStore.load()
-        if fresh != state { state = fresh }
-        stats = CompileStats.load()
+        let stateDate = StateStore.modificationDate
+        if stateDate != stateRead {
+            stateRead = stateDate
+            let fresh = StateStore.load()
+            if fresh != state { state = fresh }
+        }
+        let statsDate = CompileStats.modificationDate
+        if statsDate != statsRead {
+            statsRead = statsDate
+            let fresh = CompileStats.load()
+            if fresh != stats { stats = fresh }
+        }
     }
 
     #if DEBUG
@@ -85,14 +100,14 @@ final class AppModel {
     /// Applies `change` to the latest saved state (the toolbar popup may have changed it since
     /// this model last loaded), then pushes the result to Safari.
     private func mutate(_ change: (inout ProtectionState) -> Void) {
-        let snapshot = StateStore.update(change)
-        state = snapshot
+        (state, stateRead) = StateStore.updateDated(change)
         applyTask?.cancel()
         applyTask = Task {
-            // Coalesce rapid toggles into one Safari reload.
+            // Coalesce rapid toggles into one Safari reload. `apply` reads the settings itself
+            // when its turn comes, so a run that started earlier can't win with older ones.
             try? await Task.sleep(for: .milliseconds(250))
             guard !Task.isCancelled else { return }
-            await RuleAssembler.apply(state: snapshot)
+            await RuleAssembler.apply()
         }
     }
 
@@ -101,7 +116,7 @@ final class AppModel {
     func updateFilters() async {
         guard !isUpdating else { return }
         isUpdating = true
-        _ = await FilterUpdater.updateNow()
+        await FilterUpdater.updateNow()
         reloadFromDisk()
         isUpdating = false
     }
@@ -124,43 +139,24 @@ final class AppModel {
     }
 
     func refreshSafariStatus() async {
-        // Each check is an XPC round trip to Safari: ask about every blocker at once.
-        blockersEnabledInSafari = await withTaskGroup(of: (ContentBlocker, Bool).self) { group in
-            for blocker in ContentBlocker.allCases {
-                group.addTask { (blocker, await blocker.isEnabledInSafari()) }
-            }
-            var result: [ContentBlocker: Bool] = [:]
-            for await (blocker, isEnabled) in group { result[blocker] = isEnabled }
-            return result
-        }
-        #if os(macOS)
-        webExtensionEnabled = await Self.isWebExtensionEnabled(BestBlock.webExtensionID)
+        #if DEBUG && os(macOS)
+        // Snapshots show demo states; the real Safari state would replace them.
+        if Snapshot.isActive { return }
         #endif
+        blockersEnabledInSafari = await SafariSettings.blockerStates()
+        webExtensionEnabled = await SafariSettings.isWebExtensionEnabled()
     }
 
-    #if os(macOS)
-    func openSafariSettings(for id: String) {
-        Self.showSafariPreferences(for: id)
-    }
+    var canOpenSafariSettings: Bool { SafariSettings.canOpen }
 
-    // The SDK marks this callback main-actor-only (NS_SWIFT_UI_ACTOR), but Safari
-    // calls it on an XPC thread, so any Swift closure passed to it traps at runtime.
-    // The compiler-generated async variant only resumes a continuation, so it is safe.
-    private static func isWebExtensionEnabled(_ id: String) async -> Bool {
-        (try? await SFSafariExtensionManager.stateOfSafariExtension(withIdentifier: id))?.isEnabled ?? false
-    }
-
-    private nonisolated static func showSafariPreferences(for id: String) {
-        SFSafariApplication.showPreferencesForExtension(withIdentifier: id) { _ in }
-    }
-    #endif
+    func openSafariSettings(for ids: [String]) { SafariSettings.open(ids) }
 }
 
 struct SetupItem: Identifiable, Hashable {
     let id: String
     let name: String
     let detail: String
-    /// nil = unknown (iOS can't report web extension state).
+    /// nil = unknown (iOS before 26.2 can't report web extension state).
     let isEnabled: Bool?
 }
 

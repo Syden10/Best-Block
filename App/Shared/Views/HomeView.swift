@@ -143,34 +143,68 @@ private struct KeysSection: View {
 }
 
 /// Sites with exceptions, as small keys that open the site.
+///
+/// Shows as many as fit on one line and links the rest to Sites. It reports no width of its own,
+/// so long domains can't push Protection into its stacked layout.
 private struct AllowedSites: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        HStack(spacing: 8) {
+        // One candidate per count: ViewThatFits takes the first that fits the width it's given.
+        ViewThatFits(in: .horizontal) {
+            row(showing: 4)
+            row(showing: 3)
+            row(showing: 2)
+            row(showing: 1)
+            row(showing: 0)
+        }
+        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func row(showing count: Int) -> some View {
+        let rules = model.state.siteRules
+        let shown = rules.prefix(count)
+        let rest = rules.count - shown.count
+        return HStack(spacing: 8) {
             Text("Allowed sites")
                 .font(.callout.weight(.semibold))
                 .padding(.trailing, 4)
-            ForEach(model.state.siteRules.prefix(4)) { rule in
-                Button {
+            ForEach(shown) { rule in
+                SiteChip(domain: rule.domain) {
                     model.screen = .sites
                     model.sitePath = [rule.domain]
-                } label: {
-                    Text(rule.domain)
-                        .font(.callout)
-                        .lineLimit(1)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(KeyTheme.of(scheme).chip, in: .capsule)
-                        .background(KeyTheme.of(scheme).chipSide, in: Capsule().offset(y: 2))
+                }
+            }
+            if rest > 0 {
+                Button(shown.isEmpty ? "\(rest) \(rest == 1 ? "site" : "sites")" : "and \(rest) more") {
+                    model.screen = .sites
+                    model.sitePath = []
                 }
                 .buttonStyle(.plain)
-            }
-            if model.state.siteRules.count > 4 {
-                Text("and \(model.state.siteRules.count - 4) more").font(.callout).foregroundStyle(.secondary)
+                .font(.callout)
+                .foregroundStyle(Keycap.accent)
             }
         }
+        .fixedSize()
+    }
+}
+
+private struct SiteChip: View {
+    @Environment(\.colorScheme) private var scheme
+    let domain: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(domain)
+                .font(.callout)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(KeyTheme.of(scheme).chip, in: .capsule)
+                .background(KeyTheme.of(scheme).chipSide, in: Capsule().offset(y: 2))
+        }
+        .buttonStyle(.plain)
     }
 }
 

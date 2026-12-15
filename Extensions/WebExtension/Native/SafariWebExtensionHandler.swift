@@ -37,8 +37,8 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             let categories = Set((message["disabledCategories"] as? [String] ?? [])
                 .compactMap(FilterCategory.init(rawValue:))
                 .filter(FilterCategory.siteCategories.contains))
-            let state = StateStore.update { $0.setSiteRule(domain: domain, disabledCategories: categories) }
-            await RuleAssembler.apply(state: state)
+            StateStore.update { $0.setSiteRule(domain: domain, disabledCategories: categories) }
+            await RuleAssembler.apply()
             return ["ok": true]
 
         default:

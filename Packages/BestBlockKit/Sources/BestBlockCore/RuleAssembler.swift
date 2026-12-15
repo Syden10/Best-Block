@@ -23,15 +23,23 @@ public enum RuleAssembler {
         return #"{"trigger":{"url-filter":".*","if-domain":[\#(list)]},"action":{"type":"ignore-previous-rules"}}"#
     }
 
-    /// The JSON `blocker` should serve for `state`.
+    /// The JSON `blocker` should serve for `state`, in memory. `apply` streams it to disk instead.
     public static func activeJSON(for blocker: ContentBlocker, state: ProtectionState) -> Data {
+        var output = Data()
+        assemble(blocker, state: state) { output.append($0) }
+        return output
+    }
+
+    /// Emits `blocker`'s JSON in pieces. Sections are memory-mapped and passed on as slices, so
+    /// writing them to a file never holds a whole blocker (tens of MB) in memory: the toolbar
+    /// popup's extension runs this, and extensions have tight memory limits.
+    static func assemble(_ blocker: ContentBlocker, state: ProtectionState, emit: (Data) -> Void) {
         let sections = blocker.sections.filter { state.isCategoryEnabled($0.category) }
-        var output = Data("[".utf8)
         var isEmpty = true
 
-        func append<Bytes: Sequence>(_ bytes: Bytes) where Bytes.Element == UInt8 {
-            if !isEmpty { output.append(UInt8(ascii: ",")) }
-            output.append(contentsOf: bytes)
+        func append(_ bytes: Data) {
+            emit(Data(isEmpty ? "[".utf8 : ",".utf8))
+            emit(bytes)
             isEmpty = false
         }
 
@@ -45,12 +53,29 @@ public enum RuleAssembler {
             let nextSite = sections.dropFirst(index + 1).first?.category.siteCategory
             guard !isEmpty, nextSite != site else { continue }
             let domains = state.exceptionDomains(for: site)
-            if let rule = exceptionRule(domains: domains) { append(rule.utf8) }
+            if let rule = exceptionRule(domains: domains) { append(Data(rule.utf8)) }
         }
 
-        guard !isEmpty else { return Data(noOpRulesJSON.utf8) }
-        output.append(UInt8(ascii: "]"))
-        return output
+        emit(Data(isEmpty ? noOpRulesJSON.utf8 : "]".utf8))
+    }
+
+    /// Writes `blocker`'s JSON to its `activeRulesURL`, atomically: Safari may read it at any time.
+    static func writeActiveJSON(for blocker: ContentBlocker, state: ProtectionState) throws {
+        let staging = BestBlock.directory("staging").appendingPathComponent("\(UUID().uuidString).json")
+        guard FileManager.default.createFile(atPath: staging.path, contents: nil) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        defer { try? FileManager.default.removeItem(at: staging) }
+        let handle = try FileHandle(forWritingTo: staging)
+        var failure: Error?
+        assemble(blocker, state: state) { bytes in
+            guard failure == nil else { return }
+            do { try handle.write(contentsOf: bytes) } catch { failure = error }
+        }
+        try handle.close()
+        if let failure { throw failure }
+        // rename(2) replaces the old file in one step, on the same volume.
+        guard rename(staging.path, blocker.activeRulesURL.path) == 0 else { throw CocoaError(.fileWriteUnknown) }
     }
 
     /// The bytes between a JSON array's brackets, or nil if the array is empty or malformed.
@@ -89,12 +114,32 @@ public enum RuleAssembler {
             try? fm.removeItem(at: url)
         }
         try? fm.removeItem(at: BestBlock.containerURL.appendingPathComponent(".webext", isDirectory: true))
+        // Left by a write that crashed. Recent ones may belong to a write running right now.
+        let staging = BestBlock.directory("staging")
+        for url in (try? fm.contentsOfDirectory(at: staging, includingPropertiesForKeys: nil)) ?? []
+        where BestBlock.modificationDate(of: url).map({ $0.timeIntervalSinceNow < -3600 }) ?? true {
+            try? fm.removeItem(at: url)
+        }
     }
+
+    private static let gate = SerialGate()
+    private static var lockURL: URL { BestBlock.containerURL.appendingPathComponent("apply.lock") }
 
     /// Writes the output of every blocker whose inputs changed and reloads it in Safari.
     /// Returns the blockers that were reloaded.
+    ///
+    /// Runs one at a time, in this process and across the app and its extensions, and reads the
+    /// settings once it has its turn. Two runs that overlapped could finish out of order and
+    /// record a signature for rules Safari never got, so later runs would skip the reload.
     @discardableResult
-    public static func apply(state: ProtectionState = StateStore.load(), force: Bool = false) async -> [ContentBlocker] {
+    public static func apply(force: Bool = false) async -> [ContentBlocker] {
+        await gate.run {
+            await FileLock.withLock(lockURL) { await applyLatest(force: force) }
+        }
+    }
+
+    private static func applyLatest(force: Bool) async -> [ContentBlocker] {
+        let state = StateStore.load()
         var applied = (try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: signaturesURL))) ?? [:]
         var changed: [(ContentBlocker, String)] = []
 
@@ -103,7 +148,7 @@ public enum RuleAssembler {
             guard force || applied[blocker.rawValue] != signature
                     || !FileManager.default.fileExists(atPath: blocker.activeRulesURL.path)
             else { continue }
-            try? activeJSON(for: blocker, state: state).write(to: blocker.activeRulesURL, options: .atomic)
+            do { try writeActiveJSON(for: blocker, state: state) } catch { continue }
             changed.append((blocker, signature))
         }
 

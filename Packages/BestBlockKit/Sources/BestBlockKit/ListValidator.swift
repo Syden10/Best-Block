@@ -4,7 +4,8 @@ import Foundation
 /// parties, so a compromised or broken source must not be able to:
 ///
 /// - **blank the web or switch off a blocker** with one broad rule: blocking, hiding or allowing
-///   everything (`*`, `|https://`, `##body`, `@@*$document`) without limiting it to some sites;
+///   everything (`*`, `|https://`, `##body`, `@@*$document`) without limiting it to some sites,
+///   or a whole common TLD or kind of element (`||com^`, `@@||net^$document`, `##div`);
 /// - **swap the list** for something else: rule count halving or more than doubling;
 /// - **quietly allowlist sites**: exception rules (`@@`) more than doubling. Exceptions cancel
 ///   every other list's rules in the same content blocker, malware lists included.
@@ -93,8 +94,11 @@ enum ListValidator {
             // Element hiding (and CSS injection) on every site, aimed at the whole page.
             guard cosmetic.domains.isEmpty, ["##", "#?#", "#$#"].contains(cosmetic.marker) else { return false }
             let selector = cosmetic.body.prefix { $0 != "{" }
-                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            return broadSelectors.contains(selector)
+            // `div, .ad` hides every div: any part of a selector list is enough.
+            return selectorList(selector).contains { part in
+                let part = part.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+                return broadSelectors.contains(part) || pageTags.contains(part)
+            }
         }
 
         let body = line.hasPrefix("@@") ? line.dropFirst(2) : line
@@ -109,7 +113,59 @@ enum ListValidator {
             }
             return core.count < 3
         }
-        return strippingAnchors(pattern).isEmpty
+        if strippingAnchors(pattern).isEmpty { return true }
+        // Malware lists block abused TLDs (`||loan^$document`); allowing one, or blocking one
+        // that most of the web uses, is never legitimate.
+        guard let tld = wholeTLD(pattern) else { return false }
+        return line.hasPrefix("@@") || commonTLDs.contains(tld) || tld.count == 2
+    }
+
+    /// Standard elements that make up every page. Hiding one of them everywhere blanks the web.
+    /// Lists do hide custom elements (`amp-ad`) and odd tags (`adblocker`) everywhere.
+    private static let pageTags: Set<String> = [
+        "a", "article", "aside", "button", "dd", "div", "dl", "dt", "figure", "footer", "form",
+        "h1", "h2", "h3", "h4", "h5", "h6", "header", "iframe", "img", "input", "label", "li",
+        "main", "nav", "ol", "p", "picture", "section", "span", "svg", "table", "tbody", "td",
+        "th", "tr", "ul", "video",
+    ]
+
+    /// Top-level domains most of the web is on. Every two-letter (country) TLD counts too.
+    private static let commonTLDs: Set<Substring> = [
+        "com", "net", "org", "edu", "gov", "info", "biz", "io", "app", "dev", "blog", "online", "site",
+    ]
+
+    /// Splits `a, b:not(c, d)` at its top-level commas only.
+    private static func selectorList(_ selector: Substring) -> [Substring] {
+        var parts: [Substring] = []
+        var depth = 0
+        var start = selector.startIndex
+        for index in selector.indices {
+            switch selector[index] {
+            case "(", "[": depth += 1
+            case ")", "]": depth -= 1
+            case "," where depth == 0:
+                parts.append(selector[start..<index])
+                start = selector.index(after: index)
+            default: break
+            }
+        }
+        parts.append(selector[start...])
+        return parts
+    }
+
+    /// `||com^`, `||*.net/`: the TLD when a domain anchor names only a top-level domain, so the
+    /// rule matches every site under it. `||transfermarkt.*` (any TLD) and `||twitter-badges.`
+    /// (a name under any TLD) are not this.
+    private static func wholeTLD(_ pattern: Substring) -> Substring? {
+        guard pattern.hasPrefix("||") else { return nil }
+        let body = pattern.dropFirst(2)
+        var host = body.prefix { $0.isLetter || $0.isNumber || "-.*_".contains($0) }
+        // `||com/landers/spin` is one path on every .com site: narrow enough.
+        let rest = body.dropFirst(host.count)
+        guard rest.allSatisfy({ "^|/*".contains($0) }) else { return nil }
+        while host.hasPrefix("*.") { host = host.dropFirst(2) }
+        guard !host.isEmpty, !host.contains("."), !host.contains("*") else { return nil }
+        return host.lowercased()[...]
     }
 
     /// Selectors that match the page itself or every element.

@@ -122,3 +122,100 @@ extension FilterCategory {
         }
     }
 }
+
+/// A sheet's title. On the Mac a sheet's toolbar indents its title as if it had window buttons, so
+/// the title is drawn as a bar of its own, in line with the form's section headers. The bar is
+/// opaque: the form scrolls under it.
+private struct SheetTitle: ViewModifier {
+    let title: String
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Text(title)
+                    .font(.title2.weight(.bold))
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 30)
+                    .padding(.top, 20)
+                    .padding(.bottom, 12)
+                    .background(KeyTheme.of(scheme).bar)
+                    .overlay(alignment: .bottom) { Divider() }
+            }
+        #else
+        content.navigationTitle(title)
+        #endif
+    }
+}
+
+extension View {
+    func sheetTitle(_ title: String) -> some View { modifier(SheetTitle(title: title)) }
+}
+
+/// A sheet's Cancel and confirm buttons. On the Mac a sheet's toolbar puts them on a bar in the
+/// system window colour, which ignores the app's light and dark backgrounds; this draws them on the
+/// sheet's own background instead, with the same Esc and Return shortcuts. iPhone keeps them in
+/// the navigation bar.
+private struct SheetActions: ViewModifier {
+    let confirm: String
+    let isEnabled: Bool
+    let onConfirm: () -> Void
+    let onCancel: (() -> Void)?
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                HStack(spacing: 12) {
+                    Spacer()
+                    if let onCancel {
+                        Button("Cancel", action: onCancel)
+                            .keyboardShortcut(.cancelAction)
+                    }
+                    Button(confirm, action: onConfirm)
+                        .keyboardShortcut(.defaultAction)
+                        .buttonStyle(.borderedProminent)
+                        .tint(Keycap.magenta)
+                        .disabled(!isEnabled)
+                }
+                .controlSize(.large)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 14)
+                .background(KeyTheme.of(scheme).barBottom)
+                .overlay(alignment: .top) { Divider() }
+            }
+        #else
+        content
+            .toolbar {
+                if let onCancel {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: onCancel) }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(confirm, action: onConfirm).disabled(!isEnabled)
+                }
+            }
+        #endif
+    }
+}
+
+extension View {
+    func sheetActions(_ confirm: String, isEnabled: Bool = true, onConfirm: @escaping () -> Void,
+                      onCancel: (() -> Void)? = nil) -> some View {
+        modifier(SheetActions(confirm: confirm, isEnabled: isEnabled, onConfirm: onConfirm, onCancel: onCancel))
+    }
+}
+
+extension View {
+    /// Capsule buttons everywhere on the Mac. Large buttons, like a sheet's Done, are capsules by
+    /// default and smaller ones rounded rectangles; one shape keeps them looking like one set.
+    func buttonShape() -> some View {
+        #if os(macOS)
+        buttonBorderShape(.capsule)
+        #else
+        self
+        #endif
+    }
+}

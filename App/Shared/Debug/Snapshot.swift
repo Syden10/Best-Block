@@ -23,8 +23,11 @@ enum Snapshot {
         state.setSiteRule(domain: "lanacion.com.ar", disabledCategories: [.ads])
         state.setSiteRule(domain: "localhost", disabledCategories: Set(FilterCategory.siteCategories))
         state.setSiteRule(domain: "github.com", disabledCategories: [.privacy, .youtube])
+        // Long domains: the allowed-sites row on Protection must not change its layout for them.
+        state.setSiteRule(domain: "averyveryverylongnewspapername.com", disabledCategories: [.ads])
+        state.setSiteRule(domain: "another-long-example-site.co.uk", disabledCategories: [.ads])
         state.lastFilterUpdate = Date().addingTimeInterval(-3 * 3600)
-        StateStore.save(state)
+        StateStore.update { $0 = state }
         var stats = CompileStats()
         stats.sectionRules = ["ads": 87_410, "annoyances": 22_242, "trackers": 119_595, "trackersExtra": 34_674, "malware": 82_012]
         stats.save()
@@ -59,12 +62,22 @@ enum Snapshot {
             await capture("protection-paused-\(suffix)")
             model.isEnabled = true
 
+            // Setup with two extensions still off (Open buttons), then scrolled to the end, then all on.
             model.sheet = .setup
             await capture("setup-\(suffix)")
+            scrollSheetToEnd()
+            await capture("setup-scrolled-\(suffix)")
+            model.setDemoSafariStatus(blockers: allOn, webExtension: true)
+            await capture("setup-done-\(suffix)")
             model.sheet = nil
             try? await Task.sleep(for: .milliseconds(600))
             model.sheet = .addSite
             await capture("add-site-\(suffix)")
+            model.sheet = nil
+            try? await Task.sleep(for: .milliseconds(600))
+            model.sitesToRemove = model.state.siteRules.map(\.domain)
+            model.sheet = .removeSites
+            await capture("remove-sites-\(suffix)")
             model.sheet = nil
             try? await Task.sleep(for: .milliseconds(600))
         }
@@ -77,6 +90,22 @@ enum Snapshot {
         guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
         emit(window, name: name)
         if let sheet = window.attachedSheet { emit(sheet, name: "\(name)-sheet") }
+    }
+
+    /// Scrolls the open sheet's form to the bottom, to check what stays pinned above it.
+    private static func scrollSheetToEnd() {
+        guard let sheet = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil })?.attachedSheet,
+              let scrollView = firstScrollView(in: sheet.contentView),
+              let document = scrollView.documentView else { return }
+        let bottom = document.isFlipped ? max(0, document.bounds.height - scrollView.contentView.bounds.height) : 0
+        scrollView.contentView.scroll(to: NSPoint(x: 0, y: bottom))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+    }
+
+    private static func firstScrollView(in view: NSView?) -> NSScrollView? {
+        guard let view else { return nil }
+        if let scrollView = view as? NSScrollView { return scrollView }
+        return view.subviews.lazy.compactMap { firstScrollView(in: $0) }.first
     }
 
     private static func emit(_ window: NSWindow, name: String) {

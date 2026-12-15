@@ -39,6 +39,11 @@ public enum BestBlock {
     /// Lets tests point the shared container at a scratch directory.
     nonisolated(unsafe) public static var containerOverride: URL?
 
+    /// A file's last modification, or nil if it doesn't exist.
+    public static func modificationDate(of url: URL) -> Date? {
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+    }
+
     public static func directory(_ name: String) -> URL {
         let url = containerURL.appendingPathComponent(name, isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
