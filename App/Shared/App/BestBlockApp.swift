@@ -4,6 +4,9 @@ import SwiftUI
 @main
 struct BestBlockApp: App {
     @State private var model: AppModel
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(FullScreenMenu.self) private var fullScreenMenu
+    #endif
 
     init() {
         #if DEBUG && os(macOS)
