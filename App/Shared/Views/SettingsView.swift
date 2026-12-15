@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(AppAppearance.storageKey, store: .appSettings) private var appearance = AppAppearance.dark
 
+    static let contactEmail = "heynicov@gmail.com"
+
     var body: some View {
         @Bindable var model = model
         Form {
@@ -75,6 +77,11 @@ struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: Bundle.main.versionString)
+                // mailto hands off to the Mail app; BestBlock itself sends nothing.
+                LabeledContent("Contact") {
+                    Link(Self.contactEmail, destination: URL(string: "mailto:\(Self.contactEmail)?subject=BestBlock")!)
+                        .foregroundStyle(Keycap.accent)
+                }
                 Text("BestBlock is free software (GPL-3.0). It uses AdGuard's SafariConverterLib and filter lists by AdGuard, EasyList, Peter Lowe, malware-filter (URLhaus, Phishing), uBlock Origin and Dandelion Sprout. Thank you to their maintainers.")
                     .font(.callout).foregroundStyle(.secondary)
             } header: {
