@@ -34,7 +34,7 @@ header img { width: 64px; height: 64px; border-radius: 15px; }
 h1 { font-size: 32px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
 .lede { color: var(--muted); margin: 12px 0 32px; }
 h2 { font-size: 20px; margin: 40px 0 12px; }
-h3 { font-size: 17px; margin: 0 0 4px; }
+h3, section.card h2 { font-size: 17px; margin: 0 0 4px; }
 a { color: var(--accent); }
 section.card {
   background: var(--card);
