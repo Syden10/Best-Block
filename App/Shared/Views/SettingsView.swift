@@ -9,23 +9,33 @@ struct SettingsView: View {
         @Bindable var model = model
         Form {
             Section("Appearance") {
+                #if os(macOS)
+                // The Mac's segmented control sits on the label's baseline, low in the row, and
+                // draws its own grey segments; this one is centred and drawn like the keys.
+                HStack {
+                    Text("Theme")
+                    Spacer()
+                    AppearancePicker(selection: $appearance)
+                }
+                #else
                 Picker("Theme", selection: $appearance) {
                     ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .tint(Keycap.magenta)
+                #endif
             }
 
             Section {
-                HStack {
-                    RowLabel(title: "Safari Extensions", subtitle: extensionsSummary) {
-                        IconBadge(symbol: "safari.fill", tint: .blue)
-                    }
-                    Spacer()
-                    Button("Set Up…") { model.sheet = .setup }
-                }
+                SafariExtensionsRow(items: model.setupItems) { model.manageSafariExtensions() }
             } header: {
                 Text("Safari")
+            } footer: {
+                // The full walkthrough is for first-time setup; the row above goes straight to Safari.
+                Button("Show setup steps") { model.sheet = .setup }
+                    .buttonStyle(.plain)
+                    .font(.footnote)
+                    .foregroundStyle(Keycap.accent)
             }
 
             Section {
@@ -75,14 +85,6 @@ struct SettingsView: View {
         .keycapBackground()
         .navigationTitle("Settings")
     }
-
-    private var extensionsSummary: String {
-        let items = model.setupItems
-        let known = items.compactMap(\.isEnabled)
-        guard known.count == items.count else { return "Check that every BestBlock extension is on" }
-        let on = known.filter { $0 }.count
-        return on == items.count ? "All \(on) are on" : "\(on) of \(items.count) are on"
-    }
 }
 
 extension Bundle {
@@ -92,3 +94,42 @@ extension Bundle {
         return "\(version) (\(build))"
     }
 }
+
+#if os(macOS)
+/// Dark, Light, Match System as a recessed track with the chosen one lit, like a key that's on.
+private struct AppearancePicker: View {
+    @Binding var selection: AppAppearance
+    @Environment(\.colorScheme) private var scheme
+    @Namespace private var lit
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(AppAppearance.allCases) { option in
+                let isSelected = option == selection
+                Button { selection = option } label: {
+                    Text(option.title)
+                        .fontWeight(.medium)
+                        .foregroundStyle(isSelected ? .white : .primary)
+                        .padding(.horizontal, 14)
+                        .frame(height: 26)
+                        .background {
+                            if isSelected {
+                                Capsule()
+                                    .fill(Keycap.magenta)
+                                    .matchedGeometryEffect(id: "lit", in: lit)
+                            }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(Capsule().fill(KeyTheme.of(scheme).tray))
+        .animation(KeyMotion.release, value: selection)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Theme")
+    }
+}
+#endif

@@ -24,6 +24,8 @@ ROOT = HERE.parents[2]
 IOS = ROOT / "App/iOS/Assets.xcassets/AppIcon.appiconset"
 MAC_ICON = ROOT / "App/macOS/AppIcon.icon"
 EXT = ROOT / "Extensions/WebExtension/Resources/images"
+# The app shows the toolbar button in Safari Setup, where it explains what the button's states mean.
+APP_CATALOGS = [ROOT / "App/iOS/Assets.xcassets", ROOT / "App/macOS/Assets.xcassets"]
 
 PALETTES = {
     "dark": dict(g=("#3A3D45", "#1E2026"), hot="#E6007A", hot_top="#FF3D9A", hot_side="#7A0041",
@@ -152,9 +154,10 @@ def render(svg_path, png_path, opaque):
                         "-frames:v", "1", "-pix_fmt", "rgba", str(png_path)], check=True)
 
 
-def resize(src, dst, size):
+def resize(src, dst, size, grey=False):
+    desaturate = ",hue=s=0" if grey else ""
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src),
-                    "-vf", f"scale={size}:{size}:flags=lanczos", "-pix_fmt", "rgba", str(dst)], check=True)
+                    "-vf", f"scale={size}:{size}:flags=lanczos{desaturate}", "-pix_fmt", "rgba", str(dst)], check=True)
 
 
 # Two full-bleed layers, one shown per appearance. Icon Composer documents can't swap a layer's image
@@ -229,6 +232,35 @@ def main():
     for size in (16, 19, 32, 38, 48):
         resize(png_dir / "toolbar.png", EXT / f"toolbar-{size}.png", size)
         resize(png_dir / "toolbar-dark.png", EXT / f"toolbar-dark-{size}.png", size)
+
+    safari_button_assets(png_dir)
+
+
+def safari_button_assets(png_dir):
+    """The toolbar button as app images, 24 pt, light and dark: `SafariButton`, and `SafariButtonGrey`
+    for how Safari shows it on sites it can't access (baked in: SwiftUI colour filters don't reach
+    every renderer)."""
+    for asset, grey in (("SafariButton", False), ("SafariButtonGrey", True)):
+        safari_button_asset(png_dir, asset, grey)
+
+
+def safari_button_asset(png_dir, asset, grey):
+    images = []
+    for name, dark in (("toolbar", False), ("toolbar-dark", True)):
+        for scale in (1, 2, 3):
+            images.append((f"{name}@{scale}x.png", dark, scale))
+    for catalog in APP_CATALOGS:
+        folder = catalog / f"{asset}.imageset"
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+        entries = []
+        for filename, dark, scale in images:
+            resize(png_dir / f"{filename.split('@')[0]}.png", folder / filename, 24 * scale, grey)
+            appearance = ('"appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ], '
+                          if dark else "")
+            entries.append(f'    {{ {appearance}"filename" : "{filename}", "idiom" : "universal", "scale" : "{scale}x" }}')
+        (folder / "Contents.json").write_text(
+            '{\n  "images" : [\n' + ",\n".join(entries) + '\n  ],\n  "info" : { "author" : "xcode", "version" : 1 }\n}\n')
 
 
 if __name__ == "__main__":

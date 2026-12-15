@@ -27,16 +27,20 @@ private struct HeldLatch<Label: View>: View {
     let isPressed: Bool
     @ViewBuilder let label: Label
     @State private var held = false
+    @State private var pendingRelease: Task<Void, Never>?
 
     var body: some View {
         label
             .environment(\.keyHeld, held)
             .onChange(of: isPressed) { _, pressed in
+                // A new press cancels the last release, or it would lift the key mid-press.
+                pendingRelease?.cancel()
                 if pressed {
                     held = true
                 } else {
-                    Task {
+                    pendingRelease = Task {
                         try? await Task.sleep(for: .milliseconds(80))
+                        guard !Task.isCancelled else { return }
                         held = false
                     }
                 }

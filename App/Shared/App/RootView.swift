@@ -2,44 +2,6 @@ import BestBlockCore
 import BestBlockKit
 import SwiftUI
 
-/// The app's three screens.
-enum Screen: String, CaseIterable, Identifiable, Hashable {
-    case protection, sites, settings
-
-    var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .protection: "Protection"
-        case .sites: "Sites"
-        case .settings: "Settings"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .protection: "checkmark.shield"
-        case .sites: "globe"
-        case .settings: "gearshape"
-        }
-    }
-
-    @MainActor @ViewBuilder var content: some View {
-        switch self {
-        // Sites owns its NavigationStack (its path lives in the model).
-        case .sites: SitesView()
-        case .protection: NavigationStack { HomeView() }
-        case .settings: NavigationStack { SettingsView() }
-        }
-    }
-}
-
-/// Sheets, owned by the model so any screen (or the snapshot tool) can present them.
-enum AppSheet: String, Identifiable {
-    case setup, addSite
-    var id: Self { self }
-}
-
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
@@ -50,15 +12,18 @@ struct RootView: View {
         navigation
             .tint(Keycap.accent)
             .appAppearance(appearance)
+            .buttonShape()
             .sheet(item: $model.sheet) { sheet in
                 Group {
                     switch sheet {
                     case .setup: SetupView()
                     case .addSite: AddSiteSheet()
+                    case .removeSites: RemoveSitesSheet()
                     }
                 }
                 .tint(Keycap.accent)
                 .appAppearance(appearance)
+                .buttonShape()
             }
             .task {
                 #if DEBUG && os(macOS)
@@ -112,56 +77,3 @@ struct RootView: View {
     }
     #endif
 }
-
-#if os(macOS)
-/// Tabs at the top of the window: a Liquid Glass capsule with the selected tab sliding inside it.
-private struct ScreenTabs: View {
-    @Binding var selection: Screen
-    @Environment(\.colorScheme) private var scheme
-    @Namespace private var tabs
-
-    var body: some View {
-        let dark = scheme == .dark
-        HStack(spacing: 0) {
-            ForEach(Screen.allCases) { screen in
-                let selected = screen == selection
-                Button { selection = screen } label: {
-                    Text(screen.title)
-                        .font(.system(size: 13, weight: selected ? .semibold : .regular))
-                        .foregroundStyle(dark ? Color.white.opacity(selected ? 1 : 0.62) : Color(hex: 0x15181E).opacity(selected ? 1 : 0.6))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 5)
-                        .background {
-                            if selected {
-                                Capsule()
-                                    .fill(dark ? Color.white.opacity(0.18) : .white)
-                                    .shadow(color: .black.opacity(dark ? 0 : 0.1), radius: 1.5, y: 1)
-                                    .matchedGeometryEffect(id: "selected", in: tabs)
-                            }
-                        }
-                        .contentShape(.capsule)
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
-            }
-        }
-        // Same gap around the selected tab on every side of the glass capsule.
-        .padding(4)
-        // A faint track over the glass, so the capsule reads the same on any background.
-        .background(Capsule().fill(dark ? Color.white.opacity(0.06) : Color(hex: 0xD6DAE0).opacity(0.55)))
-        .modifier(TabsGlass())
-        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: selection)
-    }
-}
-
-/// Liquid Glass on macOS 26; a plain material capsule before it.
-private struct TabsGlass: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(macOS 26, *) {
-            content.glassEffect(.regular, in: .capsule)
-        } else {
-            content.background(.regularMaterial, in: .capsule)
-        }
-    }
-}
-#endif

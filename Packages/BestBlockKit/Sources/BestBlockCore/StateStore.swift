@@ -8,6 +8,9 @@ public enum StateStore {
     static var fileURL: URL { BestBlock.containerURL.appendingPathComponent("state.json") }
     private static var lockURL: URL { BestBlock.containerURL.appendingPathComponent("state.lock") }
 
+    /// When the saved state last changed, to skip re-reading a file nobody wrote.
+    public static var modificationDate: Date? { BestBlock.modificationDate(of: fileURL) }
+
     public static func load() -> ProtectionState {
         guard let data = try? Data(contentsOf: fileURL),
               let state = try? JSONDecoder().decode(ProtectionState.self, from: data)
@@ -15,19 +18,20 @@ public enum StateStore {
         return state
     }
 
-    /// Replaces the saved state. Prefer `update`, which can't overwrite another process's change.
-    public static func save(_ state: ProtectionState) {
-        withLock { write(state) }
-    }
-
     /// Load, change, save in one step, under the cross-process lock.
     @discardableResult
     public static func update(_ change: (inout ProtectionState) -> Void) -> ProtectionState {
-        withLock {
+        updateDated(change).state
+    }
+
+    /// `update`, plus the saved file's date read under the same lock, so the caller can tell its
+    /// own write from a later one by another process.
+    public static func updateDated(_ change: (inout ProtectionState) -> Void) -> (state: ProtectionState, modified: Date?) {
+        FileLock.withLock(lockURL) {
             var state = load()
             change(&state)
             write(state)
-            return state
+            return (state, modificationDate)
         }
     }
 
@@ -37,17 +41,6 @@ public enum StateStore {
         guard let data = try? encoder.encode(state) else { return }
         try? data.write(to: fileURL, options: .atomic)
         DarwinNotification.post(BestBlock.stateChangedNotification)
-    }
-
-    /// Runs `body` while holding an exclusive `flock` on a file in the shared container.
-    /// Not reentrant: never call `save` or `update` from inside `body`.
-    private static func withLock<T>(_ body: () -> T) -> T {
-        let fd = open(lockURL.path, O_CREAT | O_RDWR | O_CLOEXEC, 0o600)
-        guard fd >= 0 else { return body() } // no container (tests): nothing to coordinate with
-        defer { close(fd) }
-        flock(fd, LOCK_EX)
-        defer { flock(fd, LOCK_UN) }
-        return body()
     }
 }
 

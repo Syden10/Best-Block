@@ -23,8 +23,11 @@ enum Snapshot {
         state.setSiteRule(domain: "lanacion.com.ar", disabledCategories: [.ads])
         state.setSiteRule(domain: "localhost", disabledCategories: Set(FilterCategory.siteCategories))
         state.setSiteRule(domain: "github.com", disabledCategories: [.privacy, .youtube])
+        // Long domains: the allowed-sites row on Protection must not change its layout for them.
+        state.setSiteRule(domain: "averyveryverylongnewspapername.com", disabledCategories: [.ads])
+        state.setSiteRule(domain: "another-long-example-site.co.uk", disabledCategories: [.ads])
         state.lastFilterUpdate = Date().addingTimeInterval(-3 * 3600)
-        StateStore.save(state)
+        StateStore.update { $0 = state }
         var stats = CompileStats()
         stats.sectionRules = ["ads": 87_410, "annoyances": 22_242, "trackers": 119_595, "trackersExtra": 34_674, "malware": 82_012]
         stats.save()
@@ -52,19 +55,50 @@ enum Snapshot {
             await capture("site-detail-\(suffix)")
             model.sitePath = []
 
+            // A site opened from Protection's allowed-sites row: back should say Protection.
+            model.screen = .protection
+            model.homePath = ["github.com"]
+            await capture("protection-site-detail-\(suffix)")
+            model.homePath = []
+
             model.screen = .protection
             model.setDemoSafariStatus(blockers: [.ads: true, .privacy: false, .security: true], webExtension: false)
             await capture("protection-setup-\(suffix)")
+            // Settings' Safari row with some extensions off, then none.
+            model.screen = .settings
+            await capture("settings-some-off-\(suffix)")
+            model.setDemoSafariStatus(blockers: [.ads: false, .privacy: false, .security: false], webExtension: false)
+            await capture("settings-none-on-\(suffix)")
+            model.setDemoSafariStatus(blockers: allOn, webExtension: false)
+            await capture("settings-youtube-off-\(suffix)")
+            model.setDemoSafariStatus(blockers: [.ads: true, .privacy: false, .security: true], webExtension: false)
+            model.screen = .protection
             model.isEnabled = false
             await capture("protection-paused-\(suffix)")
             model.isEnabled = true
+            // Some categories off: the readout shows the total and YouTube's light goes out.
+            model.set(.privacy, on: false)
+            model.set(.youtube, on: false)
+            await capture("protection-partial-\(suffix)")
+            model.set(.privacy, on: true)
+            model.set(.youtube, on: true)
 
+            // Setup with two extensions still off (Open buttons), then scrolled to the end, then all on.
             model.sheet = .setup
             await capture("setup-\(suffix)")
+            scrollSheetToEnd()
+            await capture("setup-scrolled-\(suffix)")
+            model.setDemoSafariStatus(blockers: allOn, webExtension: true)
+            await capture("setup-done-\(suffix)")
             model.sheet = nil
             try? await Task.sleep(for: .milliseconds(600))
             model.sheet = .addSite
             await capture("add-site-\(suffix)")
+            model.sheet = nil
+            try? await Task.sleep(for: .milliseconds(600))
+            model.sitesToRemove = model.state.siteRules.map(\.domain)
+            model.sheet = .removeSites
+            await capture("remove-sites-\(suffix)")
             model.sheet = nil
             try? await Task.sleep(for: .milliseconds(600))
         }
@@ -77,6 +111,22 @@ enum Snapshot {
         guard let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) else { return }
         emit(window, name: name)
         if let sheet = window.attachedSheet { emit(sheet, name: "\(name)-sheet") }
+    }
+
+    /// Scrolls the open sheet's form to the bottom, to check what stays pinned above it.
+    private static func scrollSheetToEnd() {
+        guard let sheet = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil })?.attachedSheet,
+              let scrollView = firstScrollView(in: sheet.contentView),
+              let document = scrollView.documentView else { return }
+        let bottom = document.isFlipped ? max(0, document.bounds.height - scrollView.contentView.bounds.height) : 0
+        scrollView.contentView.scroll(to: NSPoint(x: 0, y: bottom))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
+    }
+
+    private static func firstScrollView(in view: NSView?) -> NSScrollView? {
+        guard let view else { return nil }
+        if let scrollView = view as? NSScrollView { return scrollView }
+        return view.subviews.lazy.compactMap { firstScrollView(in: $0) }.first
     }
 
     private static func emit(_ window: NSWindow, name: String) {

@@ -25,23 +25,9 @@ struct BestBlockApp: App {
         #endif
         #if os(iOS)
         .backgroundTask(.appRefresh(BackgroundRefresh.taskID)) {
-            await FilterUpdater.updateIfStale()
+            await FilterUpdater.updateIfStale(conversions: RuleCompiler.background)
             await BackgroundRefresh.schedule()
         }
         #endif
     }
 }
-
-#if os(iOS)
-import BackgroundTasks
-
-enum BackgroundRefresh {
-    static let taskID = "com.nicovazquez.BestBlock.refresh"
-
-    static func schedule() async {
-        let request = BGAppRefreshTaskRequest(identifier: taskID)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 12 * 3600)
-        try? BGTaskScheduler.shared.submit(request)
-    }
-}
-#endif
