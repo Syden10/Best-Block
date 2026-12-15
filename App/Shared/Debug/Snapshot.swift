@@ -49,6 +49,14 @@ enum Snapshot {
                 model.screen = screen
                 await capture("\(screen.rawValue)-\(suffix)")
             }
+            // The narrowest window a user can make: Protection must keep its side-by-side layout.
+            model.screen = .protection
+            if let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) {
+                let frame = window.frame
+                window.setContentSize(window.contentMinSize)
+                await capture("protection-narrowest-\(suffix)")
+                window.setFrame(frame, display: true)
+            }
             // Settings is taller than the window: the About section only shows scrolled down.
             model.screen = .settings
             try? await Task.sleep(for: .milliseconds(600))
