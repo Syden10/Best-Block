@@ -24,7 +24,7 @@ struct RemoveSitesSheet: View {
                         Text("and \(domains.count - Self.listed) more").foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Text("BestBlock will block on \(domains.count == 1 ? "this site" : "these sites") again.")
+                    Text("Best Block will block on \(domains.count == 1 ? "this site" : "these sites") again.")
                 }
             }
             .formStyle(.grouped)

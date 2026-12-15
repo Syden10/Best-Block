@@ -146,7 +146,7 @@ public struct FilterListStore: Sendable {
 }
 
 /// Filter lists are stored LZFSE-compressed as `<file>.lzfse`: about 30% of their size, and
-/// decompressing a 3 MB list takes under 10 ms. Plain files are read too, so BestBlock's own
+/// decompressing a 3 MB list takes under 10 ms. Plain files are read too, so Best Block's own
 /// small lists can ship uncompressed and stay easy to edit.
 enum ListFile {
     static func compressedURL(_ url: URL) -> URL { url.appendingPathExtension("lzfse") }

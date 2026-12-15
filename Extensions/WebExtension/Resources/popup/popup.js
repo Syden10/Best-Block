@@ -1,4 +1,4 @@
-// BestBlock toolbar popup: per-site control for the current tab.
+// Best Block toolbar popup: per-site control for the current tab.
 // The category list comes from the app, so this file never needs to change when it does.
 import { followAppearance } from '../toolbar-icon.js';
 
@@ -28,7 +28,7 @@ function render() {
     const paused = state.enabled === false;
     const allOff = categories.length > 0 && categories.every((c) => disabled.has(c.id));
 
-    $('domain').textContent = domain ?? 'BestBlock';
+    $('domain').textContent = domain ?? 'Best Block';
     $('global-off').hidden = !paused;
     $('site-toggle').checked = !allOff;
     $('site-toggle').disabled = !domain || paused;
@@ -94,6 +94,6 @@ $('open-app').addEventListener('click', (e) => {
     try {
         await refresh();
     } catch {
-        $('status').textContent = 'Open the BestBlock app once to finish setup.';
+        $('status').textContent = 'Open the Best Block app once to finish setup.';
     }
 })();

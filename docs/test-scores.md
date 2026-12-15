@@ -1,7 +1,7 @@
 # Adblock test-site scores
 
 Measured on 2026-12-07 with `Scripts/score-test-sites.swift`. The script loads each site in a
-WKWebView (Safari's engine) with BestBlock's three content blockers applied (no web extensions,
+WKWebView (Safari's engine) with Best Block's three content blockers applied (no web extensions,
 so no website access needed), waits for the test to finish and reads the result from the page.
 
 | Site | Score | Notes |
@@ -13,7 +13,7 @@ so no website access needed), waits for the test to finish and reads the result 
 
 ## Hosts left unblocked on purpose
 
-Blocking these breaks normal video playback on many sites, so BestBlock (like EasyList and AdGuard) lets them through:
+Blocking these breaks normal video playback on many sites, so Best Block (like EasyList and AdGuard) lets them through:
 
 - `redirector.googlevideo.com`: YouTube/Google video delivery
 - `ssl.p.jwpcdn.com`: the JW Player library itself (used by thousands of news/video sites)

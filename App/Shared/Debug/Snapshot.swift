@@ -8,7 +8,7 @@ import SwiftUI
 /// screen-recording permission. Uses a temporary container with demo data; real settings are
 /// never touched. The app is sandboxed, so images go to stdout as `SNAPSHOT <name> <base64>`:
 ///
-///     BESTBLOCK_SNAPSHOT=1 BestBlock.app/Contents/MacOS/BestBlock | python3 Scripts/decode-snapshots.py out/
+///     BESTBLOCK_SNAPSHOT=1 "Best Block.app/Contents/MacOS/Best Block" | python3 Scripts/decode-snapshots.py out/
 @MainActor
 enum Snapshot {
     static let isActive = ProcessInfo.processInfo.environment["BESTBLOCK_SNAPSHOT"] == "1"

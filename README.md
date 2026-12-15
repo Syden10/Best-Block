@@ -1,4 +1,4 @@
-# BestBlock
+# Best Block
 
 A native Safari ad blocker for iOS 18+ and macOS 15+. It blocks ads, trackers, malware/phishing
 sites, annoyances and YouTube ads (on youtube.com and in YouTube players embedded on other sites).
@@ -9,8 +9,8 @@ per site from the app or from Safari's toolbar.
 
 | Piece | What it does | Website access |
 |---|---|---|
-| 3 content blockers: BestBlock Ads, Privacy, Security | Declarative Safari rules (max 150k per blocker) | **None.** Safari applies the rules; the extensions never see the pages you visit. |
-| `WebExtension` (listed as "BestBlock" in Safari) | Strips ads from YouTube's player data, hides ad UI, skips anything that slips through. Toolbar popup for per-site control. | youtube.com / youtube-nocookie.com only |
+| 3 content blockers: Best Block Ads, Privacy, Security | Declarative Safari rules (max 150k per blocker) | **None.** Safari applies the rules; the extensions never see the pages you visit. |
+| `WebExtension` (listed as "Best Block" in Safari) | Strips ads from YouTube's player data, hides ad UI, skips anything that slips through. Toolbar popup for per-site control. | youtube.com / youtube-nocookie.com only |
 | `Packages/BestBlockKit` | Settings, per-site rules, filter downloads, conversion (AdGuard SafariConverterLib) | n/a |
 
 **Sections.** Filter lists are grouped into sections (`RuleSection`), each converted on its own.
@@ -61,11 +61,11 @@ in `Config/*.entitlements`.
 
 ## Turn it on
 
-- **iOS:** Settings → Apps → Safari → Extensions → turn on every BestBlock item. For BestBlock, allow youtube.com and set other websites to Ask.
-- **macOS:** Safari → Settings → Extensions → tick every BestBlock item; for BestBlock, allow youtube.com and set other websites to Ask. Unsigned dev builds need Develop → Allow Unsigned Extensions.
+- **iOS:** Settings → Apps → Safari → Extensions → turn on every Best Block item. For Best Block, allow youtube.com and set other websites to Ask.
+- **macOS:** Safari → Settings → Extensions → tick every Best Block item; for Best Block, allow youtube.com and set other websites to Ask. Unsigned dev builds need Develop → Allow Unsigned Extensions.
 
 Safari has its own per-site switch (aA → Website Settings → Content Blockers), but it turns off
-all blockers at once and doesn't affect web extensions. BestBlock's per-site rules work per category
+all blockers at once and doesn't affect web extensions. Best Block's per-site rules work per category
 (Ads & Annoyances, Trackers, Malware & Phishing, YouTube Ads).
 
 ## Tests

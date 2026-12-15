@@ -1227,7 +1227,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/iOS/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1235,7 +1235,8 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock;
-				PRODUCT_NAME = BestBlock;
+				PRODUCT_MODULE_NAME = BestBlock;
+				PRODUCT_NAME = "Best Block";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1266,7 +1267,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Config/iOS-ext.entitlements";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Extensions/WebExtension/Generated/WebExtension-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1287,7 +1288,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Extensions/WebExtension/Generated/WebExtension-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -1384,7 +1385,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/macOS/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1392,7 +1393,8 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock;
-				PRODUCT_NAME = BestBlock;
+				PRODUCT_MODULE_NAME = BestBlock;
+				PRODUCT_NAME = "Best Block";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -1443,7 +1445,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/macOS/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1451,7 +1453,8 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock;
-				PRODUCT_NAME = BestBlock;
+				PRODUCT_MODULE_NAME = BestBlock;
+				PRODUCT_NAME = "Best Block";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -1462,7 +1465,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Config/iOS-ext.entitlements";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Extensions/WebExtension/Generated/WebExtension-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1611,7 +1614,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = App/iOS/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "GPL-3.0";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1619,7 +1622,8 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock;
-				PRODUCT_NAME = BestBlock;
+				PRODUCT_MODULE_NAME = BestBlock;
+				PRODUCT_NAME = "Best Block";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1651,7 +1655,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Extensions/WebExtension/Generated/WebExtension-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = BestBlock;
+				INFOPLIST_KEY_CFBundleDisplayName = "Best Block";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

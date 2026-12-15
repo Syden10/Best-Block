@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare a BestBlock release for the App Store and Mac App Store. Use when the user asks to ship, release, archive, bump the version or prepare a build for review.
+description: Prepare a Best Block release for the App Store and Mac App Store. Use when the user asks to ship, release, archive, bump the version or prepare a build for review.
 ---
 
 # Release checklist

@@ -4,7 +4,7 @@
 # Sources: Resources/FilterLists/sources.tsv
 #
 # Lists are stored LZFSE-compressed (<file>.lzfse, ~30% of the size); the app and the tests
-# read them through ListFile. BestBlock's own lists ("bundled") stay plain text.
+# read them through ListFile. Best Block's own lists ("bundled") stay plain text.
 #
 # Like the app (ListValidator), a list whose rule count halves or more than doubles is not
 # taken: run with FORCE=1 to accept it after checking the change upstream. Then run

@@ -1,4 +1,4 @@
-! Title: BestBlock extra tracker rules
+! Title: Best Block extra tracker rules
 ! Hosts the big lists don't cover, found by auditing adblock test sites (see docs/test-scores.md).
 ||analytics.twitter.com^$third-party
 ||analytics.x.com^$third-party

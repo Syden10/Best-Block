@@ -140,7 +140,7 @@ final class AppModel {
         ContentBlocker.allCases.map {
             SetupItem(id: $0.identifier, name: $0.displayName, detail: $0.setupDetail, isEnabled: blockersEnabledInSafari[$0])
         } + [
-            SetupItem(id: BestBlock.webExtensionID, name: "BestBlock",
+            SetupItem(id: BestBlock.webExtensionID, name: "Best Block",
                       detail: "YouTube ads and the toolbar button. Allow it on youtube.com only.",
                       isEnabled: webExtensionEnabled),
         ]

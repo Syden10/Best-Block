@@ -1,6 +1,6 @@
 ---
 name: youtube-ads
-description: Fix or improve YouTube ad blocking in BestBlock's Safari web extension when YouTube changes its player data, endpoints or ad UI. Use when ads show on youtube.com or in embedded YouTube players, or when YouTube playback breaks with the extension on.
+description: Fix or improve YouTube ad blocking in Best Block's Safari web extension when YouTube changes its player data, endpoints or ad UI. Use when ads show on youtube.com or in embedded YouTube players, or when YouTube playback breaks with the extension on.
 ---
 
 # YouTube ad blocking

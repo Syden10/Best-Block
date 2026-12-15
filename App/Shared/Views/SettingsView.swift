@@ -77,12 +77,12 @@ struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: Bundle.main.versionString)
-                // mailto hands off to the Mail app; BestBlock itself sends nothing.
+                // mailto hands off to the Mail app; Best Block itself sends nothing.
                 LabeledContent("Contact") {
-                    Link(Self.contactEmail, destination: URL(string: "mailto:\(Self.contactEmail)?subject=BestBlock")!)
+                    Link(Self.contactEmail, destination: URL(string: "mailto:\(Self.contactEmail)?subject=Best%20Block")!)
                         .foregroundStyle(Keycap.accent)
                 }
-                Text("BestBlock is free software (GPL-3.0). It uses AdGuard's SafariConverterLib and filter lists by AdGuard, EasyList, Peter Lowe, malware-filter (URLhaus, Phishing), uBlock Origin and Dandelion Sprout. Thank you to their maintainers.")
+                Text("Best Block is free software (GPL-3.0). It uses AdGuard's SafariConverterLib and filter lists by AdGuard, EasyList, Peter Lowe, malware-filter (URLhaus, Phishing), uBlock Origin and Dandelion Sprout. Thank you to their maintainers.")
                     .font(.callout).foregroundStyle(.secondary)
             } header: {
                 Text("About")

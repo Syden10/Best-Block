@@ -1,6 +1,6 @@
 ---
 name: ui-snapshots
-description: Render every BestBlock screen (light and dark) to PNG files with the app's DEBUG snapshot mode, to review UI changes without screen recording. Use after changing SwiftUI views, the theme, or when the user asks for screenshots of the Mac app.
+description: Render every Best Block screen (light and dark) to PNG files with the app's DEBUG snapshot mode, to review UI changes without screen recording. Use after changing SwiftUI views, the theme, or when the user asks for screenshots of the Mac app.
 ---
 
 # UI snapshots (macOS)
@@ -19,8 +19,8 @@ prints them as `SNAPSHOT <name> <base64>` lines and quits.
    `Build/Products/Debug/*/Contents/MacOS/__preview.dylib` under DerivedData and build again.
 2. Run it and decode the images into the scratchpad (not the repo):
    ```bash
-   APP="$(ls -d ~/Library/Developer/Xcode/DerivedData/BestBlock-*/Build/Products/Debug/BestBlock.app | head -1)"
-   BESTBLOCK_SNAPSHOT=1 "$APP/Contents/MacOS/BestBlock" | python3 Scripts/decode-snapshots.py "<scratchpad>/snapshots"
+   APP="$(ls -d ~/Library/Developer/Xcode/DerivedData/BestBlock-*/Build/Products/Debug/Best\ Block.app | head -1)"
+   BESTBLOCK_SNAPSHOT=1 "$APP/Contents/MacOS/Best Block" | python3 Scripts/decode-snapshots.py "<scratchpad>/snapshots"
    ```
 3. Read the PNGs and compare against the intent of the change. Screens: `protection`, `sites`,
    `settings`, `site-detail`, `protection-setup`, `protection-paused`, `setup`, `add-site`
@@ -35,7 +35,7 @@ session has an iOS Simulator tool, use it (attach, build, launch, screenshot). O
 
 ```bash
 xcodebuild -project BestBlock.xcodeproj -scheme BestBlock-iOS -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation build 2>&1 | tail -3
-APP="$(ls -d ~/Library/Developer/Xcode/DerivedData/BestBlock-*/Build/Products/Debug-iphonesimulator/BestBlock.app | head -1)"
+APP="$(ls -d ~/Library/Developer/Xcode/DerivedData/BestBlock-*/Build/Products/Debug-iphonesimulator/Best\ Block.app | head -1)"
 xcrun simctl boot "iPhone 17" 2>/dev/null; xcrun simctl install booted "$APP"
 xcrun simctl spawn booted defaults write com.nicovazquez.BestBlock appearance light   # or dark
 xcrun simctl launch --terminate-running-process booted com.nicovazquez.BestBlock

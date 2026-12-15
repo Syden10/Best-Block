@@ -7,14 +7,14 @@ struct SetupView: View {
     @Environment(\.dismiss) private var dismiss
 
     private var steps: [LocalizedStringKey] {
-        let youtube: LocalizedStringKey = "For **BestBlock**, allow youtube.com. Leave other websites on **Ask**."
+        let youtube: LocalizedStringKey = "For **Best\u{00A0}Block**, allow youtube.com. Leave other websites on **Ask**."
         #if os(macOS)
-        return ["Open Safari's **Extensions** settings and tick every **BestBlock** item", youtube]
+        return ["Open Safari's **Extensions** settings and tick every **Best\u{00A0}Block** item", youtube]
         #else
         // Before iOS 26.2 the app can't open Safari's settings, so the path is spelled out.
         return [model.canOpenSafariSettings
-                    ? "Open Safari's **Extensions** settings and turn on every **BestBlock** item"
-                    : "In **Settings**, go to **Apps → Safari → Extensions** and turn on every **BestBlock** item",
+                    ? "Open Safari's **Extensions** settings and turn on every **Best\u{00A0}Block** item"
+                    : "In **Settings**, go to **Apps → Safari → Extensions** and turn on every **Best\u{00A0}Block** item",
                 youtube]
         #endif
     }
@@ -55,7 +55,7 @@ struct SetupView: View {
                 } header: {
                     Text("Extensions")
                 } footer: {
-                    Text("Safari applies BestBlock's rules itself, so the blockers never see the pages you visit. The BestBlock extension only needs youtube.com.")
+                    Text("Safari applies Best Block's rules itself, so the blockers never see the pages you visit. The Best Block extension only needs youtube.com.")
                 }
 
                 SafariButtonLegend()
@@ -75,7 +75,7 @@ struct SetupView: View {
         #endif
     }
 
-    /// The extensions still off (iOS highlights them all, the Mac opens the first), else BestBlock,
+    /// The extensions still off (iOS highlights them all, the Mac opens the first), else Best Block,
     /// whose website access the last step is about.
 
     @ViewBuilder private func status(for item: SetupItem) -> some View {
@@ -95,7 +95,7 @@ struct SetupView: View {
     }
 }
 
-/// What the BestBlock button in Safari's toolbar looks like and why. Safari dims it on every site the
+/// What the Best Block button in Safari's toolbar looks like and why. Safari dims it on every site the
 /// extension can't access, which is all but YouTube, and people read grey as "off".
 private struct SafariButtonLegend: View {
     @Environment(AppModel.self) private var model
@@ -118,7 +118,7 @@ private struct SafariButtonLegend: View {
                            detail: "Safari let it read that site's address, so you can turn blocking off or on there. Protection was on before and stays on.",
                            showsPointer: true)
         } header: {
-            Text("The BestBlock button in Safari")
+            Text("The Best Block button in Safari")
         } footer: {
             Text("You never need to \(click) it. To make an exception for a site without giving it access, use [Sites](bestblock://sites).")
                 // The link never leaves the app: it closes Setup and shows Sites.

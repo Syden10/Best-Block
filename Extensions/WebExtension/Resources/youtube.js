@@ -1,4 +1,4 @@
-// BestBlock — YouTube ad removal. Runs in the page's MAIN world at document_start,
+// Best Block — YouTube ad removal. Runs in the page's MAIN world at document_start,
 // on youtube.com and inside YouTube players embedded on other sites.
 //
 // Strategy (layered, cheapest first):

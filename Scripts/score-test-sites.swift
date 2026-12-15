@@ -1,4 +1,4 @@
-// Loads adblock test sites in a WKWebView (Safari's engine) with BestBlock's compiled
+// Loads adblock test sites in a WKWebView (Safari's engine) with Best Block's compiled
 // content-blocker rules applied, then prints the page's score text and saves a snapshot.
 //
 // usage: swift Scripts/score-test-sites.swift <dir with *.json rule lists> <output dir> [url ...]

@@ -1,4 +1,4 @@
-# BestBlock: guide for coding agents
+# Best Block: guide for coding agents
 
 Native Safari ad blocker for iOS 18+ and macOS 15+, in Swift 6 / SwiftUI. Read `README.md` for
 what the product does; this file is about working on the code. For anything visual, `DESIGN.md`

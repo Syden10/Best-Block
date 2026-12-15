@@ -1,6 +1,6 @@
 ---
 name: design-language
-description: BestBlock's keyboard design language (keys, colours, light and dark, motion, wording). Use before adding or changing any SwiftUI view, colour, animation or UI text in the app, and when reviewing UI changes.
+description: Best Block's keyboard design language (keys, colours, light and dark, motion, wording). Use before adding or changing any SwiftUI view, colour, animation or UI text in the app, and when reviewing UI changes.
 ---
 
 # Design language

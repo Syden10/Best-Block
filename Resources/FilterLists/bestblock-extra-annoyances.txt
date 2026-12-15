@@ -1,4 +1,4 @@
-! Title: BestBlock extra annoyance rules
+! Title: Best Block extra annoyance rules
 ! Third-party chat bubbles, newsletter pop-ups and share widgets.
 ||widget.intercom.io^$third-party
 ||static.klaviyo.com^$third-party

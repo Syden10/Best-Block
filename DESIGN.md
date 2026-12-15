@@ -1,4 +1,4 @@
-# BestBlock design language
+# Best Block design language
 
 The app is drawn as a small keyboard. One big round key turns all protection on or off; one
 square key per category; the keys sit in a recessed tray on a keyboard case. A key that is on
@@ -85,7 +85,7 @@ Use `KeyMotion`, never a new animation in a view:
 - Sentence case everywhere except button titles and screen titles, which follow platform
   convention ("Add Site…", "Remove All…").
 - Plain words, no jargon: "Trackers", not "Privacy list"; "Allow a site", not "Whitelist".
-- Short. Explain what happens, not how it works ("Safari applies the rules itself, so BestBlock
+- Short. Explain what happens, not how it works ("Safari applies the rules itself, so Best Block
   never sees the pages you visit.").
 - "Tap" on iPhone, "click" on the Mac.
 

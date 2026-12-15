@@ -1,4 +1,4 @@
-// Generates every BestBlock icon PNG. Run: swift Scripts/make-icons.swift
+// Generates every Best Block icon PNG. Run: swift Scripts/make-icons.swift
 import AppKit
 
 let root = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : FileManager.default.currentDirectoryPath)

@@ -1,4 +1,4 @@
-! Title: BestBlock extra ad rules
+! Title: Best Block extra ad rules
 ! Hosts the big lists don't cover, found by auditing adblock test sites (see docs/test-scores.md).
 ! Blocked only as third-party loads, so the sites themselves (top-level visits) still open.
 ||ads-api.tiktok.com^$third-party
