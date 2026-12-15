@@ -1,19 +1,29 @@
 #if os(macOS)
 import AppKit
 
-/// Adds View › Enter Full Screen (⌃⌘F). AppKit normally puts it in the View menu itself, but this
-/// app's View menu comes from SwiftUI and stays empty, so the shortcut did nothing. A SwiftUI
-/// button can't follow the window's state either (its title stayed "Enter" in full screen), so
-/// this is the AppKit item: wired to `toggleFullScreen:`, the window retitles it Enter or Exit.
-/// As the app delegate it also starts `FullScreenToolbar`.
+/// Full screen from the keyboard. This app's View menu comes from SwiftUI and stays empty, so
+/// AppKit never added Enter Full Screen and no shortcut worked. This adds AppKit's item (wired to
+/// `toggleFullScreen:`, so the window retitles it Enter or Exit); a few seconds after launch AppKit
+/// adopts it and shows the system shortcut, 🌐F. ⌃⌘F, the older shortcut many apps still take, is
+/// caught before the menu so it works whatever the menu shows. As the app delegate it also starts
+/// `FullScreenToolbar`.
 @MainActor
 final class FullScreenMenu: NSObject, NSApplicationDelegate {
+    private var keyMonitor: Any?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.addItem()
         FullScreenToolbar.start()
         // SwiftUI can rebuild the main menu; put the item back if it does.
         NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { _ in
             MainActor.assumeIsolated { FullScreenMenu.addItem() }
+        }
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.modifierFlags.intersection(.deviceIndependentFlagsMask) == [.command, .control],
+                  event.charactersIgnoringModifiers?.lowercased() == "f",
+                  let window = NSApp.keyWindow ?? NSApp.mainWindow, window.styleMask.contains(.resizable) else { return event }
+            window.toggleFullScreen(nil)
+            return nil
         }
     }
 
