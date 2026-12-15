@@ -87,6 +87,9 @@ Conventions, invariants and commands for contributors and coding agents are in
 
 Questions, bug reports or a site that breaks: heynicov@gmail.com
 
+The support and privacy pages (the App Store's support and privacy policy URLs) are in `site/`
+and published to GitHub Pages by `.github/workflows/pages.yml`: https://syden10.github.io/Best-Block/
+
 ## License
 
 GPL-3.0, because it uses AdGuard's SafariConverterLib and GPL filter lists. See `LICENSE`.
