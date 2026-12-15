@@ -1,0 +1,61 @@
+/* Colours match the app's KeyTheme (App/Shared/Design/Theme.swift). No web fonts or remote
+   assets: the site makes no requests beyond its own files, like the app. */
+:root {
+  color-scheme: light dark;
+  --bg: #edeff2;
+  --card: #ffffff;
+  --line: #d5d9df;
+  --text: #15181e;
+  --muted: #4a4f58;
+  --accent: #a8005a;
+  --magenta: #e6007a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #23262c;
+    --card: #2e3138;
+    --line: #3c4048;
+    --text: #e4e6ea;
+    --muted: #a3a7af;
+    --accent: #ffadd6;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+header img { width: 64px; height: 64px; border-radius: 15px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.lede { color: var(--muted); margin: 12px 0 32px; }
+h2 { font-size: 20px; margin: 40px 0 12px; }
+h3 { font-size: 17px; margin: 0 0 4px; }
+a { color: var(--accent); }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 12px 0;
+}
+section.card p, section.card ol, section.card ul { margin: 6px 0 0; }
+ol, ul { padding-left: 22px; }
+li + li { margin-top: 4px; }
+.contact {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--magenta);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.muted { color: var(--muted); }
+footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+footer a { color: inherit; }
