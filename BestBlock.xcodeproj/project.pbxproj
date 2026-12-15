@@ -71,6 +71,7 @@
 		9E3E01F6A785DBE61E3FE809 /* Screen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 854F3B3009E655481B6721BE /* Screen.swift */; };
 		A210BDF626C0FE6160F882CB /* AppModel+Backlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79FC3542297E26A60D95179F /* AppModel+Backlight.swift */; };
 		A5E24DFA5E2CD05A2678F7AF /* BestBlockKit in Frameworks */ = {isa = PBXBuildFile; productRef = D64A456AAC88B976F83D4DB8 /* BestBlockKit */; };
+		AAAC49AEEBD7D425E4E68205 /* RuleReadout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DBB273C62433F26FB6D960 /* RuleReadout.swift */; };
 		AAEB2BCACEE57C78AC18EBB9 /* SafariSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CE1A2D5F5E1D240FA8156F6 /* SafariSettings.swift */; };
 		B2D9F4257CA2ABBF6C441BF9 /* popup in Resources */ = {isa = PBXBuildFile; fileRef = B5DD03DB66F3586B09F580C2 /* popup */; };
 		B7D4AC1EBC53C77F9C7568DF /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0FBECF6AAE6B5BB60E470976 /* BestBlockCore */; };
@@ -83,12 +84,15 @@
 		CA9A9E7B4DEBD80913B41375 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 566586DB9F5AFFEF873CDAC2 /* manifest.json */; };
 		CD7E6288891B8207B7162DC4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */; };
 		D03FAB7BC5F2868ECB9B197D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */; };
+		D4F41A4ED9358C1C3B125626 /* SafariExtensionsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB175B0E4D30478A259A6BE6 /* SafariExtensionsRow.swift */; };
 		D52775F98EEE0C23E2BAEEA6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A136BCBBFB18A701660B1FCA /* PrivacyInfo.xcprivacy */; };
 		D99BD7333846D94D29C41331 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9C3D9B618204473A185F7D4D /* Assets.xcassets */; };
 		DE12FC6AFDF0B2F132F67EEB /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = BC24FE13345D2C7911C30C87 /* BestBlockCore */; };
 		E01E92EBF0716A362024F498 /* BestBlockCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1B5B8FADB44614F4971528D /* BestBlockCore */; };
+		E02FE1DC733DA387F24D9A48 /* SafariExtensionsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB175B0E4D30478A259A6BE6 /* SafariExtensionsRow.swift */; };
 		E068A90EEB1C53C25ADB2345 /* toolbar-icon.js in Resources */ = {isa = PBXBuildFile; fileRef = 65EDCAEDB241827A0D08D936 /* toolbar-icon.js */; };
 		E4F76E58021920440CFB1E43 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889EC359574FAD94BC77C6BC /* HomeView.swift */; };
+		E53A228904B3786A2F0C3214 /* RuleReadout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DBB273C62433F26FB6D960 /* RuleReadout.swift */; };
 		E70F4BA0A090A958C09BA2CC /* AddSiteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E291837AD6F6B18629F666B6 /* AddSiteSheet.swift */; };
 		EBCBB8D29F83F2C3C66DF08E /* BlockerSecurity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 65F2882661B5035FB5332461 /* BlockerSecurity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EC4B2530914B53075E39FD35 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A29E1A9A04E3742759E426 /* RootView.swift */; };
@@ -200,6 +204,7 @@
 
 /* Begin PBXFileReference section */
 		052B51CD32F34AD56EC23707 /* youtube-gate.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "youtube-gate.js"; sourceTree = "<group>"; };
+		06DBB273C62433F26FB6D960 /* RuleReadout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleReadout.swift; sourceTree = "<group>"; };
 		06FDA46A9BB79F04F65D480B /* BestBlock.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BestBlock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		08A876E1083B73B26DD517EF /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		0F4273F75743394ABCC8B75F /* BlockerAds.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BlockerAds.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -236,6 +241,7 @@
 		920EDAC2022ED90AFD732A68 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9C3D9B618204473A185F7D4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A136BCBBFB18A701660B1FCA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AB175B0E4D30478A259A6BE6 /* SafariExtensionsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariExtensionsRow.swift; sourceTree = "<group>"; };
 		AF4E5F9389E4C41C570C54FF /* BlockerPrivacy.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BlockerPrivacy.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5DD03DB66F3586B09F580C2 /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = Extensions/WebExtension/Resources/popup; sourceTree = SOURCE_ROOT; };
 		B7690CE71E0B09C715FDBAFA /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -391,6 +397,7 @@
 				E291837AD6F6B18629F666B6 /* AddSiteSheet.swift */,
 				889EC359574FAD94BC77C6BC /* HomeView.swift */,
 				E22BFA48AE6D22998D9A63F7 /* RemoveSitesSheet.swift */,
+				AB175B0E4D30478A259A6BE6 /* SafariExtensionsRow.swift */,
 				C418892635E4E36E13660E98 /* SettingsView.swift */,
 				3B32C2A7F1BA787C63CB8DF7 /* SetupView.swift */,
 				EF9C70BBDB20BE52E9A90BF9 /* SiteDetailView.swift */,
@@ -524,6 +531,7 @@
 			children = (
 				08A876E1083B73B26DD517EF /* Components.swift */,
 				190A2A49FAD824669410218F /* Keycaps.swift */,
+				06DBB273C62433F26FB6D960 /* RuleReadout.swift */,
 				915426C8BC384C918B8EF6ED /* Theme.swift */,
 			);
 			path = Design;
@@ -1009,6 +1017,8 @@
 				0768F86BC0FE5994E15070FA /* Keycaps.swift in Sources */,
 				7F693A0EEAA40DBAE37DE2F6 /* RemoveSitesSheet.swift in Sources */,
 				EC4B2530914B53075E39FD35 /* RootView.swift in Sources */,
+				AAAC49AEEBD7D425E4E68205 /* RuleReadout.swift in Sources */,
+				E02FE1DC733DA387F24D9A48 /* SafariExtensionsRow.swift in Sources */,
 				C76BA22684FF20D6B5CC55DE /* SafariSettings.swift in Sources */,
 				9E3E01F6A785DBE61E3FE809 /* Screen.swift in Sources */,
 				BC9266B99A1B60CC61B0E1E6 /* ScreenTabs.swift in Sources */,
@@ -1059,6 +1069,8 @@
 				48D124C36426124AA2180EC0 /* Keycaps.swift in Sources */,
 				3BA26ADB93AB177C51E1A6B3 /* RemoveSitesSheet.swift in Sources */,
 				2EC00E2218CEC729A7C1BB60 /* RootView.swift in Sources */,
+				E53A228904B3786A2F0C3214 /* RuleReadout.swift in Sources */,
+				D4F41A4ED9358C1C3B125626 /* SafariExtensionsRow.swift in Sources */,
 				AAEB2BCACEE57C78AC18EBB9 /* SafariSettings.swift in Sources */,
 				30E88CBEEAF9B08055227E0E /* Screen.swift in Sources */,
 				BCDF35C061D494122E61026E /* ScreenTabs.swift in Sources */,

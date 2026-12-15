@@ -21,6 +21,19 @@ final class AppModel {
     /// The sites the Remove sheet asks about.
     var sitesToRemove: [String] = []
     var sitePath: [String] = []
+    /// Sites opened from Protection's allowed-sites row: they open on top of Protection, so
+    /// back returns there rather than to the Sites list.
+    var homePath: [String] = []
+
+    /// Opens a site's details on the screen in front (Protection or Sites).
+    func showSite(_ domain: String) {
+        if screen == .protection { homePath = [domain] } else { sitePath = [domain] }
+    }
+
+    /// Closes a site's details, wherever they were opened.
+    func closeSite() {
+        if screen == .protection { homePath.removeAll() } else { sitePath.removeAll() }
+    }
 
     @ObservationIgnored private var observer: DarwinNotification.Observer?
     @ObservationIgnored private var applyTask: Task<Void, Never>?
@@ -150,6 +163,23 @@ final class AppModel {
     var canOpenSafariSettings: Bool { SafariSettings.canOpen }
 
     func openSafariSettings(for ids: [String]) { SafariSettings.open(ids) }
+
+    /// The extensions to show in Safari's settings: the ones not on yet, or with all on, the web
+    /// extension (it has the only per-site permission worth revisiting).
+    var safariSettingsTargets: [String] {
+        let off = setupItems.filter { $0.isEnabled != true }.map(\.id)
+        return off.isEmpty ? [BestBlock.webExtensionID] : off
+    }
+
+    /// Straight to Safari's extension settings where the system allows it; otherwise (iOS before
+    /// 26.2) the setup steps, which say where to find them.
+    func manageSafariExtensions() {
+        if canOpenSafariSettings {
+            openSafariSettings(for: safariSettingsTargets)
+        } else {
+            sheet = .setup
+        }
+    }
 }
 
 struct SetupItem: Identifiable, Hashable {

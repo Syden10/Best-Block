@@ -44,7 +44,7 @@ struct SiteDetailView: View {
             Section {
                 Button("Remove Exception", role: .destructive) {
                     model.removeSites([domain])
-                    model.sitePath.removeAll()
+                    model.closeSite()
                 }
             }
         }

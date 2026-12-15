@@ -26,8 +26,21 @@ enum Screen: String, CaseIterable, Identifiable, Hashable {
         switch self {
         // Sites owns its NavigationStack (its path lives in the model).
         case .sites: SitesView()
-        case .protection: NavigationStack { HomeView() }
+        case .protection: ProtectionStack()
         case .settings: NavigationStack { SettingsView() }
+        }
+    }
+}
+
+/// Protection, with room to open a site from its allowed-sites row (back returns to Protection).
+private struct ProtectionStack: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack(path: $model.homePath) {
+            HomeView()
+                .navigationDestination(for: String.self) { SiteDetailView(domain: $0) }
         }
     }
 }

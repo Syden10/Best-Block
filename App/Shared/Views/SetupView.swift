@@ -34,7 +34,7 @@ struct SetupView: View {
                             Text(step)
                             if index == 0, model.canOpenSafariSettings {
                                 Spacer()
-                                Button("Open") { model.openSafariSettings(for: settingsTargets) }
+                                Button("Open") { model.openSafariSettings(for: model.safariSettingsTargets) }
                             }
                         }
                     }
@@ -77,10 +77,6 @@ struct SetupView: View {
 
     /// The extensions still off (iOS highlights them all, the Mac opens the first), else BestBlock,
     /// whose website access the last step is about.
-    private var settingsTargets: [String] {
-        let off = model.setupItems.filter { $0.isEnabled != true }.map(\.id)
-        return off.isEmpty ? [BestBlock.webExtensionID] : off
-    }
 
     @ViewBuilder private func status(for item: SetupItem) -> some View {
         switch item.isEnabled {

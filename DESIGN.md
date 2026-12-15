@@ -41,6 +41,15 @@ mixes it towards the label colour).
 - **Dashed key** (`DashedKey`): an action, not a switch ("Allow a site").
 - A key has a top and a *skirt* (its side, darker towards the bottom). The skirt stays fixed to
   the case; the top and its legend move down together. Shadows shrink as the key goes down.
+- **Readout** (`RuleReadout`): a recessed capsule on the tray colour under the main key, like a
+  keyboard's small display. The active rule count in `accent` (with "of N" when some categories
+  are off), then an `IndicatorLight` for YouTube. An indicator is magenta with a little glow when
+  on and `ledOff` (an unlit key) when off; it never moves or disappears. Messages (off,
+  preparing) take the readout's place in the same fixed-height slot.
+- **Status rows** (`SafariExtensionsRow`): the whole row is tappable and goes straight to where the fix is (Safari's extension settings); a walkthrough, if any, is a small link in the footer.
+  When nothing needs doing it says so quietly ("✓ Ready" in `accent`, with a chevron); when
+  something does, the subtitle names it in `Keycap.attention` and a magenta "Turn On…" capsule
+  asks. Never a dead-end status.
 - Key titles are short enough for one line (`keyTitle`: "Malware", not "Malware & Phishing").
 - Keys are buttons with `.isToggle`, a label, and an On/Off value for VoiceOver.
 

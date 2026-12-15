@@ -10,6 +10,8 @@ enum Keycap {
     /// chassis and too light on the light one for 4.5:1 text contrast, so it shifts per appearance.
     /// Keys, switches and fills behind white text (selected segment, Mac confirm buttons) keep `magenta`.
     static let accent = Color(light: 0xA8005A, dark: 0xFFADD6)
+    /// Text that asks for attention without being an error (an extension switched off). 4.5:1 on rows.
+    static let attention = Color(light: 0x8A5300, dark: 0xF2B45C)
 }
 
 /// Colours of the keyboard in dark (the original design) and light.
@@ -43,6 +45,10 @@ struct KeyTheme {
     let tabSelected: Color
     let tabSelectedShadow: Color
     let tabTrack: Color
+    /// An indicator light that is off, and dividers inside the tray.
+    let ledOff: Color
+    /// Small labels on the tray (4.5:1 against it).
+    let readoutLabel: Color
 
     static let dark = KeyTheme(
         isDark: true,
@@ -58,7 +64,8 @@ struct KeyTheme {
         masterDimSide: Color(hex: 0x241A20), masterDimLegend: Color(hex: 0xC9AFC0),
         glowStrength: 1,
         tabText: .white, tabIdleOpacity: 0.62, tabSelected: .white.opacity(0.18), tabSelectedShadow: .clear,
-        tabTrack: .white.opacity(0.06))
+        tabTrack: .white.opacity(0.06),
+        ledOff: Color(hex: 0x4A4E57), readoutLabel: Color(hex: 0xA3A7AF))
 
     static let light = KeyTheme(
         isDark: false,
@@ -74,7 +81,8 @@ struct KeyTheme {
         masterDimSide: Color(hex: 0xCDA4B8), masterDimLegend: Color(hex: 0x8A4A6A),
         glowStrength: 0.7,
         tabText: Color(hex: 0x15181E), tabIdleOpacity: 0.6, tabSelected: .white, tabSelectedShadow: .black.opacity(0.1),
-        tabTrack: Color(hex: 0xD6DAE0).opacity(0.55))
+        tabTrack: Color(hex: 0xD6DAE0).opacity(0.55),
+        ledOff: Color(hex: 0xBCC2CB), readoutLabel: Color(hex: 0x4A4F58))
 
     static func of(_ scheme: ColorScheme) -> KeyTheme { scheme == .dark ? dark : light }
 }

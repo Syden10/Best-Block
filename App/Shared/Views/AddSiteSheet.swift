@@ -56,6 +56,6 @@ struct AddSiteSheet: View {
         guard let domain else { return }
         model.setSiteRule(domain: domain, disabled: allowAll ? Set(FilterCategory.siteCategories) : [.ads])
         dismiss()
-        if !allowAll { model.sitePath = [domain] }
+        if !allowAll { model.showSite(domain) }
     }
 }

@@ -50,13 +50,12 @@ private struct MasterSection: View {
         return allOn ? "Fully protected" : "Protected"
     }
 
-    private var detail: String {
+    /// What to say instead of the readout, when there's nothing to count yet or protection is off.
+    private var message: String? {
         if model.isCompiling { return "Preparing filters…" }
         if !model.isEnabled { return "Press to block ads and trackers again" }
-        let total = model.stats.totalRules
-        guard total > 0 else { return "Filters are getting ready" }
-        let youtube = model.isOn(.youtube) ? ", plus YouTube" : ""
-        return "\(model.activeRules.formatted()) of \(total.formatted()) rules active\(youtube)"
+        if model.stats.totalRules == 0 { return "Filters are getting ready" }
+        return nil
     }
 
     var body: some View {
@@ -69,15 +68,24 @@ private struct MasterSection: View {
                 .lineLimit(1)
                 .padding(.top, 30)
                 .contentTransition(.opacity)
-            Text(detail)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2, reservesSpace: true)
-                .contentTransition(.opacity)
-                .padding(.top, 4)
+            // The readout and the message share one fixed-height slot: nothing below moves.
+            ZStack {
+                if let message {
+                    Text(message)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .transition(.opacity)
+                } else {
+                    RuleReadout(active: model.activeRules, total: model.stats.totalRules, youTubeOn: model.isOn(.youtube))
+                        .transition(.opacity)
+                }
+            }
+            .frame(height: 44)
+            .padding(.top, 6)
             BacklightMeter(level: model.backlight)
-                .padding(.top, 10)
+                .padding(.top, 8)
         }
         .frame(maxWidth: .infinity)
         .animation(.easeOut(duration: 0.25), value: model.isEnabled)
@@ -87,10 +95,11 @@ private struct MasterSection: View {
 /// A thin bar showing how bright the main key is.
 private struct BacklightMeter: View {
     let level: Double
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Capsule()
-            .fill(.white.opacity(0.1))
+            .fill(KeyTheme.of(scheme).ledOff.opacity(0.5))
             .frame(width: 200, height: 4)
             .overlay(alignment: .leading) {
                 Capsule().fill(Keycap.glow).frame(width: 200 * level)
@@ -170,10 +179,7 @@ private struct AllowedSites: View {
                 .font(.callout.weight(.semibold))
                 .padding(.trailing, 4)
             ForEach(shown) { rule in
-                SiteChip(domain: rule.domain) {
-                    model.screen = .sites
-                    model.sitePath = [rule.domain]
-                }
+                SiteChip(domain: rule.domain) { model.showSite(rule.domain) }
             }
             if rest > 0 {
                 Button(shown.isEmpty ? "\(rest) \(rest == 1 ? "site" : "sites")" : "and \(rest) more") {

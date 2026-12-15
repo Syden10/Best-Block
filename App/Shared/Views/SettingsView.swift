@@ -27,15 +27,15 @@ struct SettingsView: View {
             }
 
             Section {
-                HStack {
-                    RowLabel(title: "Safari Extensions", subtitle: extensionsSummary) {
-                        IconBadge(symbol: "safari.fill", tint: .blue)
-                    }
-                    Spacer()
-                    Button("Set Up…") { model.sheet = .setup }
-                }
+                SafariExtensionsRow(items: model.setupItems) { model.manageSafariExtensions() }
             } header: {
                 Text("Safari")
+            } footer: {
+                // The full walkthrough is for first-time setup; the row above goes straight to Safari.
+                Button("Show setup steps") { model.sheet = .setup }
+                    .buttonStyle(.plain)
+                    .font(.footnote)
+                    .foregroundStyle(Keycap.accent)
             }
 
             Section {
@@ -84,14 +84,6 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .keycapBackground()
         .navigationTitle("Settings")
-    }
-
-    private var extensionsSummary: String {
-        let items = model.setupItems
-        let known = items.compactMap(\.isEnabled)
-        guard known.count == items.count else { return "Check that every BestBlock extension is on" }
-        let on = known.filter { $0 }.count
-        return on == items.count ? "All \(on) are on" : "\(on) of \(items.count) are on"
     }
 }
 

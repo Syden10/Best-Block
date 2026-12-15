@@ -55,12 +55,33 @@ enum Snapshot {
             await capture("site-detail-\(suffix)")
             model.sitePath = []
 
+            // A site opened from Protection's allowed-sites row: back should say Protection.
+            model.screen = .protection
+            model.homePath = ["github.com"]
+            await capture("protection-site-detail-\(suffix)")
+            model.homePath = []
+
             model.screen = .protection
             model.setDemoSafariStatus(blockers: [.ads: true, .privacy: false, .security: true], webExtension: false)
             await capture("protection-setup-\(suffix)")
+            // Settings' Safari row with some extensions off, then none.
+            model.screen = .settings
+            await capture("settings-some-off-\(suffix)")
+            model.setDemoSafariStatus(blockers: [.ads: false, .privacy: false, .security: false], webExtension: false)
+            await capture("settings-none-on-\(suffix)")
+            model.setDemoSafariStatus(blockers: allOn, webExtension: false)
+            await capture("settings-youtube-off-\(suffix)")
+            model.setDemoSafariStatus(blockers: [.ads: true, .privacy: false, .security: true], webExtension: false)
+            model.screen = .protection
             model.isEnabled = false
             await capture("protection-paused-\(suffix)")
             model.isEnabled = true
+            // Some categories off: the readout shows the total and YouTube's light goes out.
+            model.set(.privacy, on: false)
+            model.set(.youtube, on: false)
+            await capture("protection-partial-\(suffix)")
+            model.set(.privacy, on: true)
+            model.set(.youtube, on: true)
 
             // Setup with two extensions still off (Open buttons), then scrolled to the end, then all on.
             model.sheet = .setup
