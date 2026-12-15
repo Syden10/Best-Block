@@ -1,4 +1,4 @@
 {
-    "extension_name": { "message": "BestBlock" },
-    "extension_description": { "message": "Blocks YouTube ads (on youtube.com and embedded players) and adds the BestBlock toolbar button for per-site control. Its permissions are used only for these two features. Don't need them? Leave this extension off: BestBlock Ads, Privacy and Security still block on every site without any permissions, and you can add sites to the Allowlist in the BestBlock app." }
+    "extension_name": { "message": "Best Block" },
+    "extension_description": { "message": "Blocks YouTube ads (on youtube.com and embedded players) and adds the Best Block toolbar button for per-site control. Its permissions are used only for these two features. Don't need them? Leave this extension off: Best Block Ads, Privacy and Security still block on every site without any permissions, and you can add sites to the Allowlist in the Best Block app." }
 }

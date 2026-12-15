@@ -1,4 +1,4 @@
-// BestBlock web extension — background.
+// Best Block web extension — background.
 // Relays YouTube on/off checks to the native app (cached briefly per site).
 import { followAppearance } from './toolbar-icon.js';
 
@@ -24,7 +24,7 @@ async function youtubeActive(host) {
 followAppearance();
 
 api.runtime.onMessage.addListener((message, sender) => {
-    // Only BestBlock's own scripts may talk to the background page.
+    // Only Best Block's own scripts may talk to the background page.
     if (sender.id !== api.runtime.id) return undefined;
     if (message?.type === 'ytState') {
         // Use the top page (tab) so exceptions apply to embedded players too.

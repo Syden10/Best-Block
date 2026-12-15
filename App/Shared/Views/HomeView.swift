@@ -19,7 +19,7 @@ struct HomeView: View {
                             KeysSection()
                         }
                     }
-                    Text("Safari applies the rules itself, so BestBlock never sees the pages you visit.")
+                    Text("Safari applies the rules itself, so Best Block never sees the pages you visit.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)

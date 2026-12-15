@@ -1,6 +1,6 @@
 ---
 name: filter-lists
-description: Refresh BestBlock's bundled filter lists, or add, remove or move a filter list between sections and content blockers. Use when the user asks to update lists, add a regional or new list, or when a blocker goes over Safari's 150k rule limit.
+description: Refresh Best Block's bundled filter lists, or add, remove or move a filter list between sections and content blockers. Use when the user asks to update lists, add a regional or new list, or when a blocker goes over Safari's 150k rule limit.
 ---
 
 # Filter lists
@@ -11,7 +11,7 @@ Lists are declared in `Resources/FilterLists/sources.tsv` (tab-separated):
 - **section** (`RuleSection`): `ads`, `annoyances`, `trackers`, `trackersExtra`, `malware`.
   It decides the content blocker (`RuleSection.blocker`) and the per-site switch.
 - **file**: logical name ending in `.txt`. Third-party lists are stored as `<file>.lzfse`.
-- **url**: must be HTTPS. `bundled` = BestBlock's own list, kept as plain `<file>` and never downloaded.
+- **url**: must be HTTPS. `bundled` = Best Block's own list, kept as plain `<file>` and never downloaded.
 - **languages**: optional, comma-separated (`es,pt`). Regional lists load only for those users.
 
 ## Refresh the bundled baseline

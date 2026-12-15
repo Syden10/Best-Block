@@ -19,7 +19,7 @@ struct SitesView: View {
                     ContentUnavailableView {
                         Label("No Site Exceptions", systemImage: "globe")
                     } description: {
-                        Text("BestBlock blocks everywhere. Add a site to allow it, or to switch off only some blocking there. You can also use the BestBlock button in Safari's toolbar.")
+                        Text("Best Block blocks everywhere. Add a site to allow it, or to switch off only some blocking there. You can also use the Best Block button in Safari's toolbar.")
                     } actions: {
                         Button("Add Site…") { model.sheet = .addSite }
                     }

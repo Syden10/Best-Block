@@ -89,11 +89,13 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock
-        PRODUCT_NAME: BestBlock
+        # The .app file name, which Finder shows on the Mac. The module keeps a name without a space.
+        PRODUCT_NAME: "Best Block"
+        PRODUCT_MODULE_NAME: BestBlock
         CODE_SIGN_ENTITLEMENTS: Config/${platform}-app.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: BestBlock
+        INFOPLIST_KEY_CFBundleDisplayName: "Best Block"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: "GPL-3.0"
       configs: {}
@@ -114,15 +116,15 @@ targets:
   # Each holds up to 150k rules; see RuleSection for what goes where.
   BlockerAds:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: ads, display_name: BestBlock Ads }
+    templateAttributes: { blocker: ads, display_name: Best Block Ads }
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Ads } }
   BlockerPrivacy:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: privacy, display_name: BestBlock Privacy }
+    templateAttributes: { blocker: privacy, display_name: Best Block Privacy }
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Privacy } }
   BlockerSecurity:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: security, display_name: BestBlock Security }
+    templateAttributes: { blocker: security, display_name: Best Block Security }
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Security } }
 
   # YouTube ad blocking + toolbar popup (website access: YouTube only).
@@ -153,11 +155,11 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.WebExtension
-        INFOPLIST_KEY_CFBundleDisplayName: BestBlock
+        INFOPLIST_KEY_CFBundleDisplayName: "Best Block"
     info:
       path: Extensions/WebExtension/Generated/${target_name}-Info.plist
       properties:
-        CFBundleDisplayName: BestBlock
+        CFBundleDisplayName: "Best Block"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.Safari.web-extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler

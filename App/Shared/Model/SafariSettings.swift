@@ -2,7 +2,7 @@ import BestBlockCore
 import Foundation
 import SafariServices
 
-/// Asks Safari which BestBlock extensions are on, and opens its settings on them.
+/// Asks Safari which Best Block extensions are on, and opens its settings on them.
 enum SafariSettings {
     /// Whether each content blocker is on. Each check is an XPC round trip to Safari, so they
     /// run at once.

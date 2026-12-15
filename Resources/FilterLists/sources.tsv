@@ -1,7 +1,7 @@
 # section	file	url	[languages]
 # Each section is converted on its own; see RuleSection in BestBlockCore for which content
 # blocker serves it. Exceptions in a list only affect rules in the same blocker.
-# URLs must be HTTPS. "bundled" = ships with the app only (BestBlock's own rules).
+# URLs must be HTTPS. "bundled" = ships with the app only (Best Block's own rules).
 # Optional 4th column: comma-separated language codes. The list is only used when one of
 # them is among the user's preferred languages (regional lists).
 ads	adguard-base.txt	https://filters.adtidy.org/extension/safari/filters/2_optimized.txt

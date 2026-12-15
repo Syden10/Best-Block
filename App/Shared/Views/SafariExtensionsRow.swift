@@ -1,7 +1,7 @@
 import BestBlockCore
 import SwiftUI
 
-/// The Settings row that says whether BestBlock's Safari extensions are on. The whole row opens
+/// The Settings row that says whether Best Block's Safari extensions are on. The whole row opens
 /// Safari's extension settings, so it stays the way in even when nothing needs doing:
 /// "Ready" with a chevron when the blockers are on, a lit "Turn On…" when one is off. The YouTube
 /// extension is optional, so it being off is only mentioned, like the Protection banner ignores it.
@@ -74,8 +74,8 @@ struct SafariExtensionsRow: View {
 private extension SetupItem {
     var isWebExtension: Bool { id == BestBlock.webExtensionID }
 
-    /// "Privacy" rather than "BestBlock Privacy"; the web extension is the YouTube one.
+    /// "Privacy" rather than "Best Block Privacy"; the web extension is the YouTube one.
     var shortName: String {
-        isWebExtension ? "YouTube" : name.replacingOccurrences(of: "BestBlock ", with: "")
+        isWebExtension ? "YouTube" : name.replacingOccurrences(of: "Best Block ", with: "")
     }
 }

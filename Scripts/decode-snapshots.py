@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decodes `SNAPSHOT <name> <base64>` lines from the app's debug snapshot mode into PNG files.
 
-    BESTBLOCK_SNAPSHOT=1 BestBlock.app/Contents/MacOS/BestBlock | python3 Scripts/decode-snapshots.py out/
+    BESTBLOCK_SNAPSHOT=1 "Best Block.app/Contents/MacOS/Best Block" | python3 Scripts/decode-snapshots.py out/
 """
 import base64, os, re, sys
 

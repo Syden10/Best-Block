@@ -1,4 +1,4 @@
-/* BestBlock — leftover YouTube ad UI. Disabled when the page is flagged off. */
+/* Best Block — leftover YouTube ad UI. Disabled when the page is flagged off. */
 html:not([data-bestblock-yt="off"]) :is(
     ytd-ad-slot-renderer,
     ytd-in-feed-ad-layout-renderer,

@@ -1,9 +1,9 @@
 ---
 name: verify
-description: Build BestBlock for iOS and macOS, run the BestBlockKit tests and check the web extension's JavaScript. Use before reporting any code change as done, after moving or adding files, or when the user asks to build, test or check the project.
+description: Build Best Block for iOS and macOS, run the BestBlockKit tests and check the web extension's JavaScript. Use before reporting any code change as done, after moving or adding files, or when the user asks to build, test or check the project.
 ---
 
-# Verify BestBlock
+# Verify Best Block
 
 Run from the repository root. Stop at the first failure, fix it, and rerun that step.
 

@@ -2,7 +2,7 @@ import BestBlockCore
 import Foundation
 import SafariServices
 
-/// Native side of the BestBlock web extension (YouTube ad blocking + toolbar popup).
+/// Native side of the Best Block web extension (YouTube ad blocking + toolbar popup).
 ///
 /// Messages (`browser.runtime.sendNativeMessage`):
 /// - `{action:"getState", domain?}` →

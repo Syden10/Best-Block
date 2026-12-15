@@ -14,9 +14,9 @@ public enum ContentBlocker: String, Codable, CaseIterable, Sendable, Identifiabl
     /// Name shown in Safari's extension list.
     public var displayName: String {
         switch self {
-        case .ads: "BestBlock Ads"
-        case .privacy: "BestBlock Privacy"
-        case .security: "BestBlock Security"
+        case .ads: "Best Block Ads"
+        case .privacy: "Best Block Privacy"
+        case .security: "Best Block Security"
         }
     }
 
