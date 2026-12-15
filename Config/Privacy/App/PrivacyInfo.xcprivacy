@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- BestBlock collects no data and does no tracking. Declared APIs:
+<!-- Best Block collects no data and does no tracking. Declared APIs:
      - File timestamps (C617.1): RuleAssembler compares modification dates of rule files in the
        App Group container to skip reloading blockers whose rules didn't change.
      - UserDefaults (CA92.1, app only): the app's own appearance setting. -->
