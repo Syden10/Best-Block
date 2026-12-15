@@ -49,6 +49,11 @@ enum Snapshot {
                 model.screen = screen
                 await capture("\(screen.rawValue)-\(suffix)")
             }
+            // Settings is taller than the window: the About section only shows scrolled down.
+            model.screen = .settings
+            try? await Task.sleep(for: .milliseconds(600))
+            scrollToEnd(NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }))
+            await capture("settings-scrolled-\(suffix)")
 
             model.screen = .sites
             model.sitePath = ["github.com"]
@@ -115,8 +120,11 @@ enum Snapshot {
 
     /// Scrolls the open sheet's form to the bottom, to check what stays pinned above it.
     private static func scrollSheetToEnd() {
-        guard let sheet = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil })?.attachedSheet,
-              let scrollView = firstScrollView(in: sheet.contentView),
+        scrollToEnd(NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil })?.attachedSheet)
+    }
+
+    private static func scrollToEnd(_ window: NSWindow?) {
+        guard let scrollView = firstScrollView(in: window?.contentView),
               let document = scrollView.documentView else { return }
         let bottom = document.isFlipped ? max(0, document.bounds.height - scrollView.contentView.bounds.height) : 0
         scrollView.contentView.scroll(to: NSPoint(x: 0, y: bottom))

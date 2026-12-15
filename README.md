@@ -83,6 +83,10 @@ the 150k limit, section ordering, per-site exceptions, the optimizer and setting
 Conventions, invariants and commands for contributors and coding agents are in
 [AGENTS.md](AGENTS.md).
 
+## Contact
+
+Questions, bug reports or a site that breaks: heynicov@gmail.com
+
 ## License
 
 GPL-3.0, because it uses AdGuard's SafariConverterLib and GPL filter lists. See `LICENSE`.
