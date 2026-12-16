@@ -10,8 +10,9 @@ iOS ships three appearances (iOS 18+), so the icon follows the system theme like
 macOS gets an Icon Composer document (App/macOS/AppIcon.icon) with the light and dark chassis, so the
 Dock icon follows the system theme on macOS 26+. The system draws the shape and shadow; glass is off so it
 keeps the drawn look. For macOS 15, which can't switch app icons by theme, Xcode flattens the light version.
-The Safari web extension gets the graphite tile for its icons and the lit key in its ring for its toolbar button,
-in light and dark.
+The Safari web extension gets the light tile for its icons, matching the app icon under macOS's Default icon style
+(app icons follow the icon style setting, not Light/Dark mode, so a dark variant would mismatch), the dark tile
+for the popup's logo in Dark mode, and the lit key in its ring for its toolbar button, in light and dark.
 """
 import math
 import pathlib
@@ -86,7 +87,7 @@ def ios_svg(p):
 
 
 def ext_svg(p):
-    # Safari extension icon (Settings → Extensions, the toolbar popup's logo): the graphite tile,
+    # Safari extension icon (Settings → Extensions, the toolbar popup's logo): the app's tile,
     # squircle-clipped edge to edge with transparent corners.
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
             f'<defs><clipPath id="tile"><path d="{squircle()}"/></clipPath></defs>'
@@ -194,7 +195,8 @@ def main():
     png_dir.mkdir(exist_ok=True)
 
     sources = {f"ios-{m}": ios_svg(PALETTES[m]) for m in PALETTES}
-    sources["extension"] = ext_svg(PALETTES["dark"])
+    sources["extension-light"] = ext_svg(PALETTES["light"])
+    sources["extension-dark"] = ext_svg(PALETTES["dark"])
     sources["toolbar"] = toolbar_svg(PALETTES["light"])
     sources["toolbar-dark"] = toolbar_svg(PALETTES["dark"])
     for name, svg in sources.items():
@@ -228,7 +230,8 @@ def main():
 
     # Safari web extension: listing icons and toolbar glyphs, same filenames as manifest.json.
     for size in (48, 96, 128, 256, 512):
-        resize(png_dir / "extension.png", EXT / f"icon-{size}.png", size)
+        resize(png_dir / "extension-light.png", EXT / f"icon-{size}.png", size)
+    resize(png_dir / "extension-dark.png", EXT / "icon-dark-96.png", 96)
     for size in (16, 19, 32, 38, 48):
         resize(png_dir / "toolbar.png", EXT / f"toolbar-{size}.png", size)
         resize(png_dir / "toolbar-dark.png", EXT / f"toolbar-dark-{size}.png", size)
