@@ -1,5 +1,4 @@
 # Publishes only the site/ folder (support and privacy pages) to GitHub Pages.
-# The rest of the repo stays private.
 name: Pages
 
 on:

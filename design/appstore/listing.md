@@ -7,11 +7,11 @@ Same text for iOS and macOS.
 **Category:** Utilities (secondary: Productivity)
 
 **Promotional text (170):**
-Ads, trackers, malware and YouTube ads, blocked in Safari on iPhone, iPad and Mac. One key turns it all on, with per-site control when you need it.
+Free and open source. Blocks ads, trackers, malware and YouTube ads in Safari on iPhone, iPad and Mac. One key turns it all on, with per-site control when you need it.
 
 **Description:**
 
-Best Block is a fast, private ad blocker for Safari on iPhone, iPad and Mac.
+Best Block is a fast, private, free and open-source ad blocker for Safari on iPhone, iPad and Mac.
 
 Press one key and Safari blocks:
 • Ads, pop-ups and banners
@@ -29,6 +29,9 @@ Safari applies Best Block's rules itself, so the blockers never see the pages yo
 ALWAYS UP TO DATE
 More than 350,000 rules from trusted open filter lists, including AdGuard, EasyList, EasyPrivacy and Peter Lowe's list, plus malware and phishing lists. The app checks once a day and only downloads the lists that changed.
 
+FREE AND OPEN SOURCE
+No ads, no subscriptions, no in-app purchases. The code is public, so anyone can check what it does: github.com/Syden10/Best-Block
+
 LIGHT OR DARK
 A keyboard-inspired design with one big key, in a light or dark look.
 
@@ -37,7 +40,7 @@ After installing, turn on every Best Block item in Safari's Extensions settings.
 
 Questions or a site that looks broken? heynicov@gmail.com
 
-**Keywords (100):** adblock,adblocker,ad blocker,content blocker,tracker,privacy,malware,phishing,popup,cookie,annoyance
+**Keywords (100):** adblock,ad blocker,content blocker,tracker,privacy,malware,phishing,cookie,annoyance,open source
 
 **Support URL:** https://www.nicovazquez.com/Best-Block/
 **Privacy policy URL:** https://www.nicovazquez.com/Best-Block/privacy.html
