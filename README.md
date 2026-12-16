@@ -18,7 +18,7 @@ A blocker serves its enabled sections in order:
 
 | Blocker | Sections | Rules (Dec 2026) |
 |---|---|---|
-| Ads | ads (AdGuard Base + Mobile, EasyList, Peter Lowe), annoyances (AdGuard Annoyances, anti-adblock warnings) | ~103k |
+| Ads | ads (AdGuard Base + Mobile, EasyList, Peter Lowe; AdGuard Spanish/Portuguese for those languages), annoyances (AdGuard Annoyances, anti-adblock warnings) | ~103k |
 | Privacy | trackers (AdGuard Tracking Protection) | ~120k |
 | Security | trackersExtra (EasyPrivacy, minus what AdGuard Tracking already blocks), malware (URLhaus, Phishing, uBO Badware, Dandelion Sprout) | ~117k |
 

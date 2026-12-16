@@ -102,6 +102,8 @@ targets:
     info:
       path: App/${platform}/Info.plist
       properties:
+        # Only HTTPS through the system, which is exempt: skips the export question on every upload.
+        ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
           - CFBundleURLName: com.nicovazquez.BestBlock
             CFBundleURLSchemes: [bestblock]
