@@ -2,6 +2,9 @@ import BestBlockCore
 import BestBlockKit
 import Foundation
 import Observation
+#if os(macOS)
+import AppKit
+#endif
 
 /// Single source of truth for the UI. Every change is saved to the App Group and
 /// pushed to Safari right away.
@@ -156,13 +159,41 @@ final class AppModel {
         // Snapshots show demo states; the real Safari state would replace them.
         if Snapshot.isActive { return }
         #endif
-        blockersEnabledInSafari = await SafariSettings.blockerStates()
-        webExtensionEnabled = await SafariSettings.isWebExtensionEnabled()
+        let blockers = await SafariSettings.blockerStates()
+        let webExtension = await SafariSettings.isWebExtensionEnabled()
+        // Checked every second or so while Safari's settings are open: only redraw on a change.
+        if blockers != blockersEnabledInSafari { blockersEnabledInSafari = blockers }
+        if webExtension != webExtensionEnabled { webExtensionEnabled = webExtension }
     }
 
     var canOpenSafariSettings: Bool { SafariSettings.canOpen }
 
-    func openSafariSettings(for ids: [String]) { SafariSettings.open(ids) }
+    func openSafariSettings(for ids: [String]) {
+        SafariSettings.open(ids)
+        #if os(macOS)
+        watchSafariSettings()
+        #endif
+    }
+
+    #if os(macOS)
+    @ObservationIgnored private var safariWatch: Task<Void, Never>?
+
+    /// Safari's settings are another app's window and nothing reports a ticked box, so after
+    /// opening them the app checks every second and a half while it's in the background (at most
+    /// five minutes), and the status follows along with both windows on screen. Coming back to
+    /// the app refreshes it too (`RootView`).
+    private func watchSafariSettings() {
+        safariWatch?.cancel()
+        safariWatch = Task {
+            try? await Task.sleep(for: .seconds(1))
+            let end = ContinuousClock.now + .seconds(300)
+            while !Task.isCancelled, !NSApp.isActive, ContinuousClock.now < end {
+                await refreshSafariStatus()
+                try? await Task.sleep(for: .seconds(1.5))
+            }
+        }
+    }
+    #endif
 
     /// The extensions to show in Safari's settings: the ones not on yet, or with all on, the web
     /// extension (it has the only per-site permission worth revisiting).
