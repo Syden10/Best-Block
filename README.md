@@ -27,6 +27,16 @@ Coming soon to the App Store · iOS 18+ · macOS 15+ · GPL-3.0
 Want to support a site? Allow it, or switch off only the category it needs, from the app or from
 the Best Block button in Safari's toolbar.
 
+## Ad block test scores
+
+**100 / 100** on [adblock-tester.com](https://adblock-tester.com/)
+
+<img src="docs/images/score-adblock-tester.png" width="500" alt="adblock-tester.com: 100 points out of 100">
+
+**100%** on the [Obfusgated ad block test](https://obfusgated.com/tools/ad-block-test)
+
+<img src="docs/images/score-obfusgated.png" width="90" alt="Obfusgated ad block test: 100%">
+
 ## Private by design
 
 - Safari applies the rules itself: the three content blockers never see the pages you visit.

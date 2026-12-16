@@ -7,7 +7,8 @@ so no website access needed), waits for the test to finish and reads the result 
 | Site | Score | Notes |
 |---|---|---|
 | adblock-tester.com | **100 / 100** | |
-| adblock.turtlecute.org | **126 / 126 probes blocked** | The page's own test doesn't start in an off-screen WebView, so its exact probes (`https://<host>/fakepage.html`, no-cors fetch from the page) were run instead. With no blocker: 3 / 126. |
+| obfusgated.com/tools/ad-block-test | **100 %** | Measured 2026-12-16 in Safari with Best Block on (the script's auto-click opens the wrong page there). |
+| adblock.turtlecute.org | **98 %** (128 / 130) | Re-measured 2026-12-16 with the page's own test, in a visible window (it doesn't start off-screen). The two misses are its first-party "Ad script loading" baits, `/js/widget/ads.js` and `/js/pagead.js`: the lists allow first-party `ads.js` on purpose (`@@/js/ads.js|$script,~third-party` in AdGuard Base), because sites use such files to detect ad blockers. See below. |
 | superadblocktest.com | **97 %** weighted (99 % raw, 477 / 482) | All modules at 100 % except Video Ads, plus one Ads host. See below. |
 | canyoublockit.com/extreme-test | All ad slots removed | No numeric score. All four AdSense slots and their iframes, the pop-under/push networks (12ezo5v60, fvcwqkkqmuv, ybs2ffs7v…) and the VAST video tag are blocked. A plain "Advertisement" text label remains. |
 
@@ -20,7 +21,11 @@ Blocking these breaks normal video playback on many sites, so Best Block (like E
 - `dai.google.com`: Google Dynamic Ad Insertion. Content and ads arrive in one stream, so blocking it kills the video.
 - `*.v.fwmrm.net` (FreeWheel): EasyList/AdGuard keep an exception so TV-network players (NBC, CBS, Channel 4…) still play.
 
-To get these too, add a site rule or put the hosts in `Resources/FilterLists/bestblock-extra-ads.txt`
+The same goes for first-party ad-blocker bait files (`/js/ads.js`, `pagead.js` on the site's own
+domain): blocking them everywhere triggers "ad blocker detected" walls, and blocking them only on a
+test site would just game the test.
+
+To get the video hosts too, add a site rule or put the hosts in `Resources/FilterLists/bestblock-extra-ads.txt`
 (and, for FreeWheel, in a *different* blocker than the lists' exception, because exceptions only apply
 inside their own content blocker).
 
