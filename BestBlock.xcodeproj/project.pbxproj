@@ -1166,7 +1166,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1271,7 +1271,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1330,7 +1330,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1350,7 +1350,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1369,7 +1369,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1388,7 +1388,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1429,7 +1429,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1447,7 +1447,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1508,7 +1508,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1528,7 +1528,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1547,7 +1547,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1658,7 +1658,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

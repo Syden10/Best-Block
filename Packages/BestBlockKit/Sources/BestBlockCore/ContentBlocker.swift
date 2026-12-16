@@ -6,9 +6,10 @@ public enum ContentBlocker: String, Codable, CaseIterable, Sendable, Identifiabl
 
     public var id: String { rawValue }
 
-    /// Bundle identifier of the extension.
+    /// Bundle identifier of the extension, as in project.yml. One component after the app's
+    /// identifier: App Store validation rejects an extension identifier with more.
     public var identifier: String {
-        "\(BestBlock.bundlePrefix).Blocker.\(rawValue.prefix(1).uppercased())\(rawValue.dropFirst())"
+        "\(BestBlock.bundlePrefix).Blocker\(rawValue.prefix(1).uppercased())\(rawValue.dropFirst())"
     }
 
     /// Name shown in Safari's extension list.
