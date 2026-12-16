@@ -35,7 +35,7 @@ the Best Block button in Safari's toolbar.
 
 **100%** on the [Obfusgated ad block test](https://obfusgated.com/tools/ad-block-test)
 
-<img src="docs/images/score-obfusgated.png" width="90" alt="Obfusgated ad block test: 100%">
+<img src="docs/images/score-obfusgated.png" width="220" alt="Obfusgated ad block test: 100%">
 
 ## Private by design
 
