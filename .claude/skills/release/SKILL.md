@@ -23,7 +23,7 @@ Work on a branch; commit and tag only when the user asks. Report each step's res
 7. **Credits and licences**: every list in `Resources/FilterLists/sources.tsv` is credited in
    `SettingsView` About and `README.md`, with a GPL-3.0-compatible licence.
 8. **UI**: render all screens with `ui-snapshots` (dark and light) and look at them.
-9. **README**: rule counts and setup steps match this build.
+9. **README**: setup steps match this build; rule counts in `docs/how-it-works.md` too.
 10. **Archive**: the user archives and uploads from Xcode (Product → Archive), signed with team
     `AUNL75J8NG`. Don't upload or submit for them.
 11. **Review notes** to suggest: the web extension asks for youtube.com access only, to remove

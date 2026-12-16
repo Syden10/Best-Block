@@ -28,7 +28,7 @@ site, the same check the app runs on downloads):
 cd Packages/BestBlockKit && swift test
 ```
 `realListsFitAndCompile` must pass: every blocker under 150,000 rules and accepted by WebKit.
-Update the rule counts table in `README.md` (`BESTBLOCK_DUMP_DIR` + `CompileStats` give the numbers,
+Update the rule counts table in `docs/how-it-works.md` (`BESTBLOCK_DUMP_DIR` + `CompileStats` give the numbers,
 or count rules in the dumped JSON).
 
 ## Add a list
