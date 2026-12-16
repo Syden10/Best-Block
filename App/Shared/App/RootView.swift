@@ -46,6 +46,14 @@ struct RootView: View {
                 model.reloadFromDisk()
                 Task { await model.refreshSafariStatus() }
             }
+            #if os(macOS)
+            // A Mac window stays .active when another app is in front, so scenePhase never fires on
+            // coming back: from Safari's settings, or after changes in the toolbar popup.
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                model.reloadFromDisk()
+                Task { await model.refreshSafariStatus() }
+            }
+            #endif
     }
 
     #if os(macOS)

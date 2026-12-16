@@ -67,10 +67,7 @@ struct SetupView: View {
         }
         .task { await model.refreshSafariStatus() }
         #if os(macOS)
-        // Coming back from Safari's settings: show what changed there without a refresh button.
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await model.refreshSafariStatus() }
-        }
+        // Coming back from Safari's settings refreshes the status app-wide (RootView).
         .frame(width: 560, height: 700)
         #endif
     }

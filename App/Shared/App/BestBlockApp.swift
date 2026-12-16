@@ -4,6 +4,9 @@ import SwiftUI
 @main
 struct BestBlockApp: App {
     @State private var model: AppModel
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(FullScreenMenu.self) private var fullScreenMenu
+    #endif
 
     init() {
         #if DEBUG && os(macOS)
@@ -17,10 +20,12 @@ struct BestBlockApp: App {
             RootView()
                 .environment(model)
                 #if os(macOS)
-                .frame(minWidth: 680, idealWidth: 760, minHeight: 600, idealHeight: 700)
+                // Below about 880 pt, Protection drops to the stacked iPhone layout; 920 keeps a margin.
+                .frame(minWidth: 920, minHeight: 600)
                 #endif
         }
         #if os(macOS)
+        .defaultSize(width: 920, height: 700)
         .windowResizability(.contentMinSize)
         #endif
         #if os(iOS)

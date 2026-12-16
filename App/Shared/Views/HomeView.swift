@@ -153,45 +153,75 @@ private struct KeysSection: View {
 
 /// Sites with exceptions, as small keys that open the site.
 ///
-/// Shows as many as fit on one line and links the rest to Sites. It reports no width of its own,
+/// Shows as many as fit on two lines and links the rest to Sites. It reports no width of its own,
 /// so long domains can't push Protection into its stacked layout.
 private struct AllowedSites: View {
     @Environment(AppModel.self) private var model
+    /// Most chips tried per line; more than this never fits the Mac window or an iPhone.
+    private let perLine = 6
 
     var body: some View {
-        // One candidate per count: ViewThatFits takes the first that fits the width it's given.
+        let count = model.state.siteRules.count
+        // ViewThatFits takes the first candidate that fits the width. Only the first line counts
+        // towards that (the second reports no width), so the first line is filled before the second.
         ViewThatFits(in: .horizontal) {
-            row(showing: 4)
-            row(showing: 3)
-            row(showing: 2)
-            row(showing: 1)
-            row(showing: 0)
+            ForEach((1...max(1, min(perLine, count))).reversed(), id: \.self) { first in
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    label
+                    VStack(alignment: .leading, spacing: 10) {
+                        chips(from: 0, count: first).fixedSize()
+                        if count > first { secondLine(after: first) }
+                    }
+                }
+            }
+            HStack(spacing: 12) {
+                label
+                more(shown: 0)
+            }
+            .fixedSize()
         }
         .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
     }
 
-    private func row(showing count: Int) -> some View {
-        let rules = model.state.siteRules
-        let shown = rules.prefix(count)
-        let rest = rules.count - shown.count
-        return HStack(spacing: 8) {
-            Text("Allowed sites")
-                .font(.callout.weight(.semibold))
-                .padding(.trailing, 4)
-            ForEach(shown) { rule in
-                SiteChip(domain: rule.domain) { model.showSite(rule.domain) }
-            }
-            if rest > 0 {
-                Button(shown.isEmpty ? "\(rest) \(rest == 1 ? "site" : "sites")" : "and \(rest) more") {
-                    model.screen = .sites
-                    model.sitePath = []
+    private var label: some View {
+        Text("Allowed sites")
+            .font(.callout.weight(.semibold))
+            .fixedSize()
+    }
+
+    /// The chips after the first line, then a link to the rest.
+    private func secondLine(after first: Int) -> some View {
+        let left = model.state.siteRules.count - first
+        return ViewThatFits(in: .horizontal) {
+            ForEach((0...min(perLine, left)).reversed(), id: \.self) { second in
+                HStack(spacing: 8) {
+                    chips(from: first, count: second)
+                    if left > second { more(shown: first + second) }
                 }
-                .buttonStyle(.plain)
-                .font(.callout)
-                .foregroundStyle(Keycap.accent)
+                .fixedSize()
             }
         }
-        .fixedSize()
+        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func chips(from start: Int, count: Int) -> some View {
+        let rules = model.state.siteRules.dropFirst(start).prefix(count)
+        return HStack(spacing: 8) {
+            ForEach(rules) { rule in
+                SiteChip(domain: rule.domain) { model.showSite(rule.domain) }
+            }
+        }
+    }
+
+    private func more(shown: Int) -> some View {
+        let rest = model.state.siteRules.count - shown
+        return Button(shown == 0 ? "\(rest) \(rest == 1 ? "site" : "sites")" : "and \(rest) more") {
+            model.screen = .sites
+            model.sitePath = []
+        }
+        .buttonStyle(.plain)
+        .font(.callout)
+        .foregroundStyle(Keycap.accent)
     }
 }
 
