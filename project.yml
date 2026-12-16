@@ -13,7 +13,7 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
     # macOS: required for notarization, blocks code injection and debugger attachment in Release.
@@ -47,6 +47,8 @@ targetTemplates:
       path: Extensions/ContentBlocker/Generated/${target_name}-Info.plist
       properties:
         CFBundleDisplayName: ${display_name}
+        # Shown under the name in Safari's extension settings; App Store validation requires it.
+        NSHumanReadableDescription: ${description}
         BestBlockBlocker: ${blocker}
         NSExtension:
           NSExtensionPointIdentifier: com.apple.Safari.content-blocker
@@ -102,6 +104,8 @@ targets:
     info:
       path: App/${platform}/Info.plist
       properties:
+        # Only HTTPS through the system, which is exempt: skips the export question on every upload.
+        ITSAppUsesNonExemptEncryption: false
         CFBundleURLTypes:
           - CFBundleURLName: com.nicovazquez.BestBlock
             CFBundleURLSchemes: [bestblock]
@@ -113,19 +117,20 @@ targets:
           UIApplicationSupportsMultipleScenes: true
 
   # Content blockers. Safari applies their rules itself, so they never get website access.
+  # Bundle IDs have one component after the app's: App Store validation rejects more.
   # Each holds up to 150k rules; see RuleSection for what goes where.
   BlockerAds:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: ads, display_name: Best Block Ads }
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Ads } }
+    templateAttributes: { blocker: ads, display_name: Best Block Ads, description: "Blocks ads, pop-ups and annoyances in Safari." }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.BlockerAds } }
   BlockerPrivacy:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: privacy, display_name: Best Block Privacy }
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Privacy } }
+    templateAttributes: { blocker: privacy, display_name: Best Block Privacy, description: "Blocks trackers and analytics in Safari." }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.BlockerPrivacy } }
   BlockerSecurity:
     templates: [ContentBlocker]
-    templateAttributes: { blocker: security, display_name: Best Block Security }
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.Blocker.Security } }
+    templateAttributes: { blocker: security, display_name: Best Block Security, description: "Blocks malware, phishing and more trackers in Safari." }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.nicovazquez.BestBlock.BlockerSecurity } }
 
   # YouTube ad blocking + toolbar popup (website access: YouTube only).
   WebExtension:

@@ -104,6 +104,6 @@ a second copy of the Mac app shows up as duplicate extensions in Safari.
 2. Both schemes build. Regenerate the project first if files moved.
 3. `node --check` passes for any edited `.js`.
 4. UI changes: snapshots rendered and looked at in dark and light (`ui-snapshots` skill).
-5. Update `README.md` if behaviour, rule counts or setup steps changed.
+5. Update `README.md` (and `docs/how-it-works.md` for internals and rule counts) if behaviour or setup steps changed.
 
 Commit only when the user asks. Work on a branch, not `main`, for anything non-trivial.

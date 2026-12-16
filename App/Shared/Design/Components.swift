@@ -109,7 +109,40 @@ enum Metrics {
     static let badge: CGFloat = 30
     static let rowSpacing: CGFloat = 12
     #endif
+    /// About what the Mac's grouped forms use: wider rows are hard to read across.
+    static let readableWidth: CGFloat = 700
 }
+
+extension View {
+    /// On iPad, keeps a form or list to a readable column, like on the Mac, while the whole
+    /// width still scrolls. Phones are narrower than the column, so nothing changes there.
+    func readableWidth() -> some View {
+        #if os(iOS)
+        modifier(ReadableWidth())
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(iOS)
+private struct ReadableWidth: ViewModifier {
+    @State private var width: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        let margin = (width - Metrics.readableWidth) / 2
+        Group {
+            // Any content margin, even zero, replaces the inset-grouped form's own side margins.
+            if margin > 20 {
+                content.contentMargins(.horizontal, margin, for: .scrollContent)
+            } else {
+                content
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    }
+}
+#endif
 
 extension FilterCategory {
     var tint: Color {

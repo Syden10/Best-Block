@@ -12,6 +12,9 @@ struct BestBlockApp: App {
         #if DEBUG && os(macOS)
         Snapshot.prepare()
         #endif
+        #if DEBUG
+        StoreDemo.prepare()
+        #endif
         _model = State(initialValue: AppModel())
     }
 

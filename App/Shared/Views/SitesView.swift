@@ -23,6 +23,7 @@ struct SitesView: View {
                     } actions: {
                         Button("Add Site…") { model.sheet = .addSite }
                     }
+                    .frame(maxWidth: 560)
                 } else {
                     Form {
                         Section {
@@ -50,6 +51,7 @@ struct SitesView: View {
                         }
                     }
                     .formStyle(.grouped)
+                    .readableWidth()
                     .searchable(text: $search, prompt: "Search")
                 }
             }

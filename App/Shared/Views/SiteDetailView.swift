@@ -49,6 +49,7 @@ struct SiteDetailView: View {
             }
         }
         .formStyle(.grouped)
+        .readableWidth()
         .keycapBackground()
         .navigationTitle(domain)
     }

@@ -65,10 +65,12 @@
 		92A4FC6040315ED0D6617F31 /* BlockerPrivacy.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 513403C44BD5D1D5EF07A8CC /* BlockerPrivacy.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		948FB1CD81E9B1A040C84EF0 /* SiteDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9C70BBDB20BE52E9A90BF9 /* SiteDetailView.swift */; };
 		959C9CDE2B321B52BC5DE7A5 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B175A54470B5F900D3F4EB /* ContentBlockerRequestHandler.swift */; };
+		959DA9AE9441D950943DB0E5 /* StoreDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */; };
 		962F5F64D75E0707F96FFFDC /* FullScreenToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4D3AECF23578081403710D /* FullScreenToolbar.swift */; };
 		9686C83780BA729885DB450F /* youtube.css in Resources */ = {isa = PBXBuildFile; fileRef = 47E0034C190D1C91236CE1F6 /* youtube.css */; };
 		979A3AB56616F65C51056CAB /* WebExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3A3414C88B5A7777A2F65F49 /* WebExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		98535F54B2495C71DAD3B197 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B175A54470B5F900D3F4EB /* ContentBlockerRequestHandler.swift */; };
+		99CADB88EC1C446188AE2F81 /* StoreDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */; };
 		9E0E475C069038401017DBEC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */; };
 		9E25480E19D03FC7E870BA87 /* FilterLists in Resources */ = {isa = PBXBuildFile; fileRef = 703628EFD4ADBC96A82F75BB /* FilterLists */; };
 		9E3E01F6A785DBE61E3FE809 /* Screen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 854F3B3009E655481B6721BE /* Screen.swift */; };
@@ -217,6 +219,7 @@
 		24DCF1051E68615DC97AEB88 /* BestBlockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BestBlockApp.swift; sourceTree = "<group>"; };
 		252D051CAC452BBBE332A2CF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		254635507B76BCC4EF44E9C3 /* ScreenTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTabs.swift; sourceTree = "<group>"; };
+		2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreDemo.swift; sourceTree = "<group>"; };
 		26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2CE1A2D5F5E1D240FA8156F6 /* SafariSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariSettings.swift; sourceTree = "<group>"; };
 		3A3414C88B5A7777A2F65F49 /* WebExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WebExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -458,6 +461,7 @@
 			isa = PBXGroup;
 			children = (
 				207C1FD2F4B6DAA64DB6BED4 /* Snapshot.swift */,
+				2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */,
 			);
 			path = Debug;
 			sourceTree = "<group>";
@@ -1037,6 +1041,7 @@
 				948FB1CD81E9B1A040C84EF0 /* SiteDetailView.swift in Sources */,
 				261A49038C3584DADE425AFA /* SitesView.swift in Sources */,
 				11B4E740DB346A2E563E9337 /* Snapshot.swift in Sources */,
+				99CADB88EC1C446188AE2F81 /* StoreDemo.swift in Sources */,
 				8B7B90486C2DB2BD140C740A /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1091,6 +1096,7 @@
 				76A6ECAB369AF11F5479BB20 /* SiteDetailView.swift in Sources */,
 				0E7AF5A021D149682FB07328 /* SitesView.swift in Sources */,
 				FB860FD9EDE52AF519CB8BCB /* Snapshot.swift in Sources */,
+				959DA9AE9441D950943DB0E5 /* StoreDemo.swift in Sources */,
 				81A1CDE8484AD838634EB0F3 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1160,7 +1166,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1203,7 +1209,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = AUNL75J8NG;
@@ -1265,7 +1271,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1324,7 +1330,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1344,7 +1350,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1363,7 +1369,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1382,7 +1388,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1423,7 +1429,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1441,7 +1447,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1502,7 +1508,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Ads;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerAds;
 				PRODUCT_NAME = BlockerAds;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1522,7 +1528,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1541,7 +1547,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Security;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerSecurity;
 				PRODUCT_NAME = BlockerSecurity;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1583,7 +1589,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = AUNL75J8NG;
@@ -1652,7 +1658,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.Blocker.Privacy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nicovazquez.BestBlock.BlockerPrivacy;
 				PRODUCT_NAME = BlockerPrivacy;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

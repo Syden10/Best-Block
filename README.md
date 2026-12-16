@@ -1,95 +1,71 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="128" alt="Best Block icon">
+
 # Best Block
 
-A native Safari ad blocker for iOS 18+ and macOS 15+. It blocks ads, trackers, malware/phishing
-sites, annoyances and YouTube ads (on youtube.com and in YouTube players embedded on other sites).
-One shield turns everything on or off, there's a switch per category, and you can make exceptions
-per site from the app or from Safari's toolbar.
+**One key to block ads, trackers and malware in Safari.**
 
-## How it works
+A free, open-source ad blocker for iPhone, iPad and Mac.
 
-| Piece | What it does | Website access |
-|---|---|---|
-| 3 content blockers: Best Block Ads, Privacy, Security | Declarative Safari rules (max 150k per blocker) | **None.** Safari applies the rules; the extensions never see the pages you visit. |
-| `WebExtension` (listed as "Best Block" in Safari) | Strips ads from YouTube's player data, hides ad UI, skips anything that slips through. Toolbar popup for per-site control. | youtube.com / youtube-nocookie.com only |
-| `Packages/BestBlockKit` | Settings, per-site rules, filter downloads, conversion (AdGuard SafariConverterLib) | n/a |
+Coming soon to the App Store · iOS 18+ · macOS 15+ · GPL-3.0
 
-**Sections.** Filter lists are grouped into sections (`RuleSection`), each converted on its own.
-A blocker serves its enabled sections in order:
+<br>
 
-| Blocker | Sections | Rules (Dec 2026) |
-|---|---|---|
-| Ads | ads (AdGuard Base + Mobile, EasyList, Peter Lowe), annoyances (AdGuard Annoyances, anti-adblock warnings) | ~103k |
-| Privacy | trackers (AdGuard Tracking Protection) | ~120k |
-| Security | trackersExtra (EasyPrivacy, minus what AdGuard Tracking already blocks), malware (URLhaus, Phishing, uBO Badware, Dandelion Sprout) | ~117k |
+<img src="docs/images/hero.png" alt="Best Block on Mac and iPhone">
 
-**Per-site exceptions** are `ignore-previous-rules` rules placed right after the last section of
-their category, so "trackers off on this site" never switches off malware protection. Turning a
-category or a site on or off only reassembles bytes, with no conversion, so it takes milliseconds
-and works from the toolbar popup too.
+</div>
 
-**Before conversion** `RuleOptimizer` drops duplicates and rules already covered by a
-domain-wide block (on the same or a parent domain), and rewrites malware `$all` rules into the
-form that converts to one Safari rule instead of two. That cut 435k rules to ~340k with the same
-coverage.
+## What it blocks
 
-**Privacy.** Filter lists are the only network traffic: HTTPS only, ephemeral session (no cookies,
-cache or credentials), ETags so unchanged lists aren't downloaded again. A download is checked
-before it's used (`ListValidator`): it's rejected, and the current copy kept, if it isn't a
-filter list, has a rule that blocks, hides or allows everything on every site (including a whole
-common TLD like `||com^`, any allowed TLD, or hiding a basic element like `##div`), or its rule or
-exception count changed sharply. A device that was offline retries at the next chance instead of
-waiting a day, and a compile that was interrupted (iOS ending a background task) is redone on the
-next launch or update. Lists ship in the app, so
-the first launch works offline. Sources: `Resources/FilterLists/sources.tsv`. Third-party lists are
-stored LZFSE-compressed (`*.txt.lzfse`, about 30% of their size), in the app and once downloaded;
-refresh them with `Scripts/fetch-filter-lists.sh`.
+- **Ads**, pop-ups and banners
+- **Annoyances** like cookie notices and sign-up prompts
+- **Trackers** and analytics that follow you from site to site
+- **Malware** and phishing sites
+- **YouTube ads**, on youtube.com and in videos embedded on other sites
 
-## Build
+Want to support a site? Allow it, or switch off only the category it needs, from the app or from
+the Best Block button in Safari's toolbar.
+
+## Private by design
+
+- Safari applies the rules itself: the three content blockers never see the pages you visit.
+- The YouTube extension can only see youtube.com.
+- No accounts, no analytics, no tracking. The app only goes online to update filter lists.
+
+More than 350,000 rules from open filter lists, updated daily. Details in
+[docs/how-it-works.md](docs/how-it-works.md).
+
+## Turn it on
+
+- **iPhone and iPad:** Settings → Apps → Safari → Extensions → turn on every Best Block item.
+- **Mac:** Safari → Settings → Extensions → tick every Best Block item.
+
+For the Best Block extension, allow youtube.com and set other websites to Ask.
+
+## Build from source
 
 ```bash
 brew install xcodegen
 xcodegen generate
-open BestBlock.xcodeproj   # choose BestBlock-iOS or BestBlock-macOS
+open BestBlock.xcodeproj   # BestBlock-iOS or BestBlock-macOS
 ```
 
-On first build Xcode asks you to trust the SafariConverterLib build plugin ("Trust & Enable").
-From the command line add `-skipPackagePluginValidation`.
+Xcode asks you to trust the SafariConverterLib build plugin on the first build. Tests:
+`cd Packages/BestBlockKit && swift test`. Contributor notes are in [AGENTS.md](AGENTS.md).
 
-Signing uses team `AUNL75J8NG`. To use another team, change `DEVELOPMENT_TEAM` in `project.yml`,
-`BestBlock.teamID` in `Packages/BestBlockKit/Sources/BestBlockCore/BestBlock.swift`, and the App Group
-in `Config/*.entitlements`.
+## Credits
 
-## Turn it on
-
-- **iOS:** Settings → Apps → Safari → Extensions → turn on every Best Block item. For Best Block, allow youtube.com and set other websites to Ask.
-- **macOS:** Safari → Settings → Extensions → tick every Best Block item; for Best Block, allow youtube.com and set other websites to Ask. Unsigned dev builds need Develop → Allow Unsigned Extensions.
-
-Safari has its own per-site switch (aA → Website Settings → Content Blockers), but it turns off
-all blockers at once and doesn't affect web extensions. Best Block's per-site rules work per category
-(Ads & Annoyances, Trackers, Malware & Phishing, YouTube Ads).
-
-## Tests
-
-```bash
-cd Packages/BestBlockKit && swift test
-```
-
-The tests convert the real lists, compile all three blockers with WebKit's own compiler, and check
-the 150k limit, section ordering, per-site exceptions, the optimizer and settings migration
-(`swift test --skip realLists` runs only the fast ones). Test-site scores are in [docs/test-scores.md](docs/test-scores.md).
-
-## Working on the code
-
-Conventions, invariants and commands for contributors and coding agents are in
-[AGENTS.md](AGENTS.md).
+Filter lists from [AdGuard](https://github.com/AdguardTeam/AdguardFilters),
+[EasyList and EasyPrivacy](https://easylist.to), [Peter Lowe](https://pgl.yoyo.org/adservers/),
+[URLhaus and Phishing Filter](https://gitlab.com/malware-filter), [uBlock Origin](https://github.com/uBlockOrigin/uAssets)
+and [Dandelion Sprout](https://github.com/DandelionSprout/adfilt). Rule conversion by AdGuard's
+[SafariConverterLib](https://github.com/AdguardTeam/SafariConverterLib).
 
 ## Contact
 
-Questions, bug reports or a site that breaks: heynicov@gmail.com
-
-The support and privacy pages (the App Store's support and privacy policy URLs) are in `site/`
-and published to GitHub Pages by `.github/workflows/pages.yml`: https://www.nicovazquez.com/Best-Block/
+Questions, bugs or a site that breaks: heynicov@gmail.com · [Support](https://www.nicovazquez.com/Best-Block/)
 
 ## License
 
-GPL-3.0, because it uses AdGuard's SafariConverterLib and GPL filter lists. See `LICENSE`.
+[GPL-3.0](LICENSE)

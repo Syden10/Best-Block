@@ -117,8 +117,14 @@ private struct KeysSection: View {
     @Environment(\.colorScheme) private var scheme
 
     #if os(iOS)
-    // A phone's tray is about 290 pt wide: 140-pt keys would sit one per row.
-    private let columns = [GridItem(.adaptive(minimum: 120), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    // A phone's tray is about 290 pt wide: 140-pt keys would sit one per row. An iPad has the
+    // Mac's room, and with 120-pt keys it would fit four cramped ones that cut their labels off.
+    private var columns: [GridItem] {
+        sizeClass == .regular
+            ? [GridItem(.adaptive(minimum: 140), spacing: 16)]
+            : [GridItem(.adaptive(minimum: 120), spacing: 12)]
+    }
     #else
     private let columns = [GridItem(.adaptive(minimum: 140), spacing: 16)]
     #endif

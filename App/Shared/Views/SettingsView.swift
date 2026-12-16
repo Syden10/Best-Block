@@ -89,6 +89,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .readableWidth()
         .keycapBackground()
         .navigationTitle("Settings")
     }

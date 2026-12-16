@@ -29,6 +29,13 @@ struct RootView: View {
                 #if DEBUG && os(macOS)
                 if Snapshot.isActive { await Snapshot.run(model: model); return }
                 #endif
+                #if DEBUG
+                if StoreDemo.isActive {
+                    model.reloadFromDisk()
+                    model.setDemoSafariStatus(blockers: StoreDemo.allOn, webExtension: true)
+                    return
+                }
+                #endif
                 await model.start()
                 #if os(iOS)
                 await BackgroundRefresh.schedule()
