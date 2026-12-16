@@ -159,6 +159,9 @@ final class AppModel {
         // Snapshots show demo states; the real Safari state would replace them.
         if Snapshot.isActive { return }
         #endif
+        #if DEBUG
+        if StoreDemo.isActive { return }
+        #endif
         let blockers = await SafariSettings.blockerStates()
         let webExtension = await SafariSettings.isWebExtensionEnabled()
         // Checked every second or so while Safari's settings are open: only redraw on a change.

@@ -11,11 +11,19 @@ import SwiftUI
 ///     BESTBLOCK_SNAPSHOT=1 "Best Block.app/Contents/MacOS/Best Block" | python3 Scripts/decode-snapshots.py out/
 @MainActor
 enum Snapshot {
-    static let isActive = ProcessInfo.processInfo.environment["BESTBLOCK_SNAPSHOT"] == "1"
+    private static let mode = ProcessInfo.processInfo.environment["BESTBLOCK_SNAPSHOT"]
+    static let isActive = mode != nil
+    /// `BESTBLOCK_SNAPSHOT=store`: only the App Store screens, with `StoreDemo`'s data.
+    private static let isStore = mode == "store"
 
     /// Call before anything reads the shared container.
     static func prepare() {
         guard isActive else { return }
+        if isStore {
+            StoreDemo.useTemporaryContainer()
+            StoreDemo.seed()
+            return
+        }
         BestBlock.containerOverride = FileManager.default.temporaryDirectory
             .appendingPathComponent("bestblock-snapshot-\(UUID().uuidString)", isDirectory: true)
         var state = ProtectionState()
@@ -35,6 +43,7 @@ enum Snapshot {
 
     static func run(model: AppModel) async {
         guard isActive else { return }
+        if isStore { await runStore(model: model); return }
         let allOn = Dictionary(uniqueKeysWithValues: ContentBlocker.allCases.map { ($0, true) })
 
         for appearance in [NSAppearance.Name.darkAqua, .aqua] {
@@ -112,6 +121,40 @@ enum Snapshot {
             model.sitesToRemove = model.state.siteRules.map(\.domain)
             model.sheet = .removeSites
             await capture("remove-sites-\(suffix)")
+            model.sheet = nil
+            try? await Task.sleep(for: .milliseconds(600))
+        }
+        NSApp.terminate(nil)
+    }
+
+    /// The App Store screens, at a window size that leaves room for a caption on a 2880x1800 image.
+    private static func runStore(model: AppModel) async {
+        for appearance in [NSAppearance.Name.darkAqua, .aqua] {
+            NSApp.appearance = NSAppearance(named: appearance)
+            let suffix = appearance == .darkAqua ? "dark" : "light"
+            UserDefaults.appSettings.set(appearance == .darkAqua ? AppAppearance.dark.rawValue : AppAppearance.light.rawValue,
+                                         forKey: AppAppearance.storageKey)
+            model.reloadFromDisk()
+            model.setDemoSafariStatus(blockers: StoreDemo.allOn, webExtension: true)
+            // The window only exists once the first frame is drawn.
+            try? await Task.sleep(for: .milliseconds(600))
+            // Key and active, or the traffic lights and switches draw grey.
+            NSApp.activate(ignoringOtherApps: true)
+            if let window = NSApp.windows.first(where: { $0.isVisible && $0.sheetParent == nil }) {
+                window.setContentSize(NSSize(width: 1240, height: 760))
+                window.makeKeyAndOrderFront(nil)
+            }
+            for screen in Screen.allCases {
+                model.screen = screen
+                await capture("store-\(screen.rawValue)-\(suffix)")
+            }
+            model.screen = .sites
+            model.sitePath = ["localnewsdaily.com"]
+            await capture("store-site-detail-\(suffix)")
+            model.sitePath = []
+            model.screen = .protection
+            model.sheet = .setup
+            await capture("store-setup-\(suffix)")
             model.sheet = nil
             try? await Task.sleep(for: .milliseconds(600))
         }

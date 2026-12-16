@@ -147,8 +147,9 @@ extension UserDefaults {
     /// Where app preferences live. The snapshot tool uses its own store so it never
     /// changes the real settings.
     nonisolated(unsafe) static let appSettings: UserDefaults = {
-        #if DEBUG && os(macOS)
-        if ProcessInfo.processInfo.environment["BESTBLOCK_SNAPSHOT"] == "1" {
+        #if DEBUG
+        let environment = ProcessInfo.processInfo.environment
+        if environment["BESTBLOCK_SNAPSHOT"] != nil || environment["BESTBLOCK_STORE_DEMO"] != nil {
             return UserDefaults(suiteName: "bestblock-snapshot") ?? .standard
         }
         #endif
