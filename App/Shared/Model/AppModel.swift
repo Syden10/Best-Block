@@ -119,11 +119,15 @@ final class AppModel {
         (state, stateRead) = StateStore.updateDated(change)
         applyTask?.cancel()
         applyTask = Task {
-            // Coalesce rapid toggles into one Safari reload. `apply` reads the settings itself
-            // when its turn comes, so a run that started earlier can't win with older ones.
-            try? await Task.sleep(for: .milliseconds(250))
-            guard !Task.isCancelled else { return }
-            await RuleAssembler.apply()
+            // People press a key and switch straight to Safari: reloading three blockers takes
+            // several seconds, which iOS would otherwise cut short by suspending the app.
+            await BackgroundTime.run("Apply settings") {
+                // Coalesce rapid toggles into one Safari reload. `apply` reads the settings itself
+                // when its turn comes, so a run that started earlier can't win with older ones.
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                await RuleAssembler.apply()
+            }
         }
     }
 
