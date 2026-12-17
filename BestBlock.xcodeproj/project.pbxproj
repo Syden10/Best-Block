@@ -11,6 +11,7 @@
 		02E9A003437BFCEDF6A2F631 /* images in Resources */ = {isa = PBXBuildFile; fileRef = BDBC9275875AF6613B6E1651 /* images */; };
 		0768F86BC0FE5994E15070FA /* Keycaps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 190A2A49FAD824669410218F /* Keycaps.swift */; };
 		09F32A73F5828F88EB662F99 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 6A90FCE6CC94AFC330EFA591 /* background.js */; };
+		0B21559A6BB41896E6E64668 /* BackgroundTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0003C8CF9372408B0B41F96D /* BackgroundTime.swift */; };
 		0E7AF5A021D149682FB07328 /* SitesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5293D09047C10DA9FD970B /* SitesView.swift */; };
 		11B4E740DB346A2E563E9337 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207C1FD2F4B6DAA64DB6BED4 /* Snapshot.swift */; };
 		13C6D861006D95D3B228B488 /* BestBlockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24DCF1051E68615DC97AEB88 /* BestBlockApp.swift */; };
@@ -68,6 +69,7 @@
 		959DA9AE9441D950943DB0E5 /* StoreDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */; };
 		962F5F64D75E0707F96FFFDC /* FullScreenToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4D3AECF23578081403710D /* FullScreenToolbar.swift */; };
 		9686C83780BA729885DB450F /* youtube.css in Resources */ = {isa = PBXBuildFile; fileRef = 47E0034C190D1C91236CE1F6 /* youtube.css */; };
+		974179982D9009327B7C501D /* BackgroundTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0003C8CF9372408B0B41F96D /* BackgroundTime.swift */; };
 		979A3AB56616F65C51056CAB /* WebExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3A3414C88B5A7777A2F65F49 /* WebExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		98535F54B2495C71DAD3B197 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B175A54470B5F900D3F4EB /* ContentBlockerRequestHandler.swift */; };
 		99CADB88EC1C446188AE2F81 /* StoreDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2654C22A0AF01B94E4A1EF8B /* StoreDemo.swift */; };
@@ -209,6 +211,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0003C8CF9372408B0B41F96D /* BackgroundTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundTime.swift; sourceTree = "<group>"; };
 		052B51CD32F34AD56EC23707 /* youtube-gate.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "youtube-gate.js"; sourceTree = "<group>"; };
 		06DBB273C62433F26FB6D960 /* RuleReadout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleReadout.swift; sourceTree = "<group>"; };
 		06FDA46A9BB79F04F65D480B /* BestBlock.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BestBlock.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -569,6 +572,7 @@
 			isa = PBXGroup;
 			children = (
 				BBB8ABD67F72DEC4B3E66F00 /* BackgroundRefresh.swift */,
+				0003C8CF9372408B0B41F96D /* BackgroundTime.swift */,
 				24DCF1051E68615DC97AEB88 /* BestBlockApp.swift */,
 				918C6457170BA0E808CEA933 /* FullScreenMenu.swift */,
 				AA4D3AECF23578081403710D /* FullScreenToolbar.swift */,
@@ -1023,6 +1027,7 @@
 				877DAEEA54352F4D563C260F /* AppModel+Backlight.swift in Sources */,
 				B82B75373CB9E6D23CD25265 /* AppModel.swift in Sources */,
 				5936A0A41D0F8079A1A6F4EC /* BackgroundRefresh.swift in Sources */,
+				974179982D9009327B7C501D /* BackgroundTime.swift in Sources */,
 				FF08D72CF8CE60C15379C5DF /* BestBlockApp.swift in Sources */,
 				8E2B4232CC4EB8D63F390E21 /* Components.swift in Sources */,
 				7F08880CA6EE19C0A84EA8E5 /* FullScreenMenu.swift in Sources */,
@@ -1078,6 +1083,7 @@
 				A210BDF626C0FE6160F882CB /* AppModel+Backlight.swift in Sources */,
 				5056A22CE730DB56C0DE8F63 /* AppModel.swift in Sources */,
 				47E01713A57F1EC71E9A2BFF /* BackgroundRefresh.swift in Sources */,
+				0B21559A6BB41896E6E64668 /* BackgroundTime.swift in Sources */,
 				13C6D861006D95D3B228B488 /* BestBlockApp.swift in Sources */,
 				F923942FE1EA9ACC9A4CCC11 /* Components.swift in Sources */,
 				2C6E3D2D50F04315BD60FBE6 /* FullScreenMenu.swift in Sources */,

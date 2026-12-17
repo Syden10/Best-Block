@@ -256,6 +256,18 @@ func parse(_ json: Data) throws -> [[String: Any]] {
         }
     }
 
+    /// A reload Safari refused, or never got because iOS suspended the app, is retried next time;
+    /// blockers Safari took aren't reloaded again.
+    @Test func refusedReloadIsRetried() async throws {
+        try write(.ads, "ad.example")
+        let refused = await RuleAssembler.apply { $0 != .privacy }
+        #expect(Set(refused) == [.ads, .security])
+
+        let retried = await RuleAssembler.apply { _ in true }
+        #expect(retried == [.privacy])
+        #expect(await RuleAssembler.apply { _ in true }.isEmpty)
+    }
+
     func stubStore() throws -> FilterListStore {
         let bundled = FileManager.default.temporaryDirectory.appendingPathComponent("bestblock-bundle-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: bundled, withIntermediateDirectories: true)
