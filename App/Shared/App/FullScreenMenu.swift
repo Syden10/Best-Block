@@ -6,10 +6,14 @@ import AppKit
 /// `toggleFullScreen:`, so the window retitles it Enter or Exit); a few seconds after launch AppKit
 /// adopts it and shows the system shortcut, 🌐F. ⌃⌘F, the older shortcut many apps still take, is
 /// caught before the menu so it works whatever the menu shows. As the app delegate it also starts
-/// `FullScreenToolbar`.
+/// `FullScreenToolbar`, and keeps the app running when its window closes.
 @MainActor
 final class FullScreenMenu: NSObject, NSApplicationDelegate {
     private var keyMonitor: Any?
+
+    /// With a single `Window` scene SwiftUI quits when it closes, which would cut short a Safari
+    /// reload still running after a change. Stay open like before; the URL or Dock brings it back.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.addItem()

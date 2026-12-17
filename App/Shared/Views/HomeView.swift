@@ -161,32 +161,87 @@ private struct KeysSection: View {
 ///
 /// Shows as many as fit on two lines and links the rest to Sites. It reports no width of its own,
 /// so long domains can't push Protection into its stacked layout.
+///
+/// How many fit is worked out from widths measured once, not with `ViewThatFits`: that lays out
+/// every candidate on every pass, and the keys' animations re-run layout on each frame. With two
+/// lines of candidates nested in Protection's own `ViewThatFits`, that was hundreds of chip rows a
+/// frame, enough to hold the main thread for seconds after each key press on the Mac.
 private struct AllowedSites: View {
     @Environment(AppModel.self) private var model
     /// Most chips tried per line; more than this never fits the Mac window or an iPhone.
     private let perLine = 6
+    private let labelSpacing: CGFloat = 12
+    private let chipSpacing: CGFloat = 8
+
+    @State private var widths = Widths()
+
+    private struct Widths: Equatable {
+        var available: CGFloat = 0
+        var label: CGFloat = 0
+        /// The widest "and N more" link this list can need.
+        var more: CGFloat = 0
+        var chips: [String: CGFloat] = [:]
+    }
 
     var body: some View {
-        let count = model.state.siteRules.count
-        // ViewThatFits takes the first candidate that fits the width. Only the first line counts
-        // towards that (the second reports no width), so the first line is filled before the second.
-        ViewThatFits(in: .horizontal) {
-            ForEach((1...max(1, min(perLine, count))).reversed(), id: \.self) { first in
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    label
-                    VStack(alignment: .leading, spacing: 10) {
-                        chips(from: 0, count: first).fixedSize()
-                        if count > first { secondLine(after: first) }
+        let domains = model.state.siteRules.map(\.domain)
+        let (first, second) = fit(domains)
+        HStack(alignment: .firstTextBaseline, spacing: labelSpacing) {
+            label
+            if first == 0 {
+                more(shown: 0)
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    chips(from: 0, count: first)
+                    if domains.count > first {
+                        HStack(spacing: chipSpacing) {
+                            chips(from: first, count: second)
+                            if domains.count > first + second { more(shown: first + second) }
+                        }
                     }
                 }
             }
-            HStack(spacing: 12) {
-                label
-                more(shown: 0)
-            }
-            .fixedSize()
         }
+        .fixedSize()
         .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { widths.available = $0 }
+        .background(alignment: .topLeading) { measurements(domains) }
+    }
+
+    /// Chips on the first and second line. Like the `ViewThatFits` it replaces, the first line is
+    /// filled before the second, and with no room for a single chip only the link shows.
+    private func fit(_ domains: [String]) -> (first: Int, second: Int) {
+        guard widths.available > 0, !domains.isEmpty else { return (0, 0) }
+        func width(_ slice: ArraySlice<String>) -> CGFloat {
+            slice.reduce(0) { $0 + (widths.chips[$1] ?? .infinity) } + chipSpacing * CGFloat(max(0, slice.count - 1))
+        }
+        let room = widths.available - widths.label - labelSpacing
+        guard let first = (1...min(perLine, domains.count)).reversed()
+            .first(where: { width(domains.prefix($0)) <= room }) else { return (0, 0) }
+        let left = domains.count - first
+        let second = (0...min(perLine, left)).reversed().first { count in
+            let link = left > count ? widths.more + (count > 0 ? chipSpacing : 0) : 0
+            return width(domains.dropFirst(first).prefix(count)) + link <= room
+        } ?? 0
+        return (first, second)
+    }
+
+    /// The label, link and every chip that could show, at their natural widths. Hidden; they only
+    /// lay out again when the sites change.
+    private func measurements(_ domains: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            label.onGeometryChange(for: CGFloat.self) { $0.size.width } action: { widths.label = $0 }
+            link("and \(domains.count) more")
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { widths.more = $0 }
+            ForEach(domains.prefix(perLine * 2), id: \.self) { domain in
+                SiteChip(domain: domain) {}
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { widths.chips[domain] = $0 }
+            }
+        }
+        .fixedSize()
+        .hidden()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     private var label: some View {
@@ -195,24 +250,9 @@ private struct AllowedSites: View {
             .fixedSize()
     }
 
-    /// The chips after the first line, then a link to the rest.
-    private func secondLine(after first: Int) -> some View {
-        let left = model.state.siteRules.count - first
-        return ViewThatFits(in: .horizontal) {
-            ForEach((0...min(perLine, left)).reversed(), id: \.self) { second in
-                HStack(spacing: 8) {
-                    chips(from: first, count: second)
-                    if left > second { more(shown: first + second) }
-                }
-                .fixedSize()
-            }
-        }
-        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
-    }
-
     private func chips(from start: Int, count: Int) -> some View {
         let rules = model.state.siteRules.dropFirst(start).prefix(count)
-        return HStack(spacing: 8) {
+        return HStack(spacing: chipSpacing) {
             ForEach(rules) { rule in
                 SiteChip(domain: rule.domain) { model.showSite(rule.domain) }
             }
@@ -221,7 +261,12 @@ private struct AllowedSites: View {
 
     private func more(shown: Int) -> some View {
         let rest = model.state.siteRules.count - shown
-        return Button(shown == 0 ? "\(rest) \(rest == 1 ? "site" : "sites")" : "and \(rest) more") {
+        if shown == 0 { return link("\(rest) \(rest == 1 ? "site" : "sites")") }
+        return link("and \(rest) more")
+    }
+
+    private func link(_ title: LocalizedStringKey) -> some View {
+        Button(title) {
             model.screen = .sites
             model.sitePath = []
         }
