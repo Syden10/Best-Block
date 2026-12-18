@@ -8,7 +8,9 @@
 
 A free, open-source ad blocker for iPhone, iPad and Mac.
 
-Coming soon to the App Store · iOS 18+ · macOS 15+ · GPL-3.0
+<a href="https://apps.apple.com/app/best-block/id6848186042"><img src="docs/images/app-store-badge.svg" height="48" alt="Download on the App Store"></a>
+
+iPhone and iPad (iOS 18+) · Mac (macOS 15+) coming soon · GPL-3.0
 
 <br>
 
@@ -74,7 +76,9 @@ and [Dandelion Sprout](https://github.com/DandelionSprout/adfilt). Rule conversi
 
 ## Contact
 
-Questions, bugs or a site that breaks: heynicov@gmail.com · [Support](https://www.nicovazquez.com/Best-Block/)
+Questions, bugs or a site that breaks? Email me, or see the [support page](https://www.nicovazquez.com/Best-Block/).
+
+<a href="mailto:heynicov@gmail.com?subject=Best%20Block"><img src="docs/images/contact-button.svg" height="40" alt="Contact"></a>
 
 ## License
 

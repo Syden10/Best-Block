@@ -60,10 +60,14 @@ enum FullScreenToolbar {
         for window in NSApp.windows where String(describing: type(of: window)).contains("ToolbarFullScreenWindow") {
             guard let root = window.contentView?.superview ?? window.contentView,
                   let background = find("NSTitlebarBackgroundView", in: root).first else { continue }
-            for pocket in find("NSScrollPocket", in: background) { pocket.isHidden = true }
+            // This runs on every turn of the run loop during a transition, at the moment AppKit lays
+            // out and draws. Setting a property, even to the same value, can mark the view for
+            // layout again and start a nested layout pass, so each one is set only when it differs.
+            for pocket in find("NSScrollPocket", in: background) where !pocket.isHidden { pocket.isHidden = true }
             let isDark = window.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            background.wantsLayer = true
-            background.layer?.backgroundColor = NSColor(KeyTheme.of(isDark ? .dark : .light).bar).cgColor
+            if !background.wantsLayer { background.wantsLayer = true }
+            let colour = NSColor(KeyTheme.of(isDark ? .dark : .light).bar).cgColor
+            if let layer = background.layer, layer.backgroundColor != colour { layer.backgroundColor = colour }
         }
     }
 

@@ -57,5 +57,8 @@ li + li { margin-top: 4px; }
   text-decoration: none;
 }
 .muted { color: var(--muted); }
+.store { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: -16px 0 32px; }
+.store a { display: block; line-height: 0; }
+.store img { height: 48px; width: auto; }
 footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
 footer a { color: inherit; }
