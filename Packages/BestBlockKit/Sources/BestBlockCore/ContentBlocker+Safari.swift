@@ -22,7 +22,7 @@ extension ContentBlocker {
                     if let error {
                         Self.log.error("Reloading \(rawValue, privacy: .public) failed after \(seconds, format: .fixed(precision: 1)) s: \(error.localizedDescription, privacy: .public)")
                     } else {
-                        Self.log.info("Reloaded \(rawValue, privacy: .public) in \(seconds, format: .fixed(precision: 1)) s")
+                        Self.log.notice("Reloaded \(rawValue, privacy: .public) in \(seconds, format: .fixed(precision: 1)) s")
                     }
                     continuation.resume(returning: error == nil)
                 }

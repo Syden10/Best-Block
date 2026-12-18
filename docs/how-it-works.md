@@ -71,6 +71,36 @@ the 150k limit, section ordering, per-site exceptions, the optimizer and setting
 (`swift test --skip realLists` runs only the fast ones). Test-site scores are in
 [test-scores.md](test-scores.md).
 
+### Checking blocking in Safari
+
+```bash
+Scripts/block-test.sh
+```
+
+Opens a local page in Safari that tries Google's ad script once a second and logs when it becomes
+blocked or allowed. Only the Ads blocker blocks it, so it shows the moment Safari has compiled the
+rules, without depending on whether a real site happens to show an ad. Turn off other ad blockers
+first.
+
+For an iPhone or iPad, `Scripts/block-test.sh --wifi` serves the page on the local network and
+prints the address to open there. The device has to be on the same Wi-Fi as the Mac.
+
+Safari answers `reloadContentBlocker` once it has the JSON, then compiles it: a few seconds for
+the large lists. The app counts that down from the largest blocker's size
+(`RulesProgress.compileSeconds`), tuned with this page on an M-series Mac. iPhones may compile
+more slowly.
+
+If nothing ever gets blocked on a Mac, check Safari's compiler log:
+
+```bash
+/usr/bin/log show --last 10m --predicate 'process BEGINSWITH "com.apple.Safari.ContentBlocker"' | grep "Can't find extension"
+```
+
+That error means macOS lists another copy of Best Block, often a deleted archive build. Find them
+with `lsregister -dump | grep "Best Block.app"`, remove each with `lsregister -u <path>`
+(`lsregister` is in `/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/`),
+then quit and reopen Safari.
+
 ## Site
 
 The support and privacy pages (the App Store's support and privacy policy URLs) are in `site/` and

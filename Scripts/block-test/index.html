@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Scripts/block-test.sh serves this. pagead2.googlesyndication.com is blocked only by the Ads
+     content blocker (EasyList), so the page shows whether Safari has compiled its rules yet. -->
+<meta charset="utf-8">
+<title>Best Block timing test</title>
+<style>
+  body { font: 15px -apple-system, sans-serif; margin: 40px; color: #222; }
+  #state { font-size: 44px; font-weight: 700; margin: 10px 0 24px; }
+  .blocked { color: #0a7d32; } .open { color: #c0261d; }
+  li { font-family: ui-monospace, monospace; margin: 2px 0; }
+</style>
+<h1>Is Safari blocking ads right now?</h1>
+<p>Tries to load Google's ad script (<code>pagead2.googlesyndication.com</code>, blocked only by the
+<b>Best Block Ads</b> list) once a second, and logs every change.</p>
+<div id="state">…</div>
+<ol id="log"></ol>
+<script>
+  const url = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+  let last = null;
+  function check() {
+    const s = document.createElement("script");
+    s.src = url + "?t=" + Date.now();
+    const done = blocked => {
+      s.remove();
+      const el = document.getElementById("state");
+      el.textContent = blocked ? "Blocked" : "Not blocked (ads would show)";
+      el.className = blocked ? "blocked" : "open";
+      if (blocked !== last) {
+        last = blocked;
+        const li = document.createElement("li");
+        const t = new Date();
+        li.textContent = t.toTimeString().slice(0, 8) + "." + String(t.getMilliseconds()).padStart(3, "0") + "  " + (blocked ? "BLOCKED" : "NOT BLOCKED");
+        document.getElementById("log").prepend(li);
+      }
+    };
+    s.onload = () => done(false);
+    s.onerror = () => done(true);
+    document.head.append(s);
+  }
+  check(); setInterval(check, 1000);
+</script>

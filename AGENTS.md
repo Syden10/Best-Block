@@ -21,7 +21,7 @@ is the design language.
 | `Packages/BestBlockKit/Sources/BestBlockKit` | Heavy module, **app only**: downloads, optimizer, conversion (SafariConverterLib) |
 | `Resources/FilterLists` | `sources.tsv` + bundled lists (`*.txt.lzfse` third-party, `bestblock-extra-*.txt` our own) |
 | `Config/` | Entitlements and privacy manifests (`Privacy/App`, `Privacy/Extension`) |
-| `Scripts/` | List refresh, icon generation, test-site scoring, snapshot decoding |
+| `Scripts/` | List refresh, icon generation, test-site scoring, snapshot decoding, live Safari block test |
 | `design/` | Icon design sources. Not shipped. |
 
 ## Commands
@@ -35,6 +35,7 @@ xcodebuild -project BestBlock.xcodeproj -scheme BestBlock-macOS -destination 'ge
 xcodebuild -project BestBlock.xcodeproj -scheme BestBlock-iOS -destination 'generic/platform=iOS' \
   -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO build
 Scripts/fetch-filter-lists.sh                   # refresh bundled lists (network)
+Scripts/block-test.sh [--wifi]                  # watch in Safari when blocking starts and stops (--wifi: iPhone)
 ```
 
 Build into Xcode's default DerivedData. Don't create a `build/` folder or pass `-derivedDataPath`:

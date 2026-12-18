@@ -171,14 +171,22 @@ public enum RuleAssembler {
                 group.addTask { (blocker, signature, await reload(blocker)) }
             }
             var reloaded: [ContentBlocker] = []
-            var finished = 0
-            for await (blocker, signature, ok) in group {
-                finished += 1
-                await progress?(.loading(done: finished, of: changed.count))
-                guard ok else { continue }
+            // Counts only the blockers Safari took: one it refused keeps its old rules, so the
+            // count never reaches the total and the app doesn't say the rules are in.
+            for await (blocker, signature, ok) in group where ok {
                 reloaded.append(blocker)
+                await progress?(.loading(done: reloaded.count, of: changed.count))
                 applied[blocker.rawValue] = signature
                 if let data = try? JSONEncoder().encode(applied) { try? data.write(to: signaturesURL, options: .atomic) }
+            }
+            if !reloaded.isEmpty {
+                let bytes = reloaded.map { blocker in
+                    (try? blocker.activeRulesURL.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+                }.max() ?? 0
+                let seconds = RulesProgress.compileSeconds(bytes: bytes)
+                if seconds >= RulesProgress.minimumCountdown {
+                    await progress?(.compiling(seconds: seconds))
+                }
             }
             return reloaded
         }

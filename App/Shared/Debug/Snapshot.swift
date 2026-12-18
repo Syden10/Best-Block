@@ -108,8 +108,12 @@ enum Snapshot {
             // Rules on their way into Safari, then just loaded.
             model.setDemoRulesProgress(.loading(done: 1, of: 3))
             await capture("protection-loading-\(suffix)")
-            model.setDemoRulesProgress(nil, justLoaded: true)
+            model.setDemoRulesProgress(.compiling(seconds: 12))
+            await capture("protection-compiling-\(suffix)")
+            model.setDemoRulesProgress(nil, outcome: .loaded)
             await capture("protection-loaded-\(suffix)")
+            model.setDemoRulesProgress(nil, outcome: .refused)
+            await capture("protection-refused-\(suffix)")
             model.setDemoRulesProgress(nil)
 
             // Setup with two extensions still off (Open buttons), then scrolled to the end, then all on.

@@ -82,7 +82,11 @@ private struct MasterSection: View {
             .padding(.top, 6)
             BacklightMeter(level: model.backlight)
                 .padding(.top, 8)
-            RulesLoadingStatus(progress: model.rulesProgress, justLoaded: model.rulesJustLoaded)
+            // With protection off nothing is blocked whatever Safari is doing, and the main key
+            // already says so: only a refused reload is worth a word.
+            RulesLoadingStatus(progress: model.isEnabled ? model.rulesProgress : nil,
+                               outcome: model.isEnabled || model.rulesOutcome == .refused ? model.rulesOutcome : nil,
+                               compileDeadline: model.compileDeadline)
                 .padding(.top, 14)
         }
         .frame(maxWidth: .infinity)
@@ -91,30 +95,56 @@ private struct MasterSection: View {
 }
 
 /// Says when Safari is still loading new rules, so nobody judges the blocking before it's in,
-/// then for a few seconds that it's done. Always takes its line, so nothing moves around it.
+/// then for a few seconds that it's done, or that Safari refused them. Always takes its line, so
+/// nothing moves around it.
 private struct RulesLoadingStatus: View {
     let progress: RulesProgress?
-    let justLoaded: Bool
+    let outcome: RulesOutcome?
+    let compileDeadline: ContinuousClock.Instant?
 
-    private var text: String? {
-        switch progress {
-        case let .converting(done, total): "Converting lists, \(done) of \(total)"
-        case let .loading(done, total): "Loading rules into Safari, \(done) of \(total)"
-        case nil: justLoaded ? "Rules loaded. Reload open pages." : nil
+    var body: some View {
+        // Ticks only while Safari compiles, for the countdown.
+        if case .compiling = progress {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in line }
+        } else {
+            line
         }
     }
 
-    var body: some View {
+    private var secondsLeft: Int {
+        guard let compileDeadline else { return 0 }
+        let left = (compileDeadline - .now) / .seconds(1)
+        return max(1, Int(left.rounded(.up)))
+    }
+
+    private var text: String? {
+        switch (progress, outcome) {
+        case let (.converting(done, total), _): "Converting lists, \(done) of \(total)"
+        case let (.loading(done, total), _): "Loading rules into Safari, \(done) of \(total)"
+        case (.compiling, _): "Safari is applying the rules, about \(secondsLeft) s"
+        case (nil, .loaded): "Rules loaded. Reload open pages."
+        // Not recorded as applied, so the next launch or change tries again.
+        case (nil, .refused): "Safari didn't take the rules. Reopen Best Block."
+        case (nil, nil): nil
+        }
+    }
+
+    private var line: some View {
         HStack(spacing: 6) {
             if progress != nil {
                 ProgressView().controlSize(.small)
                     #if os(macOS)
                     .scaleEffect(0.8)
                     #endif
-            } else if justLoaded {
+            } else if outcome == .loaded {
                 Image(systemName: "checkmark")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Keycap.accent)
+                    .accessibilityHidden(true)
+            } else if outcome == .refused {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.footnote)
+                    .foregroundStyle(Keycap.attention)
                     .accessibilityHidden(true)
             }
             if let text {
