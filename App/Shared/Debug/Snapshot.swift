@@ -105,6 +105,13 @@ enum Snapshot {
             model.set(.privacy, on: true)
             model.set(.youtube, on: true)
 
+            // Rules on their way into Safari, then just loaded.
+            model.setDemoRulesProgress(.loading(done: 1, of: 3))
+            await capture("protection-loading-\(suffix)")
+            model.setDemoRulesProgress(nil, justLoaded: true)
+            await capture("protection-loaded-\(suffix)")
+            model.setDemoRulesProgress(nil)
+
             // Setup with two extensions still off (Open buttons), then scrolled to the end, then all on.
             model.sheet = .setup
             await capture("setup-\(suffix)")

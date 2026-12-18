@@ -268,6 +268,28 @@ func parse(_ json: Data) throws -> [[String: Any]] {
         #expect(await RuleAssembler.apply { _ in true }.isEmpty)
     }
 
+    /// The app says when Safari has the rules: one step per blocker reloaded, refused ones
+    /// included, and nothing when there's nothing to reload.
+    @Test func applyReportsLoadingProgress() async throws {
+        try write(.ads, "ad.example")
+        let steps = Steps()
+        await RuleAssembler.apply(progress: { await steps.add($0) }) { $0 != .privacy }
+        #expect(await steps.all == (0...3).map { .loading(done: $0, of: 3) })
+
+        let again = Steps()
+        await RuleAssembler.apply(progress: { await again.add($0) }) { _ in true }
+        #expect(await again.all == [.loading(done: 0, of: 1), .loading(done: 1, of: 1)])
+
+        let none = Steps()
+        await RuleAssembler.apply(progress: { await none.add($0) }) { _ in true }
+        #expect(await none.all.isEmpty)
+    }
+
+    actor Steps {
+        var all: [RulesProgress] = []
+        func add(_ step: RulesProgress) { all.append(step) }
+    }
+
     func stubStore() throws -> FilterListStore {
         let bundled = FileManager.default.temporaryDirectory.appendingPathComponent("bestblock-bundle-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: bundled, withIntermediateDirectories: true)

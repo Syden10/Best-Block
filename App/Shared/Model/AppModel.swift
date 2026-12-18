@@ -17,6 +17,11 @@ final class AppModel {
     private(set) var webExtensionEnabled: Bool? = nil
     private(set) var isCompiling = false
     private(set) var isUpdating = false
+    /// Where getting rules into Safari has got, nil when there's nothing in progress. Safari only
+    /// blocks with the new rules once every blocker has loaded, which takes several seconds.
+    private(set) var rulesProgress: RulesProgress?
+    /// Set for a few seconds after Safari took new rules: pages already open keep the old ones.
+    private(set) var rulesJustLoaded = false
 
     // Navigation, kept here so any screen can drive it.
     var screen: Screen = .protection
@@ -39,6 +44,8 @@ final class AppModel {
     }
 
     @ObservationIgnored private var observer: DarwinNotification.Observer?
+    @ObservationIgnored private var loadsRunning = 0
+    @ObservationIgnored private var loadedNote: Task<Void, Never>?
     @ObservationIgnored private var applyTask: Task<Void, Never>?
     /// When the files behind `state` and `stats` were last read. Every settings change is
     /// announced to all processes, this one included, so most notifications need no reading.
@@ -57,12 +64,40 @@ final class AppModel {
     func start() async {
         // First launch: nothing is blocked until the bundled lists are converted.
         isCompiling = !RuleSection.allCases.allSatisfy { FileManager.default.fileExists(atPath: $0.rulesURL.path) }
-        await FilterUpdater.prepare()
+        await loadingRules { await FilterUpdater.prepare(progress: $0) }
         isCompiling = false
         reloadFromDisk()
         await refreshSafariStatus()
-        await FilterUpdater.updateIfStale()
+        await loadingRules { await FilterUpdater.updateIfStale(progress: $0) }
         reloadFromDisk()
+    }
+
+    /// Runs `work` and shows its progress. Settings changes, launch and updates can overlap: the
+    /// status clears when the last one ends, and says the rules are in only if one loaded any.
+    func loadingRules(_ work: (@escaping RulesProgressHandler) async -> Void) async {
+        #if DEBUG && os(macOS)
+        // Snapshots show demo states; real reloads would replace them mid-capture.
+        if Snapshot.isActive { await work { _ in }; return }
+        #endif
+        loadsRunning += 1
+        await work { [weak self] step in await self?.show(step) }
+        loadsRunning -= 1
+        guard loadsRunning == 0, let last = rulesProgress else { return }
+        rulesProgress = nil
+        guard case .loading = last else { return }
+        rulesJustLoaded = true
+        loadedNote?.cancel()
+        loadedNote = Task {
+            try? await Task.sleep(for: .seconds(6))
+            guard !Task.isCancelled else { return }
+            rulesJustLoaded = false
+        }
+    }
+
+    private func show(_ step: RulesProgress) {
+        loadedNote?.cancel()
+        rulesJustLoaded = false
+        rulesProgress = step
     }
 
     func reloadFromDisk() {
@@ -81,6 +116,12 @@ final class AppModel {
     }
 
     #if DEBUG
+    /// Snapshot tool only: pretend rules are on their way into Safari, or just got there.
+    func setDemoRulesProgress(_ step: RulesProgress?, justLoaded: Bool = false) {
+        rulesProgress = step
+        rulesJustLoaded = justLoaded
+    }
+
     /// Snapshot tool only: pretend Safari reported these states.
     func setDemoSafariStatus(blockers: [ContentBlocker: Bool], webExtension: Bool?) {
         blockersEnabledInSafari = blockers
@@ -126,7 +167,7 @@ final class AppModel {
                 // when its turn comes, so a run that started earlier can't win with older ones.
                 try? await Task.sleep(for: .milliseconds(250))
                 guard !Task.isCancelled else { return }
-                await RuleAssembler.apply()
+                await self.loadingRules { await RuleAssembler.apply(progress: $0) }
             }
         }
     }
@@ -136,7 +177,7 @@ final class AppModel {
     func updateFilters() async {
         guard !isUpdating else { return }
         isUpdating = true
-        await FilterUpdater.updateNow()
+        await loadingRules { _ = await FilterUpdater.updateNow(progress: $0) }
         reloadFromDisk()
         isUpdating = false
     }

@@ -132,18 +132,20 @@ public enum RuleAssembler {
     /// settings once it has its turn. Two runs that overlapped could finish out of order and
     /// record a signature for rules Safari never got, so later runs would skip the reload.
     @discardableResult
-    public static func apply(force: Bool = false) async -> [ContentBlocker] {
-        await apply(force: force) { await $0.reloadInSafari() }
+    public static func apply(force: Bool = false, progress: RulesProgressHandler? = nil) async -> [ContentBlocker] {
+        await apply(force: force, progress: progress) { await $0.reloadInSafari() }
     }
 
     /// `reload` asks Safari to load a blocker and says whether it did. Tests pass their own.
-    static func apply(force: Bool = false, reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
+    static func apply(force: Bool = false, progress: RulesProgressHandler? = nil,
+                      reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
         await gate.run {
-            await FileLock.withLock(lockURL) { await applyLatest(force: force, reload: reload) }
+            await FileLock.withLock(lockURL) { await applyLatest(force: force, progress: progress, reload: reload) }
         }
     }
 
-    private static func applyLatest(force: Bool, reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
+    private static func applyLatest(force: Bool, progress: RulesProgressHandler?,
+                                    reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
         let state = StateStore.load()
         var applied = (try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: signaturesURL))) ?? [:]
         var changed: [(ContentBlocker, String)] = []
@@ -162,12 +164,18 @@ public enum RuleAssembler {
         // Record a blocker as applied only after Safari took it, so an interrupted run (crash,
         // quit, suspended) or a refused reload is retried next time instead of leaving Safari
         // with stale rules.
+        guard !changed.isEmpty else { return [] }
+        await progress?(.loading(done: 0, of: changed.count))
         return await withTaskGroup(of: (ContentBlocker, String, Bool).self) { group in
             for (blocker, signature) in changed {
                 group.addTask { (blocker, signature, await reload(blocker)) }
             }
             var reloaded: [ContentBlocker] = []
-            for await (blocker, signature, ok) in group where ok {
+            var finished = 0
+            for await (blocker, signature, ok) in group {
+                finished += 1
+                await progress?(.loading(done: finished, of: changed.count))
+                guard ok else { continue }
                 reloaded.append(blocker)
                 applied[blocker.rawValue] = signature
                 if let data = try? JSONEncoder().encode(applied) { try? data.write(to: signaturesURL, options: .atomic) }

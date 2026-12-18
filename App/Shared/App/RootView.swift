@@ -43,7 +43,7 @@ struct RootView: View {
                 // macOS has no app-refresh tasks: check for stale filters every few hours while open.
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(6 * 3600))
-                    await FilterUpdater.updateIfStale()
+                    await model.loadingRules { await FilterUpdater.updateIfStale(progress: $0) }
                     model.reloadFromDisk()
                 }
                 #endif

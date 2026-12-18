@@ -29,7 +29,8 @@ public struct RuleCompiler: Sendable {
     /// A section's later siblings in the same category are recompiled too, since they skip
     /// whatever it already blocks.
     @discardableResult
-    public func compile(_ sections: Set<RuleSection> = Set(RuleSection.allCases)) async -> CompileStats {
+    public func compile(_ sections: Set<RuleSection> = Set(RuleSection.allCases),
+                        progress: RulesProgressHandler? = nil) async -> CompileStats {
         let targets = RuleSection.allCases.filter { section in
             sections.contains { $0 == section || ($0.category == section.category && $0.isBefore(section)) }
         }
@@ -37,8 +38,10 @@ public struct RuleCompiler: Sendable {
         // Taken before converting: a list that changes meanwhile leaves the section stale.
         let inputs = Dictionary(uniqueKeysWithValues: targets.map { ($0, store.fingerprint(of: $0)) })
 
+        await progress?(.converting(done: 0, of: targets.count))
         await withTaskGroup(of: (RuleSection, Int).self) { group in
             var pending = targets[...]
+            var converted = 0
             for _ in 0..<maxConcurrentConversions {
                 guard let section = pending.popFirst() else { break }
                 group.addTask { (section, compileSection(section)) }
@@ -48,6 +51,8 @@ public struct RuleCompiler: Sendable {
                 stats.inputs[section.rawValue] = inputs[section]
                 // Saved per section, so work already done survives if the app is stopped mid-compile.
                 stats.save()
+                converted += 1
+                await progress?(.converting(done: converted, of: targets.count))
                 if let next = pending.popFirst() {
                     group.addTask { (next, compileSection(next)) }
                 }
@@ -60,17 +65,21 @@ public struct RuleCompiler: Sendable {
         stats.compiledAt = Date()
         stats.save()
 
-        await RuleAssembler.apply()
+        await RuleAssembler.apply(progress: progress)
         return stats
     }
 
     /// Compiles the sections that are missing (first launch) or stale (new lists since their last
     /// compile), otherwise just applies current settings.
-    public func compileIfNeeded() async {
+    public func compileIfNeeded(progress: RulesProgressHandler? = nil) async {
         RuleAssembler.removeObsoleteFiles()
         store.removeObsoleteLists()
         let stale = staleSections()
-        if stale.isEmpty { await RuleAssembler.apply() } else { await compile(stale) }
+        if stale.isEmpty {
+            await RuleAssembler.apply(progress: progress)
+        } else {
+            await compile(stale, progress: progress)
+        }
     }
 
     /// Sections with no compiled rules, or compiled from other list files than there are now.

@@ -86,9 +86,54 @@ private struct MasterSection: View {
             .padding(.top, 6)
             BacklightMeter(level: model.backlight)
                 .padding(.top, 8)
+            RulesLoadingStatus(progress: model.rulesProgress, justLoaded: model.rulesJustLoaded)
+                .padding(.top, 14)
         }
         .frame(maxWidth: .infinity)
         .animation(.easeOut(duration: 0.25), value: model.isEnabled)
+    }
+}
+
+/// Says when Safari is still loading new rules, so nobody judges the blocking before it's in,
+/// then for a few seconds that it's done. Always takes its line, so nothing moves around it.
+private struct RulesLoadingStatus: View {
+    let progress: RulesProgress?
+    let justLoaded: Bool
+
+    private var text: String? {
+        switch progress {
+        case let .converting(done, total): "Converting lists, \(done) of \(total)"
+        case let .loading(done, total): "Loading rules into Safari, \(done) of \(total)"
+        case nil: justLoaded ? "Rules loaded. Reload open pages." : nil
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if progress != nil {
+                ProgressView().controlSize(.small)
+                    #if os(macOS)
+                    .scaleEffect(0.8)
+                    #endif
+            } else if justLoaded {
+                Image(systemName: "checkmark")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Keycap.accent)
+                    .accessibilityHidden(true)
+            }
+            if let text {
+                Text(text)
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .frame(height: 20)
+        .animation(KeyMotion.light, value: text)
+        .accessibilityElement(children: .combine)
     }
 }
 
