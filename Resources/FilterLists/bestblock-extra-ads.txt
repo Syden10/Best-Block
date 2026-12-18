@@ -34,3 +34,9 @@
 ||mineralt.io^
 ! La Nación: sidebar boxes that only hold (hidden) ad slots still show a striped placeholder.
 lanacion.com.ar##.sidebar__aside:not(:has(> :not(.ln-banner-container)))
+! El País (Uruguay): ad slots keep a fixed height when empty, and AdGuard's $generichide for the
+! site turns off the generic rules that would hide them. Every slot's id starts with elpais_1_epd_.
+elpais.com.uy##.Page-above
+elpais.com.uy##[id^="elpais_1_epd_"]
+elpais.com.uy##.HtmlModule:has(> [id^="elpais_1_epd_"])
+elpais.com.uy##.ListFull-items-item:has(> .HtmlModule > [id^="elpais_1_epd_"])
