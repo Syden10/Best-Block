@@ -19,10 +19,6 @@ struct HomeView: View {
                             KeysSection()
                         }
                     }
-                    Text("Safari applies the rules itself, so Best Block never sees the pages you visit.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.horizontal, 32)
                 .padding(.vertical, 36)

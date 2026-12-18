@@ -64,7 +64,7 @@ struct SettingsView: View {
                 Text("Checked once a day. Only lists that changed are downloaded, over an encrypted connection with no cookies or identifiers.")
             }
 
-            Section("Rules") {
+            Section {
                 ForEach(ContentBlocker.allCases) { blocker in
                     LabeledContent(blocker.displayName) {
                         Text(model.stats.rules(in: blocker).formatted()).monospacedDigit()
@@ -73,6 +73,10 @@ struct SettingsView: View {
                 LabeledContent("Total") {
                     Text(model.stats.totalRules.formatted()).monospacedDigit().fontWeight(.semibold)
                 }
+            } header: {
+                Text("Rules")
+            } footer: {
+                Text("Safari applies these rules itself, so Best Block never sees the pages you visit.")
             }
 
             Section {
