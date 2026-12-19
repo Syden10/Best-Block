@@ -30,7 +30,8 @@ enum RuleOptimizer {
 
         for raw in lines {
             let line = normalize(raw)
-            guard !line.isEmpty, line.first != "!", line.first != "[", seen.insert(line).inserted else { continue }
+            guard let first = line.utf8.first, first != UInt8(ascii: "!"), first != UInt8(ascii: "["),
+                  seen.insert(line).inserted else { continue }
             unique.append(line)
             if let domain = unconditionalDomain(line) { blocked.insert(domain) }
         }
@@ -38,7 +39,7 @@ enum RuleOptimizer {
         return unique.filter { line in
             if let domain = unconditionalDomain(line) {
                 // Keep unless another section blocks it, or a parent domain is blocked.
-                return !isCovered(domain, by: alreadyBlocked) && !isCovered(parent(of: domain), by: blocked)
+                return !isCovered(domain, by: alreadyBlocked) && !isCovered(domain.afterFirstDot, by: blocked)
             }
             guard let (domain, options) = domainRule(line), options.map(isOnlyNarrowing) ?? true else { return true }
             return !isCovered(domain, by: blocked)
@@ -56,32 +57,32 @@ enum RuleOptimizer {
     ///   rules ("followed by a separator" and "end of URL"), a plain prefix only one. `$all`
     ///   rules come from malware lists, where also matching longer URLs on a bad path is fine.
     private static func normalize(_ raw: Substring) -> Substring {
-        let line = raw.trimmingCharacters(in: .whitespaces)[...]
-        guard line.hasPrefix("||"), line.hasSuffix("^$all") else { return line }
+        let line = raw.trimmingLine
+        guard line.starts(withASCII: "||"), line.ends(withASCII: "^$all") else { return line }
         let rule = line.dropLast(4)
         let body = rule.dropFirst(2).dropLast()
-        if body.allSatisfy(isDomainCharacter) { return rule }
+        if body.isDomainName { return rule }
         if !body.contains(where: { "*|$^".contains($0) }) { return rule.dropLast() }
         return line
     }
 
     /// `||example.com^`: no path, no options. Blocks every request to the domain.
     private static func unconditionalDomain(_ line: Substring) -> Substring? {
-        guard line.hasPrefix("||"), line.hasSuffix("^") else { return nil }
+        guard line.starts(withASCII: "||"), line.ends(withASCII: "^") else { return nil }
         let domain = line.dropFirst(2).dropLast()
-        return domain.contains(".") && domain.allSatisfy(isDomainCharacter) ? domain : nil
+        return domain.hasByte(.dot) && domain.isDomainName ? domain : nil
     }
 
     /// A blocking rule anchored to a domain, `||domain…[$options]`: its domain and options.
     private static func domainRule(_ line: Substring) -> (Substring, Substring?)? {
-        guard line.hasPrefix("||") else { return nil }
+        guard line.starts(withASCII: "||") else { return nil }
         let body = line.dropFirst(2)
-        let domain = body.prefix(while: isDomainCharacter)
+        let domain = body.leadingDomain
         // The domain must end at a separator: `||ads.example.com` alone would also match
         // `ads.example.com.evil.net`.
-        guard domain.contains("."), let next = body.dropFirst(domain.count).first, "^/:?".contains(next)
+        guard domain.hasByte(.dot), let next = body[domain.endIndex...].first, "^/:?".contains(next)
         else { return nil }
-        let options = body.lastIndex(of: "$").map { body[body.index(after: $0)...] }
+        let options = body.utf8.lastIndex(of: UInt8(ascii: "$")).map { body[body.utf8.index(after: $0)...] }
         return (domain, options)
     }
 
@@ -92,19 +93,10 @@ enum RuleOptimizer {
     /// Whether `domain` or one of its parents (never a bare TLD) is in `blocked`.
     private static func isCovered(_ domain: Substring, by blocked: Set<Substring>) -> Bool {
         var candidate = domain
-        while candidate.contains(".") {
+        while candidate.hasByte(.dot) {
             if blocked.contains(candidate) { return true }
-            candidate = parent(of: candidate)
+            candidate = candidate.afterFirstDot
         }
         return false
-    }
-
-    private static func parent(of domain: Substring) -> Substring {
-        guard let dot = domain.firstIndex(of: ".") else { return "" }
-        return domain[domain.index(after: dot)...]
-    }
-
-    private static func isDomainCharacter(_ c: Character) -> Bool {
-        c.isASCII && (c.isLetter || c.isNumber || c == "." || c == "-" || c == "_")
     }
 }

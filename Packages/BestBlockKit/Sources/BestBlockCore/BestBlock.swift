@@ -28,13 +28,19 @@ public enum BestBlock {
             try? FileManager.default.createDirectory(at: override, withIntermediateDirectories: true)
             return override
         }
+        return sharedContainer
+    }
+
+    /// Looked up once per process: every rule, list and settings path starts here, many times per
+    /// settings change, and each lookup is a call into the system.
+    private static let sharedContainer: URL = {
         if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) {
             return url
         }
         let fallback = FileManager.default.temporaryDirectory.appendingPathComponent("BestBlockContainer", isDirectory: true)
         try? FileManager.default.createDirectory(at: fallback, withIntermediateDirectories: true)
         return fallback
-    }
+    }()
 
     /// Lets tests point the shared container at a scratch directory.
     nonisolated(unsafe) public static var containerOverride: URL?

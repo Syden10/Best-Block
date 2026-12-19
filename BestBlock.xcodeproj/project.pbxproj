@@ -15,6 +15,7 @@
 		0E7AF5A021D149682FB07328 /* SitesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5293D09047C10DA9FD970B /* SitesView.swift */; };
 		11B4E740DB346A2E563E9337 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207C1FD2F4B6DAA64DB6BED4 /* Snapshot.swift */; };
 		13C6D861006D95D3B228B488 /* BestBlockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24DCF1051E68615DC97AEB88 /* BestBlockApp.swift */; };
+		15AF72A5D01EA5CEF07BC2E3 /* SetupItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9075F3D621A54E4CAA097F70 /* SetupItem.swift */; };
 		18FAD6739B58F8BAD2BFF438 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C418892635E4E36E13660E98 /* SettingsView.swift */; };
 		1A0A47052C014B7AD46F47DE /* BlockerAds.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 76DD9DA488F3910B44122C3F /* BlockerAds.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1AD8336B582E7EA263685606 /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = 8FEFC4B349644EEE5DA41C68 /* _locales */; };
@@ -49,6 +50,7 @@
 		6DA77CBC92CF86F02F55C45B /* BlockerPrivacy.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF4E5F9389E4C41C570C54FF /* BlockerPrivacy.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		71A1EBE111E368DF14A0F37E /* FilterLists in Resources */ = {isa = PBXBuildFile; fileRef = 703628EFD4ADBC96A82F75BB /* FilterLists */; };
 		7495F1E4C550602CA658101E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 26E534D3A5437F80E21F8FFF /* PrivacyInfo.xcprivacy */; };
+		76651CFB9FCB2C2C991D2AA0 /* SetupItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9075F3D621A54E4CAA097F70 /* SetupItem.swift */; };
 		76A6ECAB369AF11F5479BB20 /* SiteDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9C70BBDB20BE52E9A90BF9 /* SiteDetailView.swift */; };
 		78AAAEBAEB80B6A2A4EC5BCC /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B32C2A7F1BA787C63CB8DF7 /* SetupView.swift */; };
 		793C6689269622BF4DBE5883 /* ContentBlockerRequestHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B175A54470B5F900D3F4EB /* ContentBlockerRequestHandler.swift */; };
@@ -247,6 +249,7 @@
 		889EC359574FAD94BC77C6BC /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		8F71D2E2BF7D9BEEFBD70E59 /* BestBlockKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BestBlockKit; path = Packages/BestBlockKit; sourceTree = SOURCE_ROOT; };
 		8FEFC4B349644EEE5DA41C68 /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = _locales; path = Extensions/WebExtension/Resources/_locales; sourceTree = SOURCE_ROOT; };
+		9075F3D621A54E4CAA097F70 /* SetupItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupItem.swift; sourceTree = "<group>"; };
 		915426C8BC384C918B8EF6ED /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		918C6457170BA0E808CEA933 /* FullScreenMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenMenu.swift; sourceTree = "<group>"; };
 		920EDAC2022ED90AFD732A68 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -508,6 +511,7 @@
 				6F0B28EC5049B88E8C302F6D /* AppModel.swift */,
 				79FC3542297E26A60D95179F /* AppModel+Backlight.swift */,
 				2CE1A2D5F5E1D240FA8156F6 /* SafariSettings.swift */,
+				9075F3D621A54E4CAA097F70 /* SetupItem.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1042,6 +1046,7 @@
 				9E3E01F6A785DBE61E3FE809 /* Screen.swift in Sources */,
 				BC9266B99A1B60CC61B0E1E6 /* ScreenTabs.swift in Sources */,
 				7D26B32307646B88D15BFB8F /* SettingsView.swift in Sources */,
+				76651CFB9FCB2C2C991D2AA0 /* SetupItem.swift in Sources */,
 				78AAAEBAEB80B6A2A4EC5BCC /* SetupView.swift in Sources */,
 				948FB1CD81E9B1A040C84EF0 /* SiteDetailView.swift in Sources */,
 				261A49038C3584DADE425AFA /* SitesView.swift in Sources */,
@@ -1098,6 +1103,7 @@
 				30E88CBEEAF9B08055227E0E /* Screen.swift in Sources */,
 				BCDF35C061D494122E61026E /* ScreenTabs.swift in Sources */,
 				18FAD6739B58F8BAD2BFF438 /* SettingsView.swift in Sources */,
+				15AF72A5D01EA5CEF07BC2E3 /* SetupItem.swift in Sources */,
 				43CCF64E27B06E729A471E01 /* SetupView.swift in Sources */,
 				76A6ECAB369AF11F5479BB20 /* SiteDetailView.swift in Sources */,
 				0E7AF5A021D149682FB07328 /* SitesView.swift in Sources */,

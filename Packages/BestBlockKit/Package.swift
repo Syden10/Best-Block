@@ -7,7 +7,8 @@ let package = Package(
     products: [
         // Lightweight: settings, site rules, blocker identifiers. Safe to link from every extension.
         .library(name: "BestBlockCore", targets: ["BestBlockCore"]),
-        // Heavy: filter download + conversion (AdGuard SafariConverterLib). Host app + web-extension handlers.
+        // Heavy: filter download + conversion (AdGuard SafariConverterLib). Host app only: too big
+        // for an extension's memory limit.
         .library(name: "BestBlockKit", targets: ["BestBlockKit"]),
     ],
     dependencies: [
