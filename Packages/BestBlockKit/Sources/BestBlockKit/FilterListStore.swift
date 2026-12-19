@@ -68,10 +68,16 @@ public struct FilterListStore: Sendable {
                     if let previousETag, ListFile.exists(destination) {
                         request.setValue(previousETag, forHTTPHeaderField: "If-None-Match")
                     }
-                    guard let (data, response) = try? await session.data(for: request),
-                          let http = response as? HTTPURLResponse
-                    else { return (source, previousETag, false, false) }
+                    let download: Download
+                    do { download = try await Self.download(request, session: session) } catch {
+                        return (source, previousETag, false, false)
+                    }
+                    let http = download.response
                     guard http.statusCode == 200 else { return (source, previousETag, false, http.statusCode == 304) }
+                    guard let data = download.body else {
+                        Self.log.error("Rejected \(source.file, privacy: .public): over \(ListValidator.maxListSize) bytes")
+                        return (source, previousETag, false, true)
+                    }
                     let etag = http.value(forHTTPHeaderField: "ETag")
                     let current = ListFile.read(destination)
                     guard current != data else { return (source, etag, false, true) }
@@ -94,6 +100,42 @@ public struct FilterListStore: Sendable {
 
         if let data = try? JSONEncoder().encode(etags) { try? data.write(to: etagsURL, options: .atomic) }
         return result
+    }
+
+    private struct Download {
+        var response: HTTPURLResponse
+        /// The list, or nil when the status isn't 200 or the body was over `ListValidator.maxListSize`.
+        var body: Data?
+    }
+
+    /// Fetches `request`, reading at most `ListValidator.maxListSize` bytes of the body: a list
+    /// server that sent gigabytes (hacked, or a broken mirror) would otherwise fill the app's
+    /// memory before the size could be checked, and iOS ends an app that uses too much.
+    private static func download(_ request: URLRequest, session: URLSession) async throws -> Download {
+        let (bytes, response) = try await session.bytes(for: request)
+        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+        let limit = ListValidator.maxListSize
+        guard http.statusCode == 200, http.expectedContentLength <= limit else {
+            bytes.task.cancel()
+            return Download(response: http, body: nil)
+        }
+        var body = Data(capacity: max(0, Int(http.expectedContentLength)))
+        // Bytes arrive one at a time; appending them to `body` in chunks keeps that cheap.
+        let chunkSize = 64 * 1024
+        var chunk = [UInt8]()
+        chunk.reserveCapacity(chunkSize)
+        for try await byte in bytes {
+            chunk.append(byte)
+            guard chunk.count == chunkSize else { continue }
+            body.append(contentsOf: chunk)
+            chunk.removeAll(keepingCapacity: true)
+            if body.count > limit {
+                bytes.task.cancel()
+                return Download(response: http, body: nil)
+            }
+        }
+        body.append(contentsOf: chunk)
+        return Download(response: http, body: body.count <= limit ? body : nil)
     }
 
     /// Identifies the list files a section compiles from right now (downloaded and bundled copies,
@@ -139,33 +181,11 @@ public struct FilterListStore: Sendable {
         config.urlCredentialStorage = nil
         config.httpAdditionalHeaders = ["User-Agent": "BestBlock"]
         config.waitsForConnectivity = false
+        // Updates run one at a time (`FilterUpdater`): a server that trickles bytes must not hold
+        // the queue for the default of 7 days. The largest list takes seconds on a slow network.
+        config.timeoutIntervalForResource = 180
         return URLSession(configuration: config)
     }()
 
     private static let log = Logger(subsystem: BestBlock.bundlePrefix, category: "FilterListStore")
-}
-
-/// Filter lists are stored LZFSE-compressed as `<file>.lzfse`: about 30% of their size, and
-/// decompressing a 3 MB list takes under 10 ms. Plain files are read too, so Best Block's own
-/// small lists can ship uncompressed and stay easy to edit.
-enum ListFile {
-    static func compressedURL(_ url: URL) -> URL { url.appendingPathExtension("lzfse") }
-
-    static func exists(_ url: URL) -> Bool {
-        FileManager.default.fileExists(atPath: compressedURL(url).path)
-    }
-
-    /// Contents of `url`, from its compressed copy if there is one.
-    static func read(_ url: URL) -> Data? {
-        if let packed = try? Data(contentsOf: compressedURL(url), options: .mappedIfSafe) {
-            return try? (packed as NSData).decompressed(using: .lzfse) as Data
-        }
-        return try? Data(contentsOf: url)
-    }
-
-    /// Writes `data` compressed, next to where a plain `url` would be.
-    static func write(_ data: Data, to url: URL) throws {
-        let packed = try (data as NSData).compressed(using: .lzfse) as Data
-        try packed.write(to: compressedURL(url), options: .atomic)
-    }
 }

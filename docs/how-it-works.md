@@ -40,7 +40,9 @@ instead of two. That cut 435k rules to ~340k with the same coverage.
 ## Updates and privacy
 
 Filter lists are the only network traffic: HTTPS only, ephemeral session (no cookies, cache or
-credentials), ETags so unchanged lists aren't downloaded again.
+credentials), ETags so unchanged lists aren't downloaded again. A download stops at 32 MB (the
+largest list is about 4 MB) and after 3 minutes, so a misbehaving server can neither fill the
+app's memory nor hold up later updates.
 
 A download is checked before it's used (`ListValidator`): it's rejected, and the current copy
 kept, if it isn't a filter list, has a rule that blocks, hides or allows everything on every site

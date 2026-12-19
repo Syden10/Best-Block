@@ -35,6 +35,11 @@ enum ListValidator {
     struct Counts: Equatable {
         var rules = 0
         var exceptions = 0
+
+        mutating func add(_ line: Substring) {
+            rules += 1
+            if line.starts(withASCII: "@@") { exceptions += 1 }
+        }
     }
 
     /// Largest list accepted (the biggest real list is ~4 MB).
@@ -55,7 +60,8 @@ enum ListValidator {
         case .success(let counts): new = counts
         }
 
-        let old = baselines.compactMap { String(data: $0, encoding: .utf8) }.map { (try? scan($0).get()) ?? Counts() }
+        // Baselines are trusted copies: they only need counting.
+        let old = baselines.compactMap { String(data: $0, encoding: .utf8) }.map(count)
         guard !old.isEmpty else { return nil }
         let problems = old.map { changeProblem(from: $0, to: new) }
         return problems.contains(nil) ? nil : problems.first!
@@ -64,14 +70,23 @@ enum ListValidator {
     /// Counts rules, stopping at the first rule that applies to every site.
     static func scan(_ text: String) -> Result<Counts, Problem> {
         var counts = Counts()
-        for raw in text.split(whereSeparator: \.isNewline) {
-            let line = raw.trimmingCharacters(in: .whitespaces)[...]
-            guard let first = line.first, first != "!", first != "[", !line.hasPrefix("# ") else { continue }
-            counts.rules += 1
-            if line.hasPrefix("@@") { counts.exceptions += 1 }
+        for line in rules(in: text) {
+            counts.add(line)
             if isBroad(line) { return .failure(.broadRule(String(line.prefix(200)))) }
         }
         return .success(counts)
+    }
+
+    static func count(_ text: String) -> Counts {
+        rules(in: text).reduce(into: Counts()) { $0.add($1) }
+    }
+
+    /// Rule lines: comments, headers and blank lines left out.
+    private static func rules(in text: String) -> some Sequence<Substring> {
+        text.split(whereSeparator: \.isNewline).lazy.map(\.trimmingLine).filter { line in
+            guard let first = line.utf8.first else { return false }
+            return first != UInt8(ascii: "!") && first != UInt8(ascii: "[") && !line.starts(withASCII: "# ")
+        }
     }
 
     /// Lists change a little every day. Halving, doubling, or a flood of exceptions means the
@@ -90,7 +105,7 @@ enum ListValidator {
 
     /// Whether `line` blocks, hides or allows everything, on every site.
     static func isBroad(_ line: Substring) -> Bool {
-        if let cosmetic = cosmeticParts(line) {
+        if line.hasByte(UInt8(ascii: "#")), let cosmetic = cosmeticParts(line) {
             // Element hiding (and CSS injection) on every site, aimed at the whole page.
             guard cosmetic.domains.isEmpty, ["##", "#?#", "#$#"].contains(cosmetic.marker) else { return false }
             let selector = cosmetic.body.prefix { $0 != "{" }
@@ -101,11 +116,14 @@ enum ListValidator {
             }
         }
 
-        let body = line.hasPrefix("@@") ? line.dropFirst(2) : line
+        let body = line.starts(withASCII: "@@") ? line.dropFirst(2) : line
+        // Most rules name a host (`||ads.example.com^…`): never every site. Checked first, as the
+        // general checks below are far slower and every line of every download goes through here.
+        if body.starts(withASCII: "||"), body.dropFirst(2).leadingDomain.hasByte(.dot) { return false }
         let (pattern, options) = splitOptions(body)
         if options.contains(where: scopingOptions.contains) { return false }
 
-        if pattern.count > 2, pattern.hasPrefix("/"), pattern.hasSuffix("/") {
+        if pattern.utf8.count > 2, pattern.hasPrefix("/"), pattern.hasSuffix("/") {
             // A regular expression: broad if almost nothing is left once "any URL" parts go.
             var core = String(pattern.dropFirst().dropLast())
             for token in [#"\/"#, ".*", ".+", "https?", "http", "^", "$", ":", "|", "/", "?", "."] {

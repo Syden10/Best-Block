@@ -74,7 +74,7 @@ a second copy of the Mac app shows up as duplicate extensions in Safari.
 - **No network traffic except filter-list downloads**: HTTPS only, ephemeral session, no
   identifiers. No analytics, favicons or remote assets.
 - **Filter lists**: third-party lists are stored LZFSE-compressed (`ListFile` in
-  `FilterListStore.swift`), both bundled and downloaded. Our own `bestblock-extra-*.txt` stay plain.
+  `ListFile.swift`), both bundled and downloaded. Our own `bestblock-extra-*.txt` stay plain.
   Add or refresh third-party lists only with `Scripts/fetch-filter-lists.sh`.
 - **Downloaded lists are untrusted input.** `ListValidator` rejects a download that has a rule
   applying to every site, or whose rule count halves, more than doubles, or whose exceptions
