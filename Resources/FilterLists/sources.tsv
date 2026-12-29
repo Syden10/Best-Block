@@ -10,7 +10,8 @@ ads	easylist.txt	https://easylist-downloads.adblockplus.org/easylist.txt
 ads	peter-lowe.txt	https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&mimetype=plaintext
 ads	adguard-spanish-portuguese.txt	https://filters.adtidy.org/extension/safari/filters/9_optimized.txt	es,pt
 ads	bestblock-extra-ads.txt	bundled
-annoyances	adguard-cookies.txt	https://filters.adtidy.org/extension/safari/filters/18_optimized.txt
+cookies	adguard-cookies.txt	https://filters.adtidy.org/extension/safari/filters/18_optimized.txt
+cookies	bestblock-extra-cookies.txt	bundled
 annoyances	adguard-popups.txt	https://filters.adtidy.org/extension/safari/filters/19_optimized.txt
 annoyances	adguard-app-banners.txt	https://filters.adtidy.org/extension/safari/filters/20_optimized.txt
 annoyances	adguard-other-annoyances.txt	https://filters.adtidy.org/extension/safari/filters/21_optimized.txt

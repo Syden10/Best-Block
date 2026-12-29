@@ -1,0 +1,6 @@
+! Title: Best Block extra cookie notice rules
+! Teamtailor career sites, on companies' own domains, can lock scrolling while their notice is
+! open. Safari can't undo that, so the notice is left visible (see CookieRules.swift).
+#@#dialog[data-controller="common--cookies--alert"]
+! Saves the answer to that notice; AdGuard blocks /cookie-policy/* everywhere.
+@@/cookie-policy/accept$xmlhttprequest,~third-party

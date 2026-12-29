@@ -56,6 +56,8 @@ a second copy of the Mac app shows up as duplicate extensions in Safari.
   than dropping rules.
 - **Section order matters.** A per-site exception is an `ignore-previous-rules` rule placed after
   the last section of its category, so it only cancels earlier rules of the same blocker.
+- **`cookies` stays the first section of its blocker.** Its last rule stops hiding things on sites
+  that lock scrolling (`CookieRules`); any section before it would be cancelled there too.
 - **Settings changes go through `StateStore.update`** (cross-process file lock). There is no
   `save`: the app and the toolbar popup run in different processes and would lose each other's changes.
 - **`RuleAssembler.apply` and filter updates run one at a time.** `apply` takes a `SerialGate`
