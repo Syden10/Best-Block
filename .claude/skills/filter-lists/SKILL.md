@@ -8,7 +8,7 @@ description: Refresh Best Block's bundled filter lists, or add, remove or move a
 Lists are declared in `Resources/FilterLists/sources.tsv` (tab-separated):
 `section  file  url|bundled  [languages]`.
 
-- **section** (`RuleSection`): `ads`, `annoyances`, `trackers`, `trackersExtra`, `malware`.
+- **section** (`RuleSection`): `cookies`, `ads`, `annoyances`, `trackers`, `trackersExtra`, `malware`.
   It decides the content blocker (`RuleSection.blocker`) and the per-site switch.
 - **file**: logical name ending in `.txt`. Third-party lists are stored as `<file>.lzfse`.
 - **url**: must be HTTPS. `bundled` = Best Block's own list, kept as plain `<file>` and never downloaded.
@@ -48,5 +48,9 @@ Delete its line and its `.lzfse`. Installed apps clean up their downloaded copy 
 
 ## Our own rules
 
-`bestblock-extra-{ads,annoyances,privacy}.txt` are plain text in AdGuard syntax. Edit them
+`bestblock-extra-{cookies,ads,annoyances,privacy}.txt` are plain text in AdGuard syntax. Edit them
 directly; they're bundled only (never downloaded), so changes ship with the next app version.
+
+Page frozen because a hidden cookie notice locked scrolling? Leave the notice visible there: add
+`site.com#$#body { overflow: auto !important; }` to `bestblock-extra-cookies.txt` (`CookieRules`
+turns it into an exception), or `#@#selector` to stop hiding a notice on every site.

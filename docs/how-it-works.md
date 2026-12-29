@@ -15,7 +15,7 @@ serves its enabled sections in order:
 
 | Blocker | Sections | Rules (Dec 2026) |
 |---|---|---|
-| Ads | ads (AdGuard Base + Mobile, EasyList, Peter Lowe; AdGuard Spanish/Portuguese for those languages), annoyances (AdGuard Annoyances, anti-adblock warnings) | ~103k |
+| Ads | cookies (AdGuard Cookie Notices), ads (AdGuard Base + Mobile, EasyList, Peter Lowe; AdGuard Spanish/Portuguese for those languages), annoyances (the other AdGuard Annoyances lists, anti-adblock warnings) | ~110k |
 | Privacy | trackers (AdGuard Tracking Protection) | ~120k |
 | Security | trackersExtra (EasyPrivacy, minus what AdGuard Tracking already blocks), malware (URLhaus, Phishing, uBO Badware, Dandelion Sprout) | ~117k |
 
@@ -36,6 +36,24 @@ all blockers at once and doesn't affect web extensions.
 `RuleOptimizer` drops duplicates and rules already covered by a domain-wide block (on the same or
 a parent domain), and rewrites malware `$all` rules into the form that converts to one Safari rule
 instead of two. That cut 435k rules to ~340k with the same coverage.
+
+### Cookie notices that lock scrolling
+
+Many sites stop the page from scrolling while their cookie notice is open. AdGuard's list hides the
+notice and then undoes the lock with a style or a script. Safari's content blockers can only block
+and hide, so those rules are lost in conversion and the page would stay frozen. `CookieRules`
+changes the cookie list first:
+
+- Where the list blocks a consent service (Didomi, Sourcepoint, …) everywhere but allows it on a
+  site that needs such a style or script, it stays blocked there: no notice, no lock. A site may
+  hold back things that wait for consent, such as embedded videos.
+- Every other site with an unlock rule keeps its notice, to be answered once. This is a single
+  exception at the end of the `cookies` section, which comes first in its blocker so that the
+  exception doesn't bring back the site's ads. A second exception lets the site's own background
+  requests past the cookie rules, which would otherwise block some that save the answer.
+
+Teamtailor career sites use companies' own domains, so `bestblock-extra-cookies.txt` leaves their
+notice visible everywhere. Sites that lock but have no unlock rule in the list can still freeze.
 
 ## Updates and privacy
 

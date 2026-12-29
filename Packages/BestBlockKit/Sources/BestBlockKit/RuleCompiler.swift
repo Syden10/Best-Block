@@ -110,7 +110,14 @@ public struct RuleCompiler: Sendable {
     }
 
     private func lines(of section: RuleSection) -> [Substring] {
-        store.sources(for: section).flatMap { store.text(of: $0).split(whereSeparator: \.isNewline) }
+        let own = store.sources(for: section).flatMap { store.text(of: $0).split(whereSeparator: \.isNewline) }
+        switch section {
+        case .cookies: return CookieRules.adapt(own)
+        // Cookie lists also allow things the ad and annoyance lists block. Their own section comes
+        // first, where an exception can't reach those rules, so repeat the exceptions here.
+        case .annoyances: return own + CookieRules.exceptions(in: lines(of: .cookies))
+        default: return own
+        }
     }
 
     /// Lists grow over time. If a blocker's sections add up to more than Safari accepts, drop
