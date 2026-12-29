@@ -104,6 +104,7 @@ first.
 
 For an iPhone or iPad, `Scripts/block-test.sh --wifi` serves the page on the local network and
 prints the address to open there. The device has to be on the same Wi-Fi as the Mac.
+That page is plain HTTP, so if Safari there refuses it, turn off its HTTPS-only setting while you test.
 
 Safari answers `reloadContentBlocker` once it has the JSON, then compiles it: a few seconds for
 the large lists. The app counts that down from the largest blocker's size
