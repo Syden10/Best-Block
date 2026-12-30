@@ -3,8 +3,9 @@ import UIKit
 #endif
 
 /// Keeps work running after the user leaves the app. iOS suspends an app a few seconds after it
-/// goes to the background: a settings change that was still reloading Safari's blockers would stop
-/// halfway, and Safari would keep the old rules until the app was opened again.
+/// goes to the background: a settings change or an update that was still loading rules would stop
+/// halfway, and Safari would keep the old rules until the app was opened again. The Mac doesn't
+/// suspend apps, so there the work just runs.
 @MainActor
 enum BackgroundTime {
     static func run(_ name: String, _ body: () async -> Void) async {

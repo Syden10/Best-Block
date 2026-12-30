@@ -105,7 +105,13 @@ enum Snapshot {
             model.set(.privacy, on: true)
             model.set(.youtube, on: true)
 
-            // Rules on their way into Safari, then just loaded.
+            // First launch, then an update: downloading, converting, on its way into Safari, loaded.
+            model.setDemoRulesProgress(.converting(done: 2, of: 7), updating: true, firstLaunch: true)
+            await capture("protection-first-launch-\(suffix)")
+            model.setDemoRulesProgress(nil, checking: true)
+            await capture("protection-checking-\(suffix)")
+            model.setDemoRulesProgress(.converting(done: 2, of: 7), updating: true)
+            await capture("protection-converting-\(suffix)")
             model.setDemoRulesProgress(.loading(done: 1, of: 3))
             await capture("protection-loading-\(suffix)")
             model.setDemoRulesProgress(.compiling(seconds: 12))

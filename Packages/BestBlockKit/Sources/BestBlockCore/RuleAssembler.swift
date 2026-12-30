@@ -128,9 +128,11 @@ public enum RuleAssembler {
     /// Writes the output of every blocker whose inputs changed and reloads it in Safari.
     /// Returns the blockers that were reloaded.
     ///
-    /// Runs one at a time, in this process and across the app and its extensions, and reads the
-    /// settings once it has its turn. Two runs that overlapped could finish out of order and
-    /// record a signature for rules Safari never got, so later runs would skip the reload.
+    /// Runs one at a time in this process, and reads the settings once it has its turn. Across the
+    /// app and its extensions a file lock covers writing the rules and recording the result, but not
+    /// Safari's reloads in between: they take 10 s or more on an iPhone, and iOS kills an app that is
+    /// suspended while it holds a lock in the shared container (0xdead10cc). `load` handles another
+    /// process writing newer rules meanwhile.
     @discardableResult
     public static func apply(force: Bool = false, progress: RulesProgressHandler? = nil) async -> [ContentBlocker] {
         await apply(force: force, progress: progress) { await $0.reloadInSafari() }
@@ -140,24 +142,74 @@ public enum RuleAssembler {
     static func apply(force: Bool = false, progress: RulesProgressHandler? = nil,
                       reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
         await gate.run {
-            await FileLock.withLock(lockURL) { await applyLatest(force: force, progress: progress, reload: reload) }
+            await applyLatest(force: force, progress: progress, reload: reload)
         }
+    }
+
+    /// Rules written for a blocker, on their way into Safari.
+    private struct Output {
+        var blocker: ContentBlocker
+        var signature: String
+        /// The file as written: a different one there later came from another process.
+        var version: FileVersion?
+    }
+
+    /// Every write replaces the file, so a new one has another inode, or the same one reused later.
+    private struct FileVersion: Equatable {
+        var inode: UInt64
+        var modified: Date?
+
+        init?(_ url: URL) {
+            guard let values = try? FileManager.default.attributesOfItem(atPath: url.path),
+                  let inode = values[.systemFileNumber] as? UInt64 else { return nil }
+            self.inode = inode
+            modified = values[.modificationDate] as? Date
+        }
+    }
+
+    private static func appliedSignatures() -> [String: String] {
+        (try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: signaturesURL))) ?? [:]
+    }
+
+    /// Writes the output of each blocker whose inputs changed. Call with the lock held.
+    private static func writeChanged(force: Bool) -> [Output] {
+        let state = StateStore.load()
+        let applied = appliedSignatures()
+        return ContentBlocker.allCases.compactMap { blocker in
+            let signature = signature(for: blocker, state: state)
+            guard force || applied[blocker.rawValue] != signature
+                    || !FileManager.default.fileExists(atPath: blocker.activeRulesURL.path)
+            else { return nil }
+            do { try writeActiveJSON(for: blocker, state: state) } catch { return nil }
+            return Output(blocker: blocker, signature: signature, version: FileVersion(blocker.activeRulesURL))
+        }
+    }
+
+    /// Reloads one blocker and records it as applied. If another process wrote newer rules while
+    /// Safari was loading these, the two reloads may have ended in either order: load once more, so
+    /// Safari ends up with the newest, and leave recording them to the process that wrote them.
+    private static func load(_ output: Output, reload: @Sendable (ContentBlocker) async -> Bool) async -> Bool {
+        var version = output.version
+        while await reload(output.blocker) {
+            let isLatest = await FileLock.withLockPolling(lockURL) {
+                let current = FileVersion(output.blocker.activeRulesURL)
+                defer { version = current }
+                guard current == version else { return false }
+                if current == output.version {
+                    var applied = appliedSignatures()
+                    applied[output.blocker.rawValue] = output.signature
+                    if let data = try? JSONEncoder().encode(applied) { try? data.write(to: signaturesURL, options: .atomic) }
+                }
+                return true
+            }
+            if isLatest { return true }
+        }
+        return false
     }
 
     private static func applyLatest(force: Bool, progress: RulesProgressHandler?,
                                     reload: @escaping @Sendable (ContentBlocker) async -> Bool) async -> [ContentBlocker] {
-        let state = StateStore.load()
-        var applied = (try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: signaturesURL))) ?? [:]
-        var changed: [(ContentBlocker, String)] = []
-
-        for blocker in ContentBlocker.allCases {
-            let signature = signature(for: blocker, state: state)
-            guard force || applied[blocker.rawValue] != signature
-                    || !FileManager.default.fileExists(atPath: blocker.activeRulesURL.path)
-            else { continue }
-            do { try writeActiveJSON(for: blocker, state: state) } catch { continue }
-            changed.append((blocker, signature))
-        }
+        let changed = await FileLock.withLockPolling(lockURL) { writeChanged(force: force) }
 
         // All at once: each reload costs Safari a few seconds even for a one-rule list, so one
         // after another made a change take several times longer to show up.
@@ -166,18 +218,16 @@ public enum RuleAssembler {
         // with stale rules.
         guard !changed.isEmpty else { return [] }
         await progress?(.loading(done: 0, of: changed.count))
-        return await withTaskGroup(of: (ContentBlocker, String, Bool).self) { group in
-            for (blocker, signature) in changed {
-                group.addTask { (blocker, signature, await reload(blocker)) }
+        return await withTaskGroup(of: (ContentBlocker, Bool).self) { group in
+            for output in changed {
+                group.addTask { (output.blocker, await load(output, reload: reload)) }
             }
             var reloaded: [ContentBlocker] = []
             // Counts only the blockers Safari took: one it refused keeps its old rules, so the
             // count never reaches the total and the app doesn't say the rules are in.
-            for await (blocker, signature, ok) in group where ok {
+            for await (blocker, ok) in group where ok {
                 reloaded.append(blocker)
                 await progress?(.loading(done: reloaded.count, of: changed.count))
-                applied[blocker.rawValue] = signature
-                if let data = try? JSONEncoder().encode(applied) { try? data.write(to: signaturesURL, options: .atomic) }
             }
             if !reloaded.isEmpty {
                 let bytes = reloaded.map { blocker in

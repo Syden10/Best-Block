@@ -4,6 +4,9 @@ import Foundation
 /// Converting is the app's own work; loading is Safari compiling each blocker, which takes
 /// seconds per blocker and is when the rules actually start to block.
 public enum RulesProgress: Sendable, Equatable {
+    /// Asking the list servers for newer lists. `checked` always follows, whatever they answered.
+    case checking
+    case checked
     case converting(done: Int, of: Int)
     case loading(done: Int, of: Int)
     /// Safari answers a reload once it has the JSON, then compiles it: a 16 MB list answers in

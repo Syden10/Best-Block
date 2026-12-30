@@ -40,12 +40,7 @@ struct RootView: View {
                 #if os(iOS)
                 await BackgroundRefresh.schedule()
                 #else
-                // macOS has no app-refresh tasks: check for stale filters every few hours while open.
-                while !Task.isCancelled {
-                    try? await Task.sleep(for: .seconds(6 * 3600))
-                    await model.loadingRules { await FilterUpdater.updateIfStale(progress: $0) }
-                    model.reloadFromDisk()
-                }
+                model.keepFiltersFresh()
                 #endif
             }
             .onChange(of: scenePhase) { _, phase in

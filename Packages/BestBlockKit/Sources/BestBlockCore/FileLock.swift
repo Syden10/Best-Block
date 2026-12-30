@@ -12,11 +12,12 @@ enum FileLock {
         return body()
     }
 
-    /// Holds the lock across `body`'s suspensions. Waits by polling, so no thread is blocked while
-    /// another process has it. After `timeout` it runs anyway: a crashed holder releases its lock,
-    /// so this only happens if one hangs, and stale rules are better than none.
-    static func withLock<T>(_ url: URL, timeout: Duration = .seconds(30), _ body: () async -> T) async -> T {
-        guard let fd = open(url) else { return await body() }
+    /// Waits by polling, so no thread is blocked while another process has the lock. `body` can't
+    /// suspend: iOS kills an app that is suspended while it holds a lock in the shared container.
+    /// After `timeout` it runs anyway: a crashed holder releases its lock, so this only happens if
+    /// one hangs, and stale rules are better than none.
+    static func withLockPolling<T>(_ url: URL, timeout: Duration = .seconds(30), _ body: () -> T) async -> T {
+        guard let fd = open(url) else { return body() }
         defer { close(fd) }
         let deadline = ContinuousClock.now + timeout
         var locked = flock(fd, LOCK_EX | LOCK_NB) == 0
@@ -25,7 +26,7 @@ enum FileLock {
             locked = flock(fd, LOCK_EX | LOCK_NB) == 0
         }
         defer { if locked { flock(fd, LOCK_UN) } }
-        return await body()
+        return body()
     }
 
     private static func open(_ url: URL) -> Int32? {
