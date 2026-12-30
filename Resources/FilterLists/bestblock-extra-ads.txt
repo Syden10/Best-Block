@@ -34,9 +34,14 @@
 ||mineralt.io^
 ! La Nación: sidebar boxes that only hold (hidden) ad slots still show a striped placeholder.
 lanacion.com.ar##.sidebar__aside:not(:has(> :not(.ln-banner-container)))
-! El País (Uruguay): ad slots keep a fixed height when empty, and AdGuard's $generichide for the
-! site turns off the generic rules that would hide them. Every slot's id starts with elpais_1_epd_.
+! El País (Uruguay): ad slots keep a fixed height when empty (some with a loading spinner), and
+! AdGuard's $generichide for the site turns off the generic rules that would hide them. Every slot
+! in every section has data-freestar-ad, except the full-screen one (elpais_<section>_rm).
 elpais.com.uy##.Page-above
-elpais.com.uy##[id^="elpais_1_epd_"]
-elpais.com.uy##.HtmlModule:has(> [id^="elpais_1_epd_"])
-elpais.com.uy##.ListFull-items-item:has(> .HtmlModule > [id^="elpais_1_epd_"])
+elpais.com.uy##[data-freestar-ad]
+elpais.com.uy##[id^="elpais_"][id$="_rm"]
+elpais.com.uy##.HtmlModule:has(> [data-freestar-ad])
+elpais.com.uy##.ListFull-items-item:has(> .HtmlModule > [data-freestar-ad])
+! Its articles also have a grey box for a video ad, and two for ads around the comments.
+elpais.com.uy###FreeStarVideoAdContainer
+elpais.com.uy##.arena-comments-widget [class$="-partner-container"]
