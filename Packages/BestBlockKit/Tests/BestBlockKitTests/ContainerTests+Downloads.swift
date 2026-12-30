@@ -43,6 +43,20 @@ extension ContainerTests {
         #expect(await store.update(session: stubSession()).reachedServer)
     }
 
+    /// The app shows "Checking for new filters" between these two, so the second has to come
+    /// however the download went, or the message would never go away.
+    @Test func updateReportsChecking() async throws {
+        let store = try stubStore()
+        let offline = URLSessionConfiguration.ephemeral
+        offline.protocolClasses = [OfflineServer.self]
+        StubListServer.body = Data("not a filter list".utf8)
+        for session in [stubSession(), URLSession(configuration: offline)] {
+            let steps = Steps()
+            _ = await store.update(session: session) { await steps.add($0) }
+            #expect(await steps.all == [.checking, .checked])
+        }
+    }
+
     /// A compile stopped after a download (iOS ended the background task) is redone next time,
     /// even though the server now says "not modified".
     @Test func newListsMakeTheirSectionStale() throws {

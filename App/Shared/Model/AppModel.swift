@@ -20,6 +20,12 @@ final class AppModel {
     /// Where getting rules into Safari has got, nil when there's nothing in progress. Safari only
     /// blocks with the new rules once every blocker has loaded, which takes several seconds.
     private(set) var rulesProgress: RulesProgress?
+    /// Asking for newer lists. Kept apart from `rulesProgress`: downloads can overlap Safari still
+    /// applying earlier rules, and that countdown matters more.
+    private(set) var isCheckingFilters = false
+    /// New lists are being converted and handed to Safari, which stops if the app quits. False once
+    /// Safari has them (it applies them by itself), and for settings changes, which take a moment.
+    private(set) var needsAppOpen = false
     /// How the last load into Safari ended. `loaded` shows for a few seconds (pages already open
     /// keep the old rules); `refused` stays until the next load, since Safari kept the old rules.
     private(set) var rulesOutcome: RulesOutcome?
@@ -67,6 +73,10 @@ final class AppModel {
 
     /// First launch compiles the bundled lists; later launches just re-apply.
     func start() async {
+        await BackgroundTime.run("Prepare filters") { await self.prepareFilters() }
+    }
+
+    private func prepareFilters() async {
         // First launch: nothing is blocked until the bundled lists are converted.
         isCompiling = !RuleSection.allCases.allSatisfy { FileManager.default.fileExists(atPath: $0.rulesURL.path) }
         await loadingRules { await FilterUpdater.prepare(progress: $0) }
@@ -76,6 +86,23 @@ final class AppModel {
         await loadingRules { await FilterUpdater.updateIfStale(progress: $0) }
         reloadFromDisk()
     }
+
+    #if os(macOS)
+    @ObservationIgnored private var freshFilters: Task<Void, Never>?
+
+    /// macOS has no app-refresh tasks: check for stale filters every few hours while the app runs.
+    /// Not in the window's own task, which ends when the window closes while the app stays open.
+    func keepFiltersFresh() {
+        guard freshFilters == nil else { return }
+        freshFilters = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(6 * 3600))
+                await loadingRules { await FilterUpdater.updateIfStale(progress: $0) }
+                reloadFromDisk()
+            }
+        }
+    }
+    #endif
 
     /// Runs `work` and shows its progress. Settings changes, launch and updates can overlap: the
     /// status clears when the last one ends. Safari answers a reload before it has compiled the
@@ -101,12 +128,20 @@ final class AppModel {
         } else if case .converting = rulesProgress {
             // Converted lists that Safari already had: nothing new reached it.
             rulesProgress = nil
+            needsAppOpen = false
         } else {
             finish(.loaded)
         }
     }
 
     private func show(_ step: RulesProgress) {
+        switch step {
+        case .checking: isCheckingFilters = true; return
+        case .checked: isCheckingFilters = false; return
+        case .converting: needsAppOpen = true
+        case .compiling: needsAppOpen = false
+        case .loading: break
+        }
         settleTask?.cancel()
         loadedNote?.cancel()
         rulesOutcome = nil
@@ -127,6 +162,7 @@ final class AppModel {
 
     private func finish(_ outcome: RulesOutcome) {
         rulesProgress = nil
+        needsAppOpen = false
         compileDeadline = nil
         rulesOutcome = outcome
         guard outcome == .loaded else { return }
@@ -154,7 +190,11 @@ final class AppModel {
 
     #if DEBUG
     /// Snapshot tool only: pretend rules are on their way into Safari, or just got there.
-    func setDemoRulesProgress(_ step: RulesProgress?, outcome: RulesOutcome? = nil) {
+    func setDemoRulesProgress(_ step: RulesProgress?, outcome: RulesOutcome? = nil,
+                              checking: Bool = false, updating: Bool = false, firstLaunch: Bool = false) {
+        isCheckingFilters = checking
+        needsAppOpen = updating
+        isCompiling = firstLaunch
         rulesProgress = step
         rulesOutcome = outcome
         if case let .compiling(seconds) = step { compileDeadline = .now + .seconds(seconds) }
@@ -215,7 +255,9 @@ final class AppModel {
     func updateFilters() async {
         guard !isUpdating else { return }
         isUpdating = true
-        await loadingRules { _ = await FilterUpdater.updateNow(progress: $0) }
+        await BackgroundTime.run("Update filters") {
+            await self.loadingRules { _ = await FilterUpdater.updateNow(progress: $0) }
+        }
         reloadFromDisk()
         isUpdating = false
     }

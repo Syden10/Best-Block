@@ -32,7 +32,7 @@ public enum FilterUpdater {
     }
 
     private static func run(store: FilterListStore, conversions: Int, progress: RulesProgressHandler?) async -> Bool {
-        let result = await store.update()
+        let result = await store.update(progress: progress)
         // Compiles from what's on disk, not from `result`: this also finishes a compile that
         // was interrupted after an earlier download.
         let compiler = RuleCompiler(store: store, maxConcurrentConversions: conversions)

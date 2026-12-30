@@ -46,6 +46,9 @@ mixes it towards the label colour).
   are off), then an `IndicatorLight` for YouTube. An indicator is magenta with a little glow when
   on and `ledOff` (an unlit key) when off; it never moves or disappears. Messages (off,
   preparing) take the readout's place in the same fixed-height slot.
+- **Loading status** (`RulesLoadingStatus`): two small fixed lines under the backlight meter. The
+  first says what an update is doing; the second asks to keep the app open, only while quitting
+  would stop it ("Don't quit Best Block yet." on the Mac, where closing the window is fine).
 - **Status rows** (`SafariExtensionsRow`): the whole row is tappable and goes straight to where the fix is (Safari's extension settings); a walkthrough, if any, is a small link in the footer.
   When nothing needs doing it says so quietly ("✓ Ready" in `accent`, with a chevron); when
   something does, the subtitle names it in `Keycap.attention` and a magenta "Turn On…" capsule

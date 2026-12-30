@@ -43,12 +43,15 @@ private struct MasterSection: View {
 
     private var title: String {
         if !model.isEnabled { return "Protection is off" }
+        // First launch: Safari has no rules yet.
+        if model.isCompiling { return "Getting ready" }
         return allOn ? "Fully protected" : "Protected"
     }
 
     /// What to say instead of the readout, when there's nothing to count yet or protection is off.
     private var message: String? {
-        if model.isCompiling { return "Preparing filters…" }
+        // Nothing is blocked until this is done, so leaving early matters more than in an update.
+        if model.isCompiling { return "Preparing filters for the first time.\n\(KeepOpen.untilDone)" }
         if !model.isEnabled { return "Press to block ads and trackers again" }
         if model.stats.totalRules == 0 { return "Filters are getting ready" }
         return nil
@@ -72,6 +75,7 @@ private struct MasterSection: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                         .transition(.opacity)
                 } else {
                     RuleReadout(active: model.activeRules, total: model.stats.totalRules, youTubeOn: model.isOn(.youtube))
@@ -85,6 +89,9 @@ private struct MasterSection: View {
             // With protection off nothing is blocked whatever Safari is doing, and the main key
             // already says so: only a refused reload is worth a word.
             RulesLoadingStatus(progress: model.isEnabled ? model.rulesProgress : nil,
+                               isChecking: model.isEnabled && model.isCheckingFilters,
+                               // On first launch the message above already asks.
+                               keepOpen: model.needsAppOpen && !model.isCompiling,
                                outcome: model.isEnabled || model.rulesOutcome == .refused ? model.rulesOutcome : nil,
                                compileDeadline: model.compileDeadline)
                 .padding(.top, 14)
@@ -94,20 +101,33 @@ private struct MasterSection: View {
     }
 }
 
+/// Asks people to stay until new rules are in. Closing the Mac's window is fine, quitting isn't.
+private enum KeepOpen {
+    #if os(macOS)
+    static let untilDone = "Don't quit Best Block until it's done."
+    static let short = "Don't quit Best Block yet."
+    #else
+    static let untilDone = "Keep Best Block open until it's done."
+    static let short = "Keep Best Block open."
+    #endif
+}
+
 /// Says when Safari is still loading new rules, so nobody judges the blocking before it's in,
-/// then for a few seconds that it's done, or that Safari refused them. Always takes its line, so
-/// nothing moves around it.
+/// then for a few seconds that it's done, or that Safari refused them. Always takes its two
+/// lines, so nothing moves around it.
 private struct RulesLoadingStatus: View {
     let progress: RulesProgress?
+    let isChecking: Bool
+    let keepOpen: Bool
     let outcome: RulesOutcome?
     let compileDeadline: ContinuousClock.Instant?
 
     var body: some View {
         // Ticks only while Safari compiles, for the countdown.
         if case .compiling = progress {
-            TimelineView(.periodic(from: .now, by: 1)) { _ in line }
+            TimelineView(.periodic(from: .now, by: 1)) { _ in lines }
         } else {
-            line
+            lines
         }
     }
 
@@ -125,13 +145,30 @@ private struct RulesLoadingStatus: View {
         case (nil, .loaded): "Rules loaded. Reload open pages."
         // Not recorded as applied, so the next launch or change tries again.
         case (nil, .refused): "Safari didn't take the rules. Reopen Best Block."
-        case (nil, nil): nil
+        default: isChecking ? "Checking for new filters…" : nil
         }
     }
 
+    private var isBusy: Bool { progress != nil || (outcome == nil && isChecking) }
+
+    private var lines: some View {
+        VStack(spacing: 2) {
+            line
+            Text(KeepOpen.short)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .opacity(showsKeepOpen ? 1 : 0)
+                .animation(KeyMotion.light, value: showsKeepOpen)
+                .accessibilityHidden(!showsKeepOpen)
+        }
+    }
+
+    private var showsKeepOpen: Bool { progress != nil && keepOpen }
+
     private var line: some View {
         HStack(spacing: 6) {
-            if progress != nil {
+            if isBusy {
                 ProgressView().controlSize(.small)
                     #if os(macOS)
                     .scaleEffect(0.8)

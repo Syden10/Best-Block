@@ -68,7 +68,15 @@ kept, if it isn't a filter list, has a rule that blocks, hides or allows everyth
 `##div`), or its rule or exception count changed sharply.
 
 A device that was offline retries at the next chance instead of waiting a day, and a compile that
-was interrupted (iOS ending a background task) is redone on the next launch or update. Lists ship
+was interrupted (iOS ending a background task, or the app being quit) is redone on the next launch
+or update; until then Safari keeps the rules it had. On iPhone, launch, updates and settings changes
+ask for background time (about 30 s), so most finish after switching apps. On the Mac they carry on
+with the window closed, and the app checks for new lists every 6 hours for as long as it runs.
+Safari's reloads can outlast that time (10 to 14 s on an iPhone 14 Pro, after the conversion), so no
+file lock is held during them: iOS kills an app suspended with a lock in the shared container. A
+reload whose connection dropped is asked for again, up to twice, before the app says Safari refused it.
+Protection says when lists are being checked or converted, and asks to keep the app open while
+quitting would stop the work: most clearly on first launch, when Safari has no rules yet. Lists ship
 in the app, so the first launch works offline. Third-party lists are stored LZFSE-compressed
 (`*.txt.lzfse`, about 30% of their size), in the app and once downloaded; refresh them with
 `Scripts/fetch-filter-lists.sh`.

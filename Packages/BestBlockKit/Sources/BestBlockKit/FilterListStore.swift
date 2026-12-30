@@ -53,7 +53,9 @@ public struct FilterListStore: Sendable {
     }
 
     /// Downloads every remote list, using ETags so unchanged lists cost almost nothing.
-    public func update(session: URLSession = FilterListStore.session) async -> UpdateResult {
+    public func update(session: URLSession = FilterListStore.session,
+                       progress: RulesProgressHandler? = nil) async -> UpdateResult {
+        await progress?(.checking)
         var etags = (try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: etagsURL))) ?? [:]
         var result = UpdateResult()
 
@@ -99,6 +101,7 @@ public struct FilterListStore: Sendable {
         }
 
         if let data = try? JSONEncoder().encode(etags) { try? data.write(to: etagsURL, options: .atomic) }
+        await progress?(.checked)
         return result
     }
 

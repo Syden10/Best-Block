@@ -64,6 +64,8 @@ a second copy of the Mac app shows up as duplicate extensions in Safari.
   and a cross-process `FileLock`, then reads the latest settings itself: never pass it a snapshot.
   Compiles and downloads go through `FilterUpdater` (`prepare`, `updateNow`, `updateIfStale`),
   which share one gate; don't call `RuleCompiler.compile` from the app directly.
+- **Never hold a `FileLock` across an `await`.** iOS kills an app that is suspended while it holds a
+  lock in the shared container (`0xdead10cc`), and Safari's reloads outlast the background time.
 - **Sections recompile from what's on disk.** `RuleCompiler.staleSections` compares each section's
   list files (`FilterListStore.fingerprint`) with what its last compile recorded in `CompileStats`,
   so an interrupted compile or new bundled lists are picked up on the next launch or update.
